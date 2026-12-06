@@ -3,8 +3,9 @@ package com.bettercontent.betteroregeology.worldgen;
 import com.mojang.serialization.Codec;
 import com.bettercontent.betteroregeology.diagnostics.PlaytestDiagnostics;
 import com.bettercontent.betteroregeology.diagnostics.PlaytestLog;
-import com.bettercontent.betteroregeology.visual.ExposureField;
-import com.bettercontent.betteroregeology.visual.ExposureState;
+import com.bettercontent.betteroregeology.block.GeologicalOreBlock;
+import com.bettercontent.betteroregeology.compat.ExcavatedVariantSupport;
+import net.minecraft.world.level.block.Blocks;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -29,18 +30,30 @@ public final class GeologicalDepositFeature extends Feature<GeologicalOreConfigu
         long occurrenceSalt = random.nextLong();
         int placed = 0, candidates = 0, unavailable = 0, nativeReturnsTrue = 0;
 
+        String family = config.targets().get(0).state.getBlock() instanceof GeologicalOreBlock ore ? ore.family() : null;
+        // Placement modifiers schedule discoveries; morphology must not reroll their frequency or scale.
         DepositSampleContext sampleContext = new DepositSampleContext(
                 level.getSeed(), origin, occurrenceSalt, budget, config.depositClass());
-        int style = ExposureField.style(config.morphology().structuralStrike(sampleContext), occurrenceSalt);
-        for (BlockPos offset : config.morphology().sample(sampleContext)) {
+        if (family != null) {
+            // General stone/deepslate occurrences admit registered alternate substrates. A single
+            // dimension-specific target (e.g. holystone) must still pass its own host predicate.
+            boolean ordinary = config.targets().size()==2 && config.targets().get(0).target.test(Blocks.STONE.defaultBlockState(),random)
+                    && config.targets().get(1).target.test(Blocks.DEEPSLATE.defaultBlockState(),random);
+            var result = HostedBodyPlacement.place(level, origin, config.morphology().sample(sampleContext), family, (p, rock) -> {
+                boolean eligible=config.targets().stream().anyMatch(t -> t.target.test(rock,random));
+                if (!eligible && ordinary && !rock.isAir()) eligible=ExcavatedVariantSupport.find(family,rock.getBlock().asItem())!=null;
+                return eligible && (config.discardChanceOnAirExposure()<=0 || random.nextFloat()>=config.discardChanceOnAirExposure()
+                        || !Feature.isAdjacentToAir(level::getBlockState,p));
+            });
+            candidates = result.candidates(); unavailable = result.unavailable(); placed = result.placements(); nativeReturnsTrue = result.changed();
+        } else for (BlockPos offset : config.morphology().sample(sampleContext)) {
             BlockPos pos = origin.offset(offset);
             candidates++;
             if (level.isOutsideBuildHeight(pos) || !level.ensureCanWrite(pos)) { unavailable++; continue; }
             BlockState current = level.getBlockState(pos);
             for (OreConfiguration.TargetBlockState target : config.targets()) {
                 if (canPlace(current, level::getBlockState, random, target, pos, config.discardChanceOnAirExposure())) {
-                    BlockState state = target.state.hasProperty(ExposureState.STYLE)
-                            ? target.state.setValue(ExposureState.STYLE, style) : target.state;
+                    BlockState state = target.state;
                     if (level.setBlock(pos, state, 2)) nativeReturnsTrue++;
                     placed++;
                     break;

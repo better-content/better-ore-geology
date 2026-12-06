@@ -1,0 +1,1244 @@
+{
+  "hotstone": {
+    "original_sha256": "499ac6591808ad2e1a8b876d7602cd4e0985200136e639748cb12aad47ebf1f0",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_hotstone",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_hotstone",
+        "quadrant": 1,
+        "source_crop_px": [
+          769,
+          161,
+          1124,
+          503
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 44
+      },
+      {
+        "asset": "item/ore_chunk_hotstone",
+        "quadrant": 2,
+        "source_crop_px": [
+          55,
+          707,
+          565,
+          1205
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 106
+      },
+      {
+        "asset": "item/crushed_hotstone",
+        "quadrant": 3,
+        "source_crop_px": [
+          663,
+          844,
+          1211,
+          1099
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 39
+      }
+    ]
+  },
+  "products_1": {
+    "original_sha256": "480f31d865cd380670612c178a4474fbbb7d731ac69ea4365e81e9620cb05b3a",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/aluminum_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          80,
+          235,
+          534,
+          447
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      },
+      {
+        "asset": "item/amethyst_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          713,
+          235,
+          1174,
+          447
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 23
+      },
+      {
+        "asset": "item/cadmium_concentrate",
+        "quadrant": 2,
+        "source_crop_px": [
+          92,
+          875,
+          540,
+          1080
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 36
+      },
+      {
+        "asset": "item/coal_concentrate",
+        "quadrant": 3,
+        "source_crop_px": [
+          713,
+          875,
+          1161,
+          1080
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 35
+      }
+    ]
+  },
+  "coal_measures": {
+    "original_sha256": "32660b4d3c266fe9b1d1814f5ac01f58118243199cd2aa346b5a37b5b4c1bfbc",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_coal_measures",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_coal_measures",
+        "quadrant": 1,
+        "source_crop_px": [
+          757,
+          148,
+          1130,
+          503
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 44
+      },
+      {
+        "asset": "item/ore_chunk_coal_measures",
+        "quadrant": 2,
+        "source_crop_px": [
+          36,
+          701,
+          572,
+          1217
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 105
+      },
+      {
+        "asset": "item/crushed_coal_measures",
+        "quadrant": 3,
+        "source_crop_px": [
+          682,
+          837,
+          1205,
+          1093
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 40
+      }
+    ]
+  },
+  "ironstone": {
+    "original_sha256": "fb8bb55554266c6ced7d05c465aab4e23e4012d0398bf6a70ca6fd9bda6e78b5",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_ironstone",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_ironstone",
+        "quadrant": 1,
+        "source_crop_px": [
+          757,
+          154,
+          1130,
+          497
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 37
+      },
+      {
+        "asset": "item/ore_chunk_ironstone",
+        "quadrant": 2,
+        "source_crop_px": [
+          36,
+          694,
+          590,
+          1217
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 112
+      },
+      {
+        "asset": "item/crushed_ironstone",
+        "quadrant": 3,
+        "source_crop_px": [
+          669,
+          806,
+          1217,
+          1124
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 49
+      }
+    ]
+  },
+  "copper_bloom": {
+    "original_sha256": "e3abed9cffe3886b29d162fe26f0185f686f6d33c73f278160db8573f2203bcb",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_copper_bloom",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_copper_bloom",
+        "quadrant": 1,
+        "source_crop_px": [
+          744,
+          154,
+          1130,
+          478
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 38
+      },
+      {
+        "asset": "item/ore_chunk_copper_bloom",
+        "quadrant": 2,
+        "source_crop_px": [
+          42,
+          694,
+          584,
+          1205
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 117
+      },
+      {
+        "asset": "item/crushed_copper_bloom",
+        "quadrant": 3,
+        "source_crop_px": [
+          682,
+          806,
+          1199,
+          1080
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 44
+      }
+    ]
+  },
+  "tin_quartz": {
+    "original_sha256": "c3645a5ce1463819ac64e318acd0121bbb5473afba3f7346782422f372ed995b",
+    "size": [
+      1269,
+      1239
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_tin_quartz",
+        "quadrant": 0,
+        "source_crop_px": [
+          22,
+          15,
+          611,
+          604
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_tin_quartz",
+        "quadrant": 1,
+        "source_crop_px": [
+          765,
+          146,
+          1137,
+          490
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 39
+      },
+      {
+        "asset": "item/ore_chunk_tin_quartz",
+        "quadrant": 2,
+        "source_crop_px": [
+          43,
+          698,
+          578,
+          1184
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 114
+      },
+      {
+        "asset": "item/crushed_tin_quartz",
+        "quadrant": 3,
+        "source_crop_px": [
+          671,
+          796,
+          1226,
+          1073
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 43
+      }
+    ]
+  },
+  "brassroot": {
+    "original_sha256": "7e5fea08d70586652f27dd712226c3dc839903f7c6f44fca0aecbdf8a01a7d87",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_brassroot",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_brassroot",
+        "quadrant": 1,
+        "source_crop_px": [
+          744,
+          136,
+          1130,
+          503
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 42
+      },
+      {
+        "asset": "item/ore_chunk_brassroot",
+        "quadrant": 2,
+        "source_crop_px": [
+          36,
+          694,
+          578,
+          1192
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 113
+      },
+      {
+        "asset": "item/crushed_brassroot",
+        "quadrant": 3,
+        "source_crop_px": [
+          669,
+          831,
+          1205,
+          1118
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 39
+      }
+    ]
+  },
+  "evaporite_beds": {
+    "original_sha256": "ed6af8ae61bb57f3bd49bcf3b28d9b2a8ec0219ba81b93f3a3cfa9aaa8a92985",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_evaporite_beds",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_evaporite_beds",
+        "quadrant": 1,
+        "source_crop_px": [
+          750,
+          154,
+          1124,
+          485
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 36
+      },
+      {
+        "asset": "item/ore_chunk_evaporite_beds",
+        "quadrant": 2,
+        "source_crop_px": [
+          55,
+          694,
+          578,
+          1180
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 117
+      },
+      {
+        "asset": "item/crushed_evaporite_beds",
+        "quadrant": 3,
+        "source_crop_px": [
+          676,
+          819,
+          1205,
+          1068
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 44
+      }
+    ]
+  },
+  "black_shale": {
+    "original_sha256": "d7f259f4f83796b2b03ef8becca436f1fd038499f71e9840e814907940d9e102",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "block/surface_sample_black_shale",
+        "quadrant": 0,
+        "source_crop_px": [
+          15,
+          15,
+          612,
+          612
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      },
+      {
+        "asset": "item/small_ore_chunk_black_shale",
+        "quadrant": 1,
+        "source_crop_px": [
+          750,
+          210,
+          1124,
+          447
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 27
+      },
+      {
+        "asset": "item/ore_chunk_black_shale",
+        "quadrant": 2,
+        "source_crop_px": [
+          36,
+          732,
+          559,
+          1186
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 107
+      },
+      {
+        "asset": "item/crushed_black_shale",
+        "quadrant": 3,
+        "source_crop_px": [
+          669,
+          844,
+          1211,
+          1093
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 43
+      }
+    ]
+  },
+  "products_2": {
+    "original_sha256": "5d1fdc5c97a98a87ee0c498069a48fcfcb848639f3a8e111f18462c1f702dd46",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/cobalt_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          74,
+          235,
+          553,
+          435
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      },
+      {
+        "asset": "item/copper_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          701,
+          235,
+          1180,
+          435
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 30
+      },
+      {
+        "asset": "item/emerald_concentrate",
+        "quadrant": 2,
+        "source_crop_px": [
+          74,
+          862,
+          553,
+          1062
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 30
+      },
+      {
+        "asset": "item/gold_concentrate",
+        "quadrant": 3,
+        "source_crop_px": [
+          701,
+          862,
+          1180,
+          1062
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 29
+      }
+    ]
+  },
+  "products_4": {
+    "original_sha256": "a2ee49d150e7c67f6c5a1415774c528bbc6e0bf4884b8f98a17296b311c3ecd1",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/osmium_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          74,
+          223,
+          559,
+          453
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      },
+      {
+        "asset": "item/quartz_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          694,
+          223,
+          1180,
+          447
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      },
+      {
+        "asset": "item/redstone_concentrate",
+        "quadrant": 2,
+        "source_crop_px": [
+          74,
+          856,
+          559,
+          1080
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 30
+      },
+      {
+        "asset": "item/rock_salt_concentrate",
+        "quadrant": 3,
+        "source_crop_px": [
+          694,
+          850,
+          1180,
+          1080
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      }
+    ]
+  },
+  "products_5": {
+    "original_sha256": "9c614c912ea078fd7fc7497be54855635606a45cd982c6cbb0768d970bc36074",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/saltpeter_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          80,
+          223,
+          547,
+          429
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 37
+      },
+      {
+        "asset": "item/silver_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          707,
+          223,
+          1174,
+          429
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 35
+      },
+      {
+        "asset": "item/sodium_chloride_concentrate",
+        "quadrant": 2,
+        "source_crop_px": [
+          80,
+          856,
+          547,
+          1062
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      },
+      {
+        "asset": "item/soul_sand_concentrate",
+        "quadrant": 3,
+        "source_crop_px": [
+          707,
+          856,
+          1174,
+          1062
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 35
+      }
+    ]
+  },
+  "products_6": {
+    "original_sha256": "80e00ef342b48d7695fb5d0b38b02e76e23aa6cd337f2afac5cc5aa699d261ba",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/sulfur_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          86,
+          235,
+          547,
+          429
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 30
+      },
+      {
+        "asset": "item/thorium_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          707,
+          235,
+          1174,
+          435
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 30
+      },
+      {
+        "asset": "item/tin_concentrate",
+        "quadrant": 2,
+        "source_crop_px": [
+          86,
+          862,
+          540,
+          1062
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 31
+      },
+      {
+        "asset": "item/titanium_concentrate",
+        "quadrant": 3,
+        "source_crop_px": [
+          713,
+          868,
+          1167,
+          1062
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 33
+      }
+    ]
+  },
+  "products_7": {
+    "original_sha256": "ca23f62a5a3eeb85e1066e76e231f9558527d572112f116769f8d4b8f5c8bae9",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/uranium_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          67,
+          241,
+          553,
+          447
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 31
+      },
+      {
+        "asset": "item/zinc_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          701,
+          241,
+          1186,
+          447
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 32
+      },
+      {
+        "asset": "item/amethyst_chip",
+        "quadrant": 2,
+        "source_crop_px": [
+          154,
+          800,
+          466,
+          1087
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 22
+      },
+      {
+        "asset": "item/diamond_chip",
+        "quadrant": 3,
+        "source_crop_px": [
+          781,
+          806,
+          1087,
+          1074
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 45
+      }
+    ]
+  },
+  "products_8": {
+    "original_sha256": "08def984e57fdd196891ea9fa77fa2daf433b96d6678088af99e16b007c4c95c",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/emerald_chip",
+        "quadrant": 0,
+        "source_crop_px": [
+          186,
+          204,
+          441,
+          460
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 42
+      },
+      {
+        "asset": "item/molten_thorium_bucket",
+        "quadrant": 1,
+        "source_crop_px": [
+          732,
+          130,
+          1149,
+          509
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 132
+      },
+      {
+        "asset": "item/molten_titanium_bucket",
+        "quadrant": 2,
+        "source_crop_px": [
+          105,
+          757,
+          522,
+          1136
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 132
+      },
+      {
+        "asset": "block/oil_bearing_shale",
+        "quadrant": 3,
+        "source_crop_px": [
+          642,
+          642,
+          1239,
+          1239
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 256
+      }
+    ]
+  },
+  "badges_2": {
+    "original_sha256": "28f512a2501c8851f28cc6c126080f2ab85ee4ab8d4ccbdc7c2c95494bcf5993",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "slot_4",
+        "quadrant": 0,
+        "source_crop_px": [
+          55,
+          55,
+          572,
+          553
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 112
+      },
+      {
+        "asset": "slot_5",
+        "quadrant": 1,
+        "source_crop_px": [
+          694,
+          55,
+          1192,
+          553
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 123
+      },
+      {
+        "asset": "slot_6",
+        "quadrant": 2,
+        "source_crop_px": [
+          61,
+          682,
+          572,
+          1205
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 112
+      },
+      {
+        "asset": "slot_7",
+        "quadrant": 3,
+        "source_crop_px": [
+          688,
+          682,
+          1199,
+          1180
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 115
+      }
+    ]
+  },
+  "products_3": {
+    "original_sha256": "e650c14f15ec2b9a7f45a68bcdbcce0887bd2d4e1df41ebf8f2039b7a7c36505",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "item/iron_concentrate",
+        "quadrant": 0,
+        "source_crop_px": [
+          80,
+          229,
+          547,
+          441
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 36
+      },
+      {
+        "asset": "item/lapis_concentrate",
+        "quadrant": 1,
+        "source_crop_px": [
+          707,
+          229,
+          1174,
+          441
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 35
+      },
+      {
+        "asset": "item/lead_concentrate",
+        "quadrant": 2,
+        "source_crop_px": [
+          80,
+          856,
+          547,
+          1068
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 33
+      },
+      {
+        "asset": "item/nickel_concentrate",
+        "quadrant": 3,
+        "source_crop_px": [
+          701,
+          856,
+          1174,
+          1074
+        ],
+        "size": [
+          16,
+          16
+        ],
+        "opaque_texels": 35
+      }
+    ]
+  },
+  "badges_1": {
+    "original_sha256": "401cb475f668bf3198f4cf306fd66e15747007d035ea19159b3478f17654d91d",
+    "size": [
+      1254,
+      1254
+    ],
+    "cells": [
+      {
+        "asset": "slot_0",
+        "quadrant": 0,
+        "source_crop_px": [
+          67,
+          74,
+          578,
+          584
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 112
+      },
+      {
+        "asset": "slot_1",
+        "quadrant": 1,
+        "source_crop_px": [
+          688,
+          92,
+          1180,
+          578
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 104
+      },
+      {
+        "asset": "slot_2",
+        "quadrant": 2,
+        "source_crop_px": [
+          80,
+          694,
+          572,
+          1205
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 114
+      },
+      {
+        "asset": "slot_3",
+        "quadrant": 3,
+        "source_crop_px": [
+          676,
+          732,
+          1192,
+          1192
+        ],
+        "size": [
+          18,
+          18
+        ],
+        "opaque_texels": 108
+      }
+    ]
+  }
+}

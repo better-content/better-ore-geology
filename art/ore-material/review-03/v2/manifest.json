@@ -1,0 +1,185 @@
+{
+  "process": "review-02 nearest-neighbour reduction; original colours; chroma-key margin on vanilla stone",
+  "host": "/home/dev/mod_source/better-ore-geology/art/host-textures/minecraft-1.20.1/stone.png",
+  "host_sha256": "0096954ee757a2184f96e5e300953a6c41855ee49e8e5ad90aeeb0444953fd9d",
+  "textures": {
+    "coal_measures": {
+      "master": "coal_measures.png",
+      "master_sha256": "ee785282358a2b2c6b62e654b16d49ff70552390c76b6494e635c9b24f0b4a50",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        60,
+        40,
+        787,
+        767
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 49,
+      "coverage": 19.1
+    },
+    "ironstone": {
+      "master": "ironstone.png",
+      "master_sha256": "5cacccfd27ad89d69f1910a1a2220762df7ed2b74ab13e7e000581afcca71162",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        80,
+        40,
+        860,
+        820
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 49,
+      "coverage": 19.1
+    },
+    "copper_bloom": {
+      "master": "copper_bloom.png",
+      "master_sha256": "44ba12ea06c34a2db103c7a4f63af0e961f7840235d808abfc921ec96ba7fb44",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        10,
+        9,
+        883,
+        882
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 53,
+      "coverage": 20.7
+    },
+    "tin_quartz": {
+      "master": "tin_quartz.png",
+      "master_sha256": "bc9fecb4f3fddb40af901cda914e12f0cf52ab9fc7e195f0896c2b551332ff0c",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        178,
+        105,
+        621,
+        548
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 44,
+      "coverage": 17.2,
+      "dense_crop_search": true
+    },
+    "brassroot": {
+      "master": "brassroot.png",
+      "master_sha256": "96572e8131b0acbaa0cbebc9229530f1f89b32f7c934683a0f5a2b2f457d0948",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        0,
+        32,
+        443,
+        475
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 46,
+      "coverage": 18.0
+    },
+    "evaporite_beds": {
+      "master": "evaporite_beds.png",
+      "master_sha256": "92b0bc6f4f2600c383021df886325593a8270ce93304a2fb60f79aabe1771eeb",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        160,
+        257,
+        692,
+        789
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 46,
+      "coverage": 18.0,
+      "dense_crop_search": true
+    },
+    "hotstone": {
+      "master": "hotstone.png",
+      "master_sha256": "b9639826d91469343d17d7027e2d06570b055fb762a5969fcf1351211139e865",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        350,
+        50,
+        837,
+        537
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 49,
+      "coverage": 19.1
+    },
+    "black_shale": {
+      "master": "black_shale.png",
+      "master_sha256": "e287342ce6704c0226062d4d97fafa1f5ecd01c5d9227b75cec8ff46e20d4f1b",
+      "size": [
+        1774,
+        887
+      ],
+      "margin_box": [
+        0,
+        200,
+        487,
+        687
+      ],
+      "solid_box": [
+        887,
+        0,
+        1774,
+        887
+      ],
+      "ore_texels": 52,
+      "coverage": 20.3
+    }
+  }
+}

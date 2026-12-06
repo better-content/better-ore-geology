@@ -15,7 +15,7 @@ final class SaliencePresentationContractTest {
     @Test
     void oreTooltipsUseTheCanonicalEightCellBadgeFont() throws Exception {
         byte[] badge = resource("/assets/better_ore_geology/textures/gui/aspect_badges.png").readAllBytes();
-        assertEquals("84bc0c5fe762fe2df5f1ed53a2e138ecb03bbfbb386657039ad8333927bf51ab",
+        assertEquals("70cf3d3146eff46e79a69adbb7cf6b5b3e53104a2b4f134588a9992048ad4c1e",
                 HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(badge)));
         var image = ImageIO.read(new java.io.ByteArrayInputStream(badge));
         assertEquals(144, image.getWidth()); assertEquals(18, image.getHeight());

@@ -12,7 +12,7 @@ public final class ExcavatedExposureModels {
         int separator = modelLocation.lastIndexOf('_');
         if (separator < 0) throw new IllegalArgumentException("Unexpected EV model location: " + modelLocation);
         int counter = Integer.parseInt(modelLocation.substring(separator + 1));
-        int first = counter / 12 * 12;
+        int first = counter / 6 * 6;
         String stem = modelLocation.substring(0, separator + 1);
         JsonObject result = model.deepCopy().getAsJsonObject();
         JsonObject textures = result.getAsJsonObject("textures");
@@ -30,12 +30,14 @@ public final class ExcavatedExposureModels {
                     throw new IllegalStateException("Unexpected EV sprite ordinal: " + texture);
                 }
             }
-            for (int slot = 0; slot < 12; slot++) {
+            for (int slot = 0; slot < 6; slot++) {
                 String sibling = ordinal != null ? stem + (first + slot) + ordinal
                         : texture.startsWith("#") ? "#slot" + slot + "_" + texture.substring(1) : texture;
                 textures.addProperty("slot" + slot + "_" + entry.getKey(), sibling);
             }
         }
+        if (modelLocation.startsWith("excavated_variants:block/subwild_molten_") && originals.has("mask"))
+            result.addProperty("render_type", "minecraft:cutout");
         result.addProperty("loader", "better_ore_geology:exposure");
         result.addProperty("family", family);
         return result;

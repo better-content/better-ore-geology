@@ -12,8 +12,8 @@ public record DepositSampleContext(
 
     public DepositSampleContext {
         if (origin == null) throw new IllegalArgumentException("origin must not be null");
-        if (blockBudget < 4 || blockBudget > 128)
-            throw new IllegalArgumentException("blockBudget must be in 4..128");
+        if (blockBudget < 1 || blockBudget > 16384)
+            throw new IllegalArgumentException("blockBudget must be in 1..16384");
         if (depositClass == null) throw new IllegalArgumentException("depositClass must not be null");
     }
 }

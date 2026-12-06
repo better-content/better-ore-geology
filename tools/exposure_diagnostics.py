@@ -115,6 +115,10 @@ def _pinned_asset_proof():
     return proof
 
 
+ADLODS_PSEUDO = ('Error loading class: com/endertech/minecraft/mods/adlods/deposit/Deposit '
+                 '(java.lang.ClassNotFoundException: com.endertech.minecraft.mods.adlods.deposit.Deposit)')
+
+
 def normalize_launch_metadata(raw, log_path):
     """Convert one prelaunch manifest into inputs bound to this native log's directory."""
     if raw.get('schema') != LAUNCH_SCHEMA:
@@ -146,6 +150,7 @@ def normalize_launch_metadata(raw, log_path):
     return {'side': side, 'round': round_index, 'launch_cwd': str(cwd),
             'initial_absent_configs': [allowed[name] for name in config_basenames],
             'optional_bic_provider_absent': 'borninchaosv' not in providers,
+            'optional_adlods_absent': 'adlods' not in providers,
             'server_properties': str(cwd / 'server.properties'),
             'audio_backend': raw.get('openal_driver'),
             'asset_proof': _pinned_asset_proof()}
@@ -249,6 +254,9 @@ def classify(log_text, meta):
         union = UNION.fullmatch(message)
         if logger == 'minecraft/VanillaPackResourcesBuilder' and thread == ('main' if side == 'server' else 'Render thread') and union:
             accept('forge_union_mcassetsroot', union['kind'], number, line)
+            continue
+        if thread == 'main' and logger == 'mixin/' and message == ADLODS_PSEUDO and meta.get('optional_adlods_absent') is True:
+            accept('absent_optional_pseudo', 'adlods_deposit', number, line)
             continue
         if thread == 'main' and logger == 'mixin/' and message == PSEUDO and meta['optional_bic_provider_absent']:
             accept('absent_optional_pseudo', 'borninchaosv_sea_terror', number, line)

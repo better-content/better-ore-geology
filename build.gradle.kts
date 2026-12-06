@@ -119,6 +119,8 @@ sourceSets.main {
 dependencies {
     minecraft("net.minecraftforge:forge:$minecraftVersion-$forgeVersion")
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
+    compileOnly("curse.maven:large-ore-deposits-318833:8554373")
+    compileOnly("curse.maven:forgeendertech-244844:9309713")
     compileOnly(fg.deobf("curse.maven:emi-580555:8081375"))
     compileOnly(fg.deobf("curse.maven:excavated-variants-577411:5166315"))
     compileOnly(fg.deobf("curse.maven:dynamic-asset-generator-577096:5008421"))
@@ -234,17 +236,12 @@ tasks.register<JavaExec>("renderWorldgenGallery") {
     jvmArgs("-Djava.awt.headless=true")
 }
 
-val verifyItemTextures by tasks.registering(Exec::class) {
+val verifyBodyArt by tasks.registering(Exec::class) {
     group = "verification"
-    description = "Verifies curated processing sprites against their 1024px masters."
-    commandLine(
-        javaToolchains.launcherFor {
-            languageVersion.set(JavaLanguageVersion.of(17))
-        }.get().executablePath.asFile.absolutePath,
-        "tools/DownsampleItemTextures.java",
-        "--check"
-    )
+    description = "Verify exact selected item, badge and ore pixels, host composites and master/prompt provenance."
+    commandLine(providers.gradleProperty("artPython").getOrElse("python3"), "-B", "tools/ore_body_art.py", "--check")
 }
+val verifyItemTextures by tasks.registering { dependsOn(verifyBodyArt) }
 
 val verifyBlockMasters by tasks.registering(Exec::class) {
     group = "verification"
@@ -289,17 +286,7 @@ val verifyOptionalData by tasks.registering(Exec::class) {
     commandLine("python3", "-B", "tools/generate_phase3_resources.py", "--check-optional-data")
 }
 
-val verifyBlockTextures by tasks.registering(Exec::class) {
-    group = "verification"
-    description = "Verifies all shipped block textures against the approved geology-v7 masters."
-    commandLine(
-        javaToolchains.launcherFor {
-            languageVersion.set(JavaLanguageVersion.of(17))
-        }.get().executablePath.asFile.absolutePath,
-        "tools/GenerateDepositTextures.java",
-        "--check"
-    )
-}
+val verifyBlockTextures by tasks.registering { dependsOn(verifyBodyArt) }
 
 tasks.matching { it.name == "runGameTestServer" }.configureEach {
     doFirst {

@@ -206,7 +206,7 @@ def require_curated_item_texture(directory: Path, item: str) -> None:
     if not texture.is_file():
         raise RuntimeError(
             f"missing curated item texture {texture}; run "
-            "java tools/DownsampleItemTextures.java --write")
+            "python tools/ore_body_art.py --write")
 
 
 def png(
@@ -603,7 +603,7 @@ def main() -> None:
     for index, (gem, output) in enumerate((("diamond", "minecraft:diamond"), ("emerald", "minecraft:emerald"), ("amethyst", "minecraft:amethyst_shard"))):
         item = f"{gem}_chip"
         write(item_models / f"{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}})
-        png(item_textures / f"{item}.png", (index * .19 + .48) % 1, "gem_chip", index + 500)
+        require_curated_item_texture(item_textures, item)
         lang[f"item.{NS}.{item}"] = f"{gem.title()} Chip"
         write(recipes / f"crafting/gem_chips/{gem}_assemble.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{NS}:{item}"}] * 9, "result": {"item": output}})
 
@@ -637,7 +637,7 @@ def main() -> None:
     for index, material in enumerate(("titanium", "thorium")):
         bucket = f"molten_{material}_bucket"
         write(item_models / f"{bucket}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{bucket}"}})
-        png(item_textures / f"{bucket}.png", .55 if material == "titanium" else .20, 600 + index)
+        require_curated_item_texture(item_textures, bucket)
         lang[f"item.{NS}.{bucket}"] = f"Molten {material.title()} Bucket"
         lang[f"block.{NS}.molten_{material}"] = f"Molten {material.title()}"
         write(RES / f"data/forge/tags/fluids/molten_{material}.json", {

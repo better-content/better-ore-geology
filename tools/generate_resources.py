@@ -315,7 +315,7 @@ def generate_ore_chunks() -> None:
         for variant in definition["variants"]:
             block_id = variant["block_id"]
             host_block_id = variant["copy_properties_from"]
-            write_json(loot_dir / f"{block_id}.json", ore_chunk_loot_table(block_id, chunk_id))
+            # Native role-dependent ore loot is owned by generate_exposure_models.py.
             write_json(
                 recipe_dir / "compat" / "create" / "crushing" / f"{block_id}.json",
                 {
@@ -374,7 +374,8 @@ def sample_element(
     texture_seed: int,
     angle: float,
 ) -> dict[str, object]:
-    width = max(2, round(end[0] - start[0]))
+    # Even a tiny sliver should show a patch of the mineral's pattern.
+    width = max(3, round(end[0] - start[0]))
     depth = max(2, round(end[2] - start[2]))
     u = 1 + texture_seed % max(1, 14 - width)
     v = 1 + (texture_seed // 7) % max(1, 14 - depth)
@@ -408,7 +409,17 @@ def surface_sample_elements(block_id: str, variant: int) -> list[dict[str, objec
     digest = hashlib.sha256(f"{block_id}:{variant}".encode()).digest()
     elements = []
     is_oil = block_id == "oil_seep"
-    slots = [(2, 2), (9, 3), (3, 9), (9, 9), (6, 6)]
+    if is_oil:
+        slots = [(2, 2), (9, 3), (3, 9), (9, 9), (6, 6)]
+    else:
+        # A short seam, tight knot, crescent, split pair of clusters, or fan.
+        slots = [
+            [(3, 5), (7, 7), (11, 9), (5, 9)],
+            [(5, 5), (9, 6), (6, 9), (10, 10)],
+            [(4, 4), (8, 5), (10, 8), (8, 11)],
+            [(3, 8), (6, 10), (9, 4), (12, 5)],
+            [(7, 9), (3, 6), (7, 4), (11, 6)],
+        ][variant]
     piece_count = (3 + digest[0] % 2) if not is_oil else (4 + digest[0] % 2)
     angles = [-22.5, 0, 22.5]
     for piece in range(piece_count):
@@ -421,38 +432,57 @@ def surface_sample_elements(block_id: str, variant: int) -> list[dict[str, objec
             depth = 2 + digest[offset + 3] % 3
             height = 1 + digest[offset + 4] % 3
         else:
-            width = 3 + digest[offset + 2] % 3
-            depth = 3 + digest[offset + 3] % 3
-            height = 2 + digest[offset + 4] % 3
+            # One recognisable flake among smaller slivers and grains.
+            width = (2 if piece == 0 else 1) + (digest[offset + 2] % 4) / 2
+            depth = 1 + (digest[offset + 3] % 4) / 2
+            height = 0.5 + (digest[offset + 4] % 5) / 4
         angle = angles[digest[offset + 1] % len(angles)]
         elements.append(sample_element([x, 0.02, z], [x + width, height, z + depth], digest[offset], angle))
     return elements
 
 
-def generate_surface_samples() -> None:
+def generate_surface_sample_texture(path: Path, palette: list[str], pattern: list[str]) -> None:
+    """Render the mineral's palette directly; there is no stone host on loose chips."""
+    colors = [(int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16), 255) for color in palette]
+    if len(pattern) != 16 or any(len(row) != 16 for row in pattern):
+        raise ValueError(f"surface sample art must be 16x16: {path.name}")
+    if set("".join(pattern)) != {str(index) for index in range(len(colors))}:
+        raise ValueError(f"surface sample art must use the mineral palette: {path.name}")
+    write_rgba_png(path, [[colors[int(index)] for index in row] for row in pattern])
+
+
+def generate_surface_samples(*, art_only: bool = False) -> None:
     ore_dir = RESOURCES / "data" / "better_ore_geology" / "better_ore_geology"
     blockstate_dir = RESOURCES / "assets" / "better_ore_geology" / "blockstates"
     block_model_dir = RESOURCES / "assets" / "better_ore_geology" / "models" / "block"
+    block_texture_dir = RESOURCES / "assets" / "better_ore_geology" / "textures" / "block"
     item_model_dir = RESOURCES / "assets" / "better_ore_geology" / "models" / "item"
     loot_dir = RESOURCES / "data" / "better_ore_geology" / "loot_tables" / "blocks"
     lang_path = RESOURCES / "assets" / "better_ore_geology" / "lang" / "en_us.json"
     lang = json.loads(lang_path.read_text(encoding="utf-8"))
 
+    selected = ROOT / 'art/ore-material/supporting-review-01/textures/block'
     definitions = []
     for definition_path in sorted(ore_dir.glob("*.json")):
         definition = json.loads(definition_path.read_text(encoding="utf-8"))
-        primary = next(
-            (variant for variant in definition["variants"] if variant["host"] == "stone"),
-            definition["variants"][0],
-        )
-        sample_id = f"surface_sample_{definition['id']}"
-        textures = primary["textures"]
-        texture = textures.get("south") or textures.get("all") or textures.get("side")
-        if not texture:
-            raise RuntimeError(f"surface sample has no usable opaque ore texture: {sample_id}")
-        definitions.append((sample_id, definition["display_name"], texture))
+        family = definition["id"]
+        sample_id = f"surface_sample_{family}"
+        shutil.copyfile(selected / f'{sample_id}.png', block_texture_dir / f'{sample_id}.png')
+        definitions.append((
+            sample_id, definition["display_name"].removesuffix(" Deposit"), f"better_ore_geology:block/{sample_id}",
+        ))
+    if art_only:
+        # Keep the checked-in chip shapes and UV crops intact when refreshing art.
+        for sample_id, _, texture in definitions:
+            for index in range(SURFACE_SAMPLE_VARIANTS):
+                model_path = block_model_dir / f"{sample_id}_{index}.json"
+                model = json.loads(model_path.read_text(encoding="utf-8"))
+                model["textures"]["all"] = texture
+                write_json(model_path, model)
+        return
+
     definitions.append(("oil_seep", "Oil Seep", f"better_ore_geology:block/{OIL_SHALE_TEXTURE}"))
-    generate_oil_shale_texture(RESOURCES / "assets" / "better_ore_geology" / "textures" / "block" / f"{OIL_SHALE_TEXTURE}.png")
+    shutil.copyfile(selected / f'{OIL_SHALE_TEXTURE}.png', block_texture_dir / f'{OIL_SHALE_TEXTURE}.png')
 
     for path in blockstate_dir.glob("crushed_*.json"):
         path.unlink()
@@ -521,13 +551,10 @@ def generate_surface_samples() -> None:
                 ],
             },
         )
-        if block_id == "oil_seep" or block_id.startswith("surface_sample_"):
-            item_id = (
-                f"small_ore_chunk_{block_id.removeprefix('surface_sample_')}"
-                if block_id.startswith("surface_sample_") else block_id
-            )
+        # Small ore chunk item models are authored by generate_phase3_resources.py.
+        if block_id == "oil_seep":
             write_json(
-                item_model_dir / f"{item_id}.json",
+                item_model_dir / f"{block_id}.json",
                 {
                     "parent": f"better_ore_geology:block/{block_id}_2",
                     "display": {
@@ -779,14 +806,14 @@ def main() -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--surface-samples-only", action="store_true")
-    parser.add_argument("--ore-chunks-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--surface-samples-only", action="store_true")
+    mode.add_argument("--surface-sample-art-only", action="store_true")
+    mode.add_argument("--ore-chunks-only", action="store_true")
     arguments = parser.parse_args()
-    if arguments.surface_samples_only:
-        generate_surface_samples()
+    if arguments.surface_samples_only or arguments.surface_sample_art_only:
+        generate_surface_samples(art_only=arguments.surface_sample_art_only)
     elif arguments.ore_chunks_only:
         generate_ore_chunks()
     else:
-        main()
-        generate_ore_chunks()
-        generate_surface_samples()
+        parser.error('Select a scoped mode. Body resources: generate_exposure_models.py --write and ore_body_art.py --write; worldgen: generate_geological_worldgen.py.')

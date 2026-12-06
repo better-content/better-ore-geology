@@ -1,0 +1,110 @@
+{
+  "coal_measures": [
+    "block/surface_sample_coal_measures",
+    "item/small_ore_chunk_coal_measures",
+    "item/ore_chunk_coal_measures",
+    "item/crushed_coal_measures"
+  ],
+  "ironstone": [
+    "block/surface_sample_ironstone",
+    "item/small_ore_chunk_ironstone",
+    "item/ore_chunk_ironstone",
+    "item/crushed_ironstone"
+  ],
+  "copper_bloom": [
+    "block/surface_sample_copper_bloom",
+    "item/small_ore_chunk_copper_bloom",
+    "item/ore_chunk_copper_bloom",
+    "item/crushed_copper_bloom"
+  ],
+  "tin_quartz": [
+    "block/surface_sample_tin_quartz",
+    "item/small_ore_chunk_tin_quartz",
+    "item/ore_chunk_tin_quartz",
+    "item/crushed_tin_quartz"
+  ],
+  "brassroot": [
+    "block/surface_sample_brassroot",
+    "item/small_ore_chunk_brassroot",
+    "item/ore_chunk_brassroot",
+    "item/crushed_brassroot"
+  ],
+  "evaporite_beds": [
+    "block/surface_sample_evaporite_beds",
+    "item/small_ore_chunk_evaporite_beds",
+    "item/ore_chunk_evaporite_beds",
+    "item/crushed_evaporite_beds"
+  ],
+  "hotstone": [
+    "block/surface_sample_hotstone",
+    "item/small_ore_chunk_hotstone",
+    "item/ore_chunk_hotstone",
+    "item/crushed_hotstone"
+  ],
+  "black_shale": [
+    "block/surface_sample_black_shale",
+    "item/small_ore_chunk_black_shale",
+    "item/ore_chunk_black_shale",
+    "item/crushed_black_shale"
+  ],
+  "products_1": [
+    "item/aluminum_concentrate",
+    "item/amethyst_concentrate",
+    "item/cadmium_concentrate",
+    "item/coal_concentrate"
+  ],
+  "products_2": [
+    "item/cobalt_concentrate",
+    "item/copper_concentrate",
+    "item/emerald_concentrate",
+    "item/gold_concentrate"
+  ],
+  "products_3": [
+    "item/iron_concentrate",
+    "item/lapis_concentrate",
+    "item/lead_concentrate",
+    "item/nickel_concentrate"
+  ],
+  "products_4": [
+    "item/osmium_concentrate",
+    "item/quartz_concentrate",
+    "item/redstone_concentrate",
+    "item/rock_salt_concentrate"
+  ],
+  "products_5": [
+    "item/saltpeter_concentrate",
+    "item/silver_concentrate",
+    "item/sodium_chloride_concentrate",
+    "item/soul_sand_concentrate"
+  ],
+  "products_6": [
+    "item/sulfur_concentrate",
+    "item/thorium_concentrate",
+    "item/tin_concentrate",
+    "item/titanium_concentrate"
+  ],
+  "products_7": [
+    "item/uranium_concentrate",
+    "item/zinc_concentrate",
+    "item/amethyst_chip",
+    "item/diamond_chip"
+  ],
+  "products_8": [
+    "item/emerald_chip",
+    "item/molten_thorium_bucket",
+    "item/molten_titanium_bucket",
+    "block/oil_bearing_shale"
+  ],
+  "badges_1": [
+    "slot_0",
+    "slot_1",
+    "slot_2",
+    "slot_3"
+  ],
+  "badges_2": [
+    "slot_4",
+    "slot_5",
+    "slot_6",
+    "slot_7"
+  ]
+}

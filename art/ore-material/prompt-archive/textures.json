@@ -1,0 +1,749 @@
+{
+  "review-06/v1/16x16/coal_measures_margin.png": {
+    "generation_records": [
+      "first-pairs/coal_measures"
+    ],
+    "sha256": "c29936d9fb94dcdee57d89c627d49fc2a94f58228c6ee968d8802cde5446dca7"
+  },
+  "review-06/v1/16x16/coal_measures_solid.png": {
+    "generation_records": [
+      "first-pairs/coal_measures"
+    ],
+    "sha256": "744e0e1931810ed972e0ef6d17dceddec2296d09a4a809c1834c26915bea7380"
+  },
+  "review-06/v1/16x16/ironstone_margin.png": {
+    "generation_records": [
+      "iron-copper-revision/ironstone"
+    ],
+    "sha256": "01315f3323177bad277a8f9f9547d57d0385d28bb9e4a5a296a6af4e05250d25"
+  },
+  "review-06/v1/16x16/ironstone_solid.png": {
+    "generation_records": [
+      "iron-copper-revision/ironstone"
+    ],
+    "sha256": "1e67fba71469d6f0008fecfc68d0f9eb65537427fa13d6e88b62d77f1f740e58"
+  },
+  "review-06/v1/16x16/copper_bloom_margin.png": {
+    "generation_records": [
+      "iron-copper-revision/copper_bloom"
+    ],
+    "sha256": "be2efe6bc483f87c979609a7d28a202f80388ac4162532d98ccef5489cd9d276"
+  },
+  "review-06/v1/16x16/copper_bloom_solid.png": {
+    "generation_records": [
+      "iron-copper-revision/copper_bloom"
+    ],
+    "sha256": "17fc974bdc30d38b179d3e5909c4f18a174b07d58203c413669abceb36cbc1e8"
+  },
+  "review-06/v1/16x16/tin_quartz_margin.png": {
+    "generation_records": [
+      "first-pairs/tin_quartz"
+    ],
+    "sha256": "1ea96042639ff426bb2fdaa9a2dbaf050678aa9a8d16c0f6579301a20623a8c8"
+  },
+  "review-06/v1/16x16/tin_quartz_solid.png": {
+    "generation_records": [
+      "first-pairs/tin_quartz"
+    ],
+    "sha256": "9c37ccbd0de37edee9b011e373db68325f393c5655d5105f03b5bad8cced5780"
+  },
+  "review-06/v1/16x16/brassroot_margin.png": {
+    "generation_records": [
+      "first-pairs/brassroot"
+    ],
+    "sha256": "02a54daaacb77b09b3c67de2ee242e2b6966292e8d4d4b86b7bb44d214e478e3"
+  },
+  "review-06/v1/16x16/brassroot_solid.png": {
+    "generation_records": [
+      "first-pairs/brassroot"
+    ],
+    "sha256": "78dbd307530b1255c58e41bd3001fcb92eac5603f49f18fecd3dfca4dfa280a1"
+  },
+  "review-06/v1/16x16/evaporite_beds_margin.png": {
+    "generation_records": [
+      "first-pairs/evaporite_beds"
+    ],
+    "sha256": "be7dea74f0917cb781253a290439fcff10f3fcec3328b76665890588d0efbb64"
+  },
+  "review-06/v1/16x16/evaporite_beds_solid.png": {
+    "generation_records": [
+      "first-pairs/evaporite_beds"
+    ],
+    "sha256": "ffd125f7a0bc5a6761443223c7809d6ea082d52de497942b71281eb9569e4fd8"
+  },
+  "review-06/v1/16x16/hotstone_margin.png": {
+    "generation_records": [
+      "first-pairs/hotstone"
+    ],
+    "sha256": "f1db3459fd86978e197870778ceaeaae3127f3c0f28018e0d4fa169963c702c5"
+  },
+  "review-06/v1/16x16/hotstone_solid.png": {
+    "generation_records": [
+      "first-pairs/hotstone"
+    ],
+    "sha256": "fb2a24eca7a2ccda669bf1c3649369dc803fe844030ac765b8f6895c77e2166d"
+  },
+  "review-06/v1/16x16/black_shale_margin.png": {
+    "generation_records": [
+      "shale-revision/black_shale_revised"
+    ],
+    "sha256": "8d3549bf3e65dd49ef727fc9556d2c9e195b803dcfae4f2cf7058bd4315db66f"
+  },
+  "review-06/v1/16x16/black_shale_solid.png": {
+    "generation_records": [
+      "shale-revision/black_shale_revised"
+    ],
+    "sha256": "77f5deb189dcf9da3d13b5c1e7f89c0c68ea2f86cd08ef353b05bb43ecab2cd2"
+  },
+  "review-06/v2/16x16/coal_measures_margin.png": {
+    "generation_records": [
+      "triplets/v2-coal_measures"
+    ],
+    "sha256": "2703185aaeb0e620306d1dbe59405735e88036660e189a033ecc8bbb3d94a2f5"
+  },
+  "review-06/v2/16x16/coal_measures_solid.png": {
+    "generation_records": [
+      "triplets/v2-coal_measures"
+    ],
+    "sha256": "a4c531f613615b2f55f2cd6fe00d0964fca9d87830a522ee4aac8dd0741cddf4"
+  },
+  "review-06/v2/16x16/ironstone_margin.png": {
+    "generation_records": [
+      "triplets/v2-ironstone"
+    ],
+    "sha256": "43152d568c00ce7aaed694a2c61e6f709c8be7f16a1ac201f595710c2ae3f316"
+  },
+  "review-06/v2/16x16/ironstone_solid.png": {
+    "generation_records": [
+      "triplets/v2-ironstone"
+    ],
+    "sha256": "6140a35dc38b1fb8177ffa0f8078f1a93fe10770dc71e6ac7c01a78fe4b49682"
+  },
+  "review-06/v2/16x16/copper_bloom_margin.png": {
+    "generation_records": [
+      "triplets/v2-copper_bloom"
+    ],
+    "sha256": "a5ee0369333e53d08d8ce4ad1e7d6b7cee19eb502546bbd0b634a5e57e508cfa"
+  },
+  "review-06/v2/16x16/copper_bloom_solid.png": {
+    "generation_records": [
+      "triplets/v2-copper_bloom"
+    ],
+    "sha256": "1911d51fd895b7bb37c32b26dcead984e9ec097972b551f1919bc3c85cedc377"
+  },
+  "review-06/v2/16x16/tin_quartz_margin.png": {
+    "generation_records": [
+      "triplets/v2-tin_quartz"
+    ],
+    "sha256": "6ca326337f9ec15188d93617e6a3f0188f17a4a1c8eaf726c90e49398e8ad74b"
+  },
+  "review-06/v2/16x16/tin_quartz_solid.png": {
+    "generation_records": [
+      "triplets/v2-tin_quartz"
+    ],
+    "sha256": "7f606f1bad3f7e418e21bc537d8ea947f5c485dddf907eba2533a46748c3fe28"
+  },
+  "review-06/v2/16x16/brassroot_margin.png": {
+    "generation_records": [
+      "triplets/v2-brassroot"
+    ],
+    "sha256": "40ee72a703b4cd6546a5da34965166e0598a6fc626e0711a353297896a1a18eb"
+  },
+  "review-06/v2/16x16/brassroot_solid.png": {
+    "generation_records": [
+      "triplets/v2-brassroot"
+    ],
+    "sha256": "6b4f3eb901094f5b6ecf9c82e1ee8c0a88cbf9920b227f294fcce830635ea460"
+  },
+  "review-06/v2/16x16/evaporite_beds_margin.png": {
+    "generation_records": [
+      "triplets/v2-evaporite_beds"
+    ],
+    "sha256": "c976c7398b9ffe4460217d5b84e77d0bdfa25ca4f0271494675eeb3a2970573e"
+  },
+  "review-06/v2/16x16/evaporite_beds_solid.png": {
+    "generation_records": [
+      "triplets/v2-evaporite_beds"
+    ],
+    "sha256": "ee236f719131955b1e07506fbebfb0097514f2e553e8d112666c45de390cd7f1"
+  },
+  "review-06/v2/16x16/hotstone_margin.png": {
+    "generation_records": [
+      "triplets/v2-hotstone"
+    ],
+    "sha256": "5b644ea07c53b99d9b4d74cf4683baa0713593541311c8fcb4c054895ecdacf3"
+  },
+  "review-06/v2/16x16/hotstone_solid.png": {
+    "generation_records": [
+      "triplets/v2-hotstone"
+    ],
+    "sha256": "eb1d0e873e5f3e6c28943f7e9d816d33d467d0116c59e0e3adb74255cd95a0cf"
+  },
+  "review-06/v2/16x16/black_shale_margin.png": {
+    "generation_records": [
+      "triplets/v2-black_shale"
+    ],
+    "sha256": "9db470da878043871d059294672d829499f8d3d6c61c4c3dad1216dbb250b5d3"
+  },
+  "review-06/v2/16x16/black_shale_solid.png": {
+    "generation_records": [
+      "triplets/v2-black_shale"
+    ],
+    "sha256": "ad36a86dcad973dc11b7debaaf22186c0f47c7187e9926c92fb163ac3cb3922e"
+  },
+  "review-06/v3/16x16/coal_measures_margin.png": {
+    "generation_records": [
+      "triplets/v3-coal_measures"
+    ],
+    "sha256": "0d128d7ad1d04d0d63a20d78d8a95e92f68e7db3bfc9582d77c7db2c692aca67"
+  },
+  "review-06/v3/16x16/coal_measures_solid.png": {
+    "generation_records": [
+      "triplets/v3-coal_measures"
+    ],
+    "sha256": "8c21863427656f6f4dfa2f6f72dfed72ad426175d1da0ae8f9966852f477ec50"
+  },
+  "review-06/v3/16x16/ironstone_margin.png": {
+    "generation_records": [
+      "triplets/v3-ironstone"
+    ],
+    "sha256": "c42fec59084602ecace9c088b9ad61e909871998f446f37e62f75750dcd86c9f"
+  },
+  "review-06/v3/16x16/ironstone_solid.png": {
+    "generation_records": [
+      "triplets/v3-ironstone"
+    ],
+    "sha256": "88ca9d1988a039583846804390b0bd9f151d491133d13aa27d588af2815372c4"
+  },
+  "review-06/v3/16x16/copper_bloom_margin.png": {
+    "generation_records": [
+      "triplets/v3-copper_bloom"
+    ],
+    "sha256": "4e92a8ea81e4e5f51ddee93ebc23bef1e96d4118d0bb0411b99b4ffa5361ed92"
+  },
+  "review-06/v3/16x16/copper_bloom_solid.png": {
+    "generation_records": [
+      "triplets/v3-copper_bloom"
+    ],
+    "sha256": "f00d0e5d89533e998058c9d1e8b818db51393bda417262687c7e13d86de70d31"
+  },
+  "review-06/v3/16x16/tin_quartz_margin.png": {
+    "generation_records": [
+      "triplets/v3-tin_quartz"
+    ],
+    "sha256": "e31f73cb305b402b9453d2e49cde43b69c4dfecb14af9f1195190df1cf4c822d"
+  },
+  "review-06/v3/16x16/tin_quartz_solid.png": {
+    "generation_records": [
+      "triplets/v3-tin_quartz"
+    ],
+    "sha256": "ca0567029fee97585f24907060b9ead6074c4bc5591b1e2569ffeb8c2c2ed353"
+  },
+  "review-06/v3/16x16/brassroot_margin.png": {
+    "generation_records": [
+      "triplets/v3-brassroot"
+    ],
+    "sha256": "5958630aaa12053c054c1cb3a1ff2bc5ff16d32f55c35ac09686dccab6865d48"
+  },
+  "review-06/v3/16x16/brassroot_solid.png": {
+    "generation_records": [
+      "triplets/v3-brassroot"
+    ],
+    "sha256": "962dfbe429b696b063d223dbb2d3e7d4a370cb4373635275cf98b2131032e799"
+  },
+  "review-06/v3/16x16/evaporite_beds_margin.png": {
+    "generation_records": [
+      "triplets/v3-evaporite_beds"
+    ],
+    "sha256": "b7c4691ebd0acd4eb1b9966653dcfadc8b42ac448d9c5f1f7069a3daaa3790c2"
+  },
+  "review-06/v3/16x16/evaporite_beds_solid.png": {
+    "generation_records": [
+      "triplets/v3-evaporite_beds"
+    ],
+    "sha256": "6ea3e10be731197e9580a18c71610d6a1218c6b94997d22ef1561ab93961a241"
+  },
+  "review-06/v3/16x16/hotstone_margin.png": {
+    "generation_records": [
+      "triplets/v3-hotstone"
+    ],
+    "sha256": "dde20366d250a9618c514bf4830a5e6adb9ca840f52b044eee04e45e8aa60551"
+  },
+  "review-06/v3/16x16/hotstone_solid.png": {
+    "generation_records": [
+      "triplets/v3-hotstone"
+    ],
+    "sha256": "f19719068f5196cd5edb96fe5cb99e0009479856bd28c727ae89bef49247ef41"
+  },
+  "review-06/v3/16x16/black_shale_margin.png": {
+    "generation_records": [
+      "triplets/v3-black_shale"
+    ],
+    "sha256": "f04c2e38e5a7a885e29ad238d44163aabbb5821de041c6ccfb5d75bfdcb615bd"
+  },
+  "review-06/v3/16x16/black_shale_solid.png": {
+    "generation_records": [
+      "triplets/v3-black_shale"
+    ],
+    "sha256": "f29a96c7749fdbeac667ceccf563843f047da4a503a992a6a081253e32c65b94"
+  },
+  "supporting-review-01/textures/block/surface_sample_coal_measures.png": {
+    "generation_records": [
+      "supporting/coal_measures"
+    ],
+    "quadrant": "top left",
+    "sha256": "c3348cf4f00eac8bfe260a29348ae2860920845235233fdb7a31781310cef23c"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_coal_measures.png": {
+    "generation_records": [
+      "supporting/coal_measures"
+    ],
+    "quadrant": "top right",
+    "sha256": "44bb2d7ab531af0d8739a62ad8b1efeff50f5fc887a02c9cd233badb1893db16"
+  },
+  "supporting-review-01/textures/item/ore_chunk_coal_measures.png": {
+    "generation_records": [
+      "supporting/coal_measures"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "e0a341869aa400981456965434a8ccedb0f1f330920a38db71b2b901fc507928"
+  },
+  "supporting-review-01/textures/item/crushed_coal_measures.png": {
+    "generation_records": [
+      "supporting/coal_measures"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "34db3577019e40017c864cdba3190a56e617043819c601518048adfc9489162c"
+  },
+  "supporting-review-01/textures/block/surface_sample_ironstone.png": {
+    "generation_records": [
+      "supporting/ironstone"
+    ],
+    "quadrant": "top left",
+    "sha256": "f20b8108e28e13cbd9cca367916c7f66d14a5ec277078ea13ff710e5d1421dd8"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_ironstone.png": {
+    "generation_records": [
+      "supporting/ironstone"
+    ],
+    "quadrant": "top right",
+    "sha256": "010a0bd3dc902aaba28ac9dbf417eef7e0ea5bf0d3bf7d26e68b74981d9ecc27"
+  },
+  "supporting-review-01/textures/item/ore_chunk_ironstone.png": {
+    "generation_records": [
+      "supporting/ironstone"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "3609a3f62c79936cfc4522eb44758e7b165bacd07671688dd6a28b0c21aa970d"
+  },
+  "supporting-review-01/textures/item/crushed_ironstone.png": {
+    "generation_records": [
+      "supporting/ironstone"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "b1422c3ebee8d6292e34ccdd1fa8e1444a7c7b44a073afcb3c6917fc7981a0f8"
+  },
+  "supporting-review-01/textures/block/surface_sample_copper_bloom.png": {
+    "generation_records": [
+      "supporting/copper_bloom"
+    ],
+    "quadrant": "top left",
+    "sha256": "1f5ca33c5d38d6728720e67a3575f585ea5fea1352a48ab617d21f7067ad84c2"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_copper_bloom.png": {
+    "generation_records": [
+      "supporting/copper_bloom"
+    ],
+    "quadrant": "top right",
+    "sha256": "4137837578ec0dfcbdfd9d64bdbb9bc59c94a73bc8f877a776bde4c127813b44"
+  },
+  "supporting-review-01/textures/item/ore_chunk_copper_bloom.png": {
+    "generation_records": [
+      "supporting/copper_bloom"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "a3255b7177fca8d6b95e452b3b27cd193c1cb2025c83c2fa5ea243d48831b8bd"
+  },
+  "supporting-review-01/textures/item/crushed_copper_bloom.png": {
+    "generation_records": [
+      "supporting/copper_bloom"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "4f4c60eb7e872f6369d2f908537b648e9469a0bfa74b8066d2e86d55e8c5bdd2"
+  },
+  "supporting-review-01/textures/block/surface_sample_tin_quartz.png": {
+    "generation_records": [
+      "supporting/tin_quartz"
+    ],
+    "quadrant": "top left",
+    "sha256": "9e611460592d788375deb234929009c3b2d37f172b15db01d06a10c98350d090"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_tin_quartz.png": {
+    "generation_records": [
+      "supporting/tin_quartz"
+    ],
+    "quadrant": "top right",
+    "sha256": "29ff071263fbc2ef3c88fcea94f751b6578917b41dd18a44d942edfb703eeb0f"
+  },
+  "supporting-review-01/textures/item/ore_chunk_tin_quartz.png": {
+    "generation_records": [
+      "supporting/tin_quartz"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "df5fd9a858d632c27b57e6ffe1af03d7367e368818a9123423911a23288ffb48"
+  },
+  "supporting-review-01/textures/item/crushed_tin_quartz.png": {
+    "generation_records": [
+      "supporting/tin_quartz"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "c35acebb286b2f0d3bab336fc45796fdbe5978d44277559762eea8c8f732ce2a"
+  },
+  "supporting-review-01/textures/block/surface_sample_brassroot.png": {
+    "generation_records": [
+      "supporting/brassroot"
+    ],
+    "quadrant": "top left",
+    "sha256": "66b4c8fcaea6ce2e93ed5839a8901b3400786e6997d3293bdb332858062c1afe"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_brassroot.png": {
+    "generation_records": [
+      "supporting/brassroot"
+    ],
+    "quadrant": "top right",
+    "sha256": "0f88dd0ec57c88d038d3b639f20dd57f68f426c38f81361cd743f2ac82248bae"
+  },
+  "supporting-review-01/textures/item/ore_chunk_brassroot.png": {
+    "generation_records": [
+      "supporting/brassroot"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "2da425b5a3bf24bc79e745381c4e27855b85ac36572af6b16df30f4b84360c46"
+  },
+  "supporting-review-01/textures/item/crushed_brassroot.png": {
+    "generation_records": [
+      "supporting/brassroot"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "954ccf0a9698f6df906a6c7694d04696a52f9ef0f20bea6c3539d100cf117c8e"
+  },
+  "supporting-review-01/textures/block/surface_sample_evaporite_beds.png": {
+    "generation_records": [
+      "supporting/evaporite_beds"
+    ],
+    "quadrant": "top left",
+    "sha256": "4cb0ebc2df4567707077573f021d50e9566e283eb3a20bf5e904d0bc30a3662b"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_evaporite_beds.png": {
+    "generation_records": [
+      "supporting/evaporite_beds"
+    ],
+    "quadrant": "top right",
+    "sha256": "04a2d93c9ac3df43526b01d277a7683c1b77e2ba2d9431a73c838c4e81dbae7d"
+  },
+  "supporting-review-01/textures/item/ore_chunk_evaporite_beds.png": {
+    "generation_records": [
+      "supporting/evaporite_beds"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "df18f77d3a787f15c4e1b0bf6db6e7388494c1ee037b464ba2e1f47d6f61b720"
+  },
+  "supporting-review-01/textures/item/crushed_evaporite_beds.png": {
+    "generation_records": [
+      "supporting/evaporite_beds"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "6302c572c099854b1dbb46928de1f2e09c840b379a8046c530c83fa1f89f697c"
+  },
+  "supporting-review-01/textures/block/surface_sample_hotstone.png": {
+    "generation_records": [
+      "supporting/hotstone"
+    ],
+    "quadrant": "top left",
+    "sha256": "b025623cf754a6ea5308234e09db8ddc032fcface9e1bf2002a749712811b4e6"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_hotstone.png": {
+    "generation_records": [
+      "supporting/hotstone"
+    ],
+    "quadrant": "top right",
+    "sha256": "71030533e9de87e0a068ea75677ed535d4cd78b615c7288299fee2c6c013f02e"
+  },
+  "supporting-review-01/textures/item/ore_chunk_hotstone.png": {
+    "generation_records": [
+      "supporting/hotstone"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "0f1939c39e4ce0d4ed1c5775ee042c254583e7245f2a9061f71998e9a17e3057"
+  },
+  "supporting-review-01/textures/item/crushed_hotstone.png": {
+    "generation_records": [
+      "supporting/hotstone"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "f45afbd1a1a200a8c2f08d5fb3f2de5b1ebd86c45a589cf6d08fbcb6262a9c14"
+  },
+  "supporting-review-01/textures/block/surface_sample_black_shale.png": {
+    "generation_records": [
+      "supporting/black_shale"
+    ],
+    "quadrant": "top left",
+    "sha256": "347b74b1665a1ee122ea020bc34eb769a6d084547d3d08dffc3cc307c92591da"
+  },
+  "supporting-review-01/textures/item/small_ore_chunk_black_shale.png": {
+    "generation_records": [
+      "supporting/black_shale"
+    ],
+    "quadrant": "top right",
+    "sha256": "c1915e0207be3307195201c2e5e430f88671d54ab389dfbac1cccedec510497e"
+  },
+  "supporting-review-01/textures/item/ore_chunk_black_shale.png": {
+    "generation_records": [
+      "supporting/black_shale"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "f30d1d6ab17d7b39422fcb2b436234d8e111c35a0450441ab84adcc87072fccc"
+  },
+  "supporting-review-01/textures/item/crushed_black_shale.png": {
+    "generation_records": [
+      "supporting/black_shale"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "15b98650b465cdf8133b63a772b83f6c28aae6127d8a5e0e49a1e5541d314901"
+  },
+  "supporting-review-01/textures/item/aluminum_concentrate.png": {
+    "generation_records": [
+      "supporting/products_1"
+    ],
+    "quadrant": "top left",
+    "sha256": "f3a2068199ffe2356e1221ebe25eb92a78bd7bdee1e4f05f86b089bb399d3125"
+  },
+  "supporting-review-01/textures/item/amethyst_concentrate.png": {
+    "generation_records": [
+      "supporting/products_1"
+    ],
+    "quadrant": "top right",
+    "sha256": "bd29d1f6ad00175266c3446001879aa9d99de02a464d74ab1bd39cee6141e3fa"
+  },
+  "supporting-review-01/textures/item/cadmium_concentrate.png": {
+    "generation_records": [
+      "supporting/products_1"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "85eba18c0e0238ba977c5aa075d9be3f5aedac66d01869f9e5da01cc86871548"
+  },
+  "supporting-review-01/textures/item/coal_concentrate.png": {
+    "generation_records": [
+      "supporting/products_1"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "ab7c80ecdde438b7ebccb67694f954c5469afffc5eed15d36a1e5744670a03e9"
+  },
+  "supporting-review-01/textures/item/cobalt_concentrate.png": {
+    "generation_records": [
+      "supporting/products_2"
+    ],
+    "quadrant": "top left",
+    "sha256": "ab672c24b4a17f1b994a326d4b70ba70c544d6f5719c4f77a823508e429ae95d"
+  },
+  "supporting-review-01/textures/item/copper_concentrate.png": {
+    "generation_records": [
+      "supporting/products_2"
+    ],
+    "quadrant": "top right",
+    "sha256": "f668af4713d4fc83906bffa50eb85903925b005510ca2ac4c6e80d1b2b0a8d27"
+  },
+  "supporting-review-01/textures/item/emerald_concentrate.png": {
+    "generation_records": [
+      "supporting/products_2"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "56262f714c9b0fe2b383cb9f5ed529609034c5848a0b37988c19d8166074c3c8"
+  },
+  "supporting-review-01/textures/item/gold_concentrate.png": {
+    "generation_records": [
+      "supporting/products_2"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "9e331b196bceabcbec74d2e4f5b680fe2d8b8aa546d049d6816e15f0c449c08a"
+  },
+  "supporting-review-01/textures/item/iron_concentrate.png": {
+    "generation_records": [
+      "supporting/products_3"
+    ],
+    "quadrant": "top left",
+    "sha256": "2cd31f3245289353915413f35983b37779323b72da8499832f25534f052e3ce4"
+  },
+  "supporting-review-01/textures/item/lapis_concentrate.png": {
+    "generation_records": [
+      "supporting/products_3"
+    ],
+    "quadrant": "top right",
+    "sha256": "3d5d5f091fac2ffa1381e27c48dab60fb9cb520848d68a0de434ca858aa6bdd1"
+  },
+  "supporting-review-01/textures/item/lead_concentrate.png": {
+    "generation_records": [
+      "supporting/products_3"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "2fd9a7625f2906a611de5a0287070eed96a6614e44213f8b1ae6678191ef0913"
+  },
+  "supporting-review-01/textures/item/nickel_concentrate.png": {
+    "generation_records": [
+      "supporting/products_3"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "5e9e2c6434534658dbcbbeadfdaf3359b5a681b2a3d19e76b3e4d1aea9afb932"
+  },
+  "supporting-review-01/textures/item/osmium_concentrate.png": {
+    "generation_records": [
+      "supporting/products_4"
+    ],
+    "quadrant": "top left",
+    "sha256": "26855f786c42778111131786351b7dd98cc37998b4eb95b2808f2254b0620b4c"
+  },
+  "supporting-review-01/textures/item/quartz_concentrate.png": {
+    "generation_records": [
+      "supporting/products_4"
+    ],
+    "quadrant": "top right",
+    "sha256": "c723e50d2ba5d1a42aadd3106e447657570e536413ce09e98f34fd1611ce996f"
+  },
+  "supporting-review-01/textures/item/redstone_concentrate.png": {
+    "generation_records": [
+      "supporting/products_4"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "4ae412c5c1a32596af88195a5a36fdc6338ce1f5bce3b0e8a9be2b96ab801d57"
+  },
+  "supporting-review-01/textures/item/rock_salt_concentrate.png": {
+    "generation_records": [
+      "supporting/products_4"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "3e30b575ae8e128bc93a60625dd2cac7eaeb266a52fae82a6fe96b0f2aa9639e"
+  },
+  "supporting-review-01/textures/item/saltpeter_concentrate.png": {
+    "generation_records": [
+      "supporting/products_5"
+    ],
+    "quadrant": "top left",
+    "sha256": "e6b3693da115aaefebe2bd509c315aa983dff9efd71535969e1205dd88b779ed"
+  },
+  "supporting-review-01/textures/item/silver_concentrate.png": {
+    "generation_records": [
+      "supporting/products_5"
+    ],
+    "quadrant": "top right",
+    "sha256": "33ffd91d23dae7fdccfdcecfe367a46bffd8eb067df836ba4489cb2b15dd93ef"
+  },
+  "supporting-review-01/textures/item/sodium_chloride_concentrate.png": {
+    "generation_records": [
+      "supporting/products_5"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "a7f2059e9df9d23c9828001c91e7b09adc32bb71bfaa71e9a5b1d941f52625ee"
+  },
+  "supporting-review-01/textures/item/soul_sand_concentrate.png": {
+    "generation_records": [
+      "supporting/products_5"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "cf8ae5f930262b4a4800cba022f29e115de2f8faf0b7b9a7c17b3d71c886cd60"
+  },
+  "supporting-review-01/textures/item/sulfur_concentrate.png": {
+    "generation_records": [
+      "supporting/products_6"
+    ],
+    "quadrant": "top left",
+    "sha256": "063febcc39589b0ce7d2a0023131b9f69f01d1a55a12c7b4263eb8c3d23701d9"
+  },
+  "supporting-review-01/textures/item/thorium_concentrate.png": {
+    "generation_records": [
+      "supporting/products_6"
+    ],
+    "quadrant": "top right",
+    "sha256": "26967816a80769c82b96b9f0db4d5f6d0856f8786835aa567c8c70f4905bf92f"
+  },
+  "supporting-review-01/textures/item/tin_concentrate.png": {
+    "generation_records": [
+      "supporting/products_6"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "47525aa88f43b2010574b0f3e1ec3ebca5bffce1a2558198fa8610b2b9e20a9c"
+  },
+  "supporting-review-01/textures/item/titanium_concentrate.png": {
+    "generation_records": [
+      "supporting/products_6"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "2abadc7d620e708b9004835de9620836fc8da462b278baed2b1a35328239f848"
+  },
+  "supporting-review-01/textures/item/uranium_concentrate.png": {
+    "generation_records": [
+      "supporting/products_7"
+    ],
+    "quadrant": "top left",
+    "sha256": "07ac1b0c59e950c72ba1837eae47e02b8d752de616b89d36af7ee89aedf919fe"
+  },
+  "supporting-review-01/textures/item/zinc_concentrate.png": {
+    "generation_records": [
+      "supporting/products_7"
+    ],
+    "quadrant": "top right",
+    "sha256": "103fd193fe4096368053b6811deec3219915772044d0d0fb0766681b1838900d"
+  },
+  "supporting-review-01/textures/item/amethyst_chip.png": {
+    "generation_records": [
+      "supporting/products_7"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "e94ce6ae3968d5e059ea92097ecddbf37957b5f917f26a06a6d19ac8add9e811"
+  },
+  "supporting-review-01/textures/item/diamond_chip.png": {
+    "generation_records": [
+      "supporting/products_7"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "100c857407ace156e9de8826d7385409381502e69b28325ed9c44ed7ea4fa42f"
+  },
+  "supporting-review-01/textures/item/emerald_chip.png": {
+    "generation_records": [
+      "supporting/products_8"
+    ],
+    "quadrant": "top left",
+    "sha256": "efeb721004f9bdbe8026efb44bf4eec0abb1b679c7df35f2b52067063ff0cbb2"
+  },
+  "supporting-review-01/textures/item/molten_thorium_bucket.png": {
+    "generation_records": [
+      "supporting/products_8"
+    ],
+    "quadrant": "top right",
+    "sha256": "89cac6f243e406cc008378da3ee395e545d650569421fc1c8fe19dac5c2a6937"
+  },
+  "supporting-review-01/textures/item/molten_titanium_bucket.png": {
+    "generation_records": [
+      "supporting/products_8"
+    ],
+    "quadrant": "bottom left",
+    "sha256": "7d835dc9b176b9c4a859f3a47602a7444b2e69bcfb85912603b4319dc21d4dfd"
+  },
+  "supporting-review-01/textures/block/oil_bearing_shale.png": {
+    "generation_records": [
+      "supporting/products_8"
+    ],
+    "quadrant": "bottom right",
+    "sha256": "98a6fc4ada2b5a754ed1e8f2f393cc3b7556f413af8fafa18a5a37267ebe804b"
+  },
+  "supporting-review-01/textures/gui/aspect_badges.png": {
+    "generation_records": [
+      "supporting/badges_1",
+      "supporting/badges_2"
+    ],
+    "slot_ranges": [
+      "0–3",
+      "4–7"
+    ],
+    "sha256": "70cf3d3146eff46e79a69adbb7cf6b5b3e53104a2b4f134588a9992048ad4c1e"
+  }
+}

@@ -2,218 +2,82 @@
   "ambientocclusion": false,
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "better_ore_geology:block/copper_bloom_0_south",
+    "all": "better_ore_geology:block/surface_sample_copper_bloom",
     "particle": "#all"
   },
   "elements": [
     {
       "from": [
-        2,
+        3,
         0.02,
-        2
-      ],
-      "to": [
-        7,
-        2,
         5
       ],
-      "faces": {
-        "down": {
-          "texture": "#all",
-          "uv": [
-            9,
-            11,
-            14,
-            14
-          ]
-        },
-        "up": {
-          "texture": "#all",
-          "uv": [
-            9,
-            11,
-            14,
-            14
-          ]
-        },
-        "north": {
-          "texture": "#all",
-          "uv": [
-            9,
-            11,
-            14,
-            13
-          ]
-        },
-        "south": {
-          "texture": "#all",
-          "uv": [
-            9,
-            11,
-            14,
-            13
-          ]
-        },
-        "west": {
-          "texture": "#all",
-          "uv": [
-            9,
-            11,
-            14,
-            13
-          ]
-        },
-        "east": {
-          "texture": "#all",
-          "uv": [
-            9,
-            11,
-            14,
-            13
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        10,
-        0.02,
-        3
-      ],
       "to": [
-        15,
-        2,
-        8
+        5.0,
+        1.0,
+        6.5
       ],
       "faces": {
         "down": {
           "texture": "#all",
           "uv": [
-            4,
-            4,
-            9,
-            9
+            10,
+            5,
+            13,
+            7
           ]
         },
         "up": {
           "texture": "#all",
           "uv": [
-            4,
-            4,
-            9,
-            9
+            10,
+            5,
+            13,
+            7
           ]
         },
         "north": {
           "texture": "#all",
           "uv": [
-            4,
-            4,
-            9,
+            10,
+            5,
+            13,
             6
           ]
         },
         "south": {
           "texture": "#all",
           "uv": [
-            4,
-            4,
-            9,
+            10,
+            5,
+            13,
             6
           ]
         },
         "west": {
           "texture": "#all",
           "uv": [
-            4,
-            4,
-            9,
+            10,
+            5,
+            13,
             6
           ]
         },
         "east": {
           "texture": "#all",
           "uv": [
-            4,
-            4,
-            9,
+            10,
+            5,
+            13,
             6
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        3,
-        0.02,
-        9
-      ],
-      "to": [
-        7,
-        3,
-        12
-      ],
-      "faces": {
-        "down": {
-          "texture": "#all",
-          "uv": [
-            7,
-            7,
-            11,
-            10
-          ]
-        },
-        "up": {
-          "texture": "#all",
-          "uv": [
-            7,
-            7,
-            11,
-            10
-          ]
-        },
-        "north": {
-          "texture": "#all",
-          "uv": [
-            7,
-            7,
-            11,
-            10
-          ]
-        },
-        "south": {
-          "texture": "#all",
-          "uv": [
-            7,
-            7,
-            11,
-            10
-          ]
-        },
-        "west": {
-          "texture": "#all",
-          "uv": [
-            7,
-            7,
-            11,
-            10
-          ]
-        },
-        "east": {
-          "texture": "#all",
-          "uv": [
-            7,
-            7,
-            11,
-            10
           ]
         }
       },
       "rotation": {
         "origin": [
-          5.0,
+          4.0,
           0,
-          10.5
+          5.75
         ],
         "axis": "y",
         "angle": -22.5,
@@ -222,80 +86,148 @@
     },
     {
       "from": [
-        9,
+        7,
         0.02,
-        10
+        7
       ],
       "to": [
-        14,
-        3,
-        14
+        9.0,
+        1.0,
+        8.0
       ],
       "faces": {
         "down": {
           "texture": "#all",
           "uv": [
-            6,
-            10,
-            11,
-            14
+            9,
+            5,
+            12,
+            7
           ]
         },
         "up": {
           "texture": "#all",
           "uv": [
-            6,
-            10,
-            11,
-            14
+            9,
+            5,
+            12,
+            7
           ]
         },
         "north": {
           "texture": "#all",
           "uv": [
-            6,
-            10,
-            11,
-            13
+            9,
+            5,
+            12,
+            6
           ]
         },
         "south": {
           "texture": "#all",
           "uv": [
-            6,
-            10,
-            11,
-            13
+            9,
+            5,
+            12,
+            6
           ]
         },
         "west": {
           "texture": "#all",
           "uv": [
-            6,
-            10,
-            11,
-            13
+            9,
+            5,
+            12,
+            6
           ]
         },
         "east": {
           "texture": "#all",
           "uv": [
-            6,
-            10,
-            11,
-            13
+            9,
+            5,
+            12,
+            6
           ]
         }
       },
       "rotation": {
         "origin": [
-          11.5,
+          8.0,
           0,
-          12.0
+          7.5
         ],
         "axis": "y",
-        "angle": 22.5,
+        "angle": -22.5,
         "rescale": false
+      }
+    },
+    {
+      "from": [
+        12,
+        0.02,
+        10
+      ],
+      "to": [
+        13.0,
+        1.0,
+        11.5
+      ],
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            3,
+            4,
+            6,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            3,
+            4,
+            6,
+            6
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            3,
+            4,
+            6,
+            5
+          ]
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            3,
+            4,
+            6,
+            5
+          ]
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            3,
+            4,
+            6,
+            5
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            3,
+            4,
+            6,
+            5
+          ]
+        }
       }
     }
   ]

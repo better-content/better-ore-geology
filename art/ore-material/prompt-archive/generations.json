@@ -1,0 +1,876 @@
+{
+  "capability-test/nugget": {
+    "prompt_file": "prompt-archive/prompts/capability-test/nugget.txt",
+    "prompt_utf8_sha256": "f1ba6d4e6dca1206dad0a3bc9586585f97e611964443428cf66efc9b4afa7d2e",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-021d5d2e-f4ee-48e6-9573-348e4d9073c2",
+    "generation_id": "5ebd201f-2e12-44e3-a2ac-2a2c916f369d",
+    "timestamp": "2026-12-05T22:46:24.227Z",
+    "master_sha256": "58530275de8a15f391203bff69d502a931102534104345113a70c3090b6464aa",
+    "master_paths": [
+      "prompt-archive/historical-masters/nugget.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/coal_measures": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/coal_measures.txt",
+    "prompt_utf8_sha256": "1a43cb51e899905e5356c62cf964e921a53f8c250eea627eb71dead94d1c2fec",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-9751c7b0-5a9d-44bc-89dd-6b3a8a06d7c7",
+    "generation_id": "dd516d16-0669-479b-be38-d7c1efdf7ef2",
+    "timestamp": "2026-12-05T23:48:57.192Z",
+    "master_sha256": "ccf435dd7338de5231b6da23cb4b340d200cc352db8919334172489f6acadebd",
+    "master_paths": [
+      "review-01/masters/coal_measures.png",
+      "review-02/masters/coal_measures.png",
+      "review-03/v1/masters/coal_measures.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/ironstone": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/ironstone.txt",
+    "prompt_utf8_sha256": "832b0898c95803d0ba873afb93a3ba8a03063b0405a862fcb6f139fde02e8515",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-390fd7f3-3ea6-428f-94ac-fcb0d95ba35c",
+    "generation_id": "98188329-eb3b-4d0b-8799-d71af309682e",
+    "timestamp": "2026-12-05T23:49:27.411Z",
+    "master_sha256": "e0478513e0bbb2b792e7dd42c394c513433cf0eaefdc46f9ff3430b9997785cc",
+    "master_paths": [
+      "review-01/masters/ironstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/copper_bloom": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/copper_bloom.txt",
+    "prompt_utf8_sha256": "d756e96c20a16425d2186c5d7378ba59b6a9b68f41a106bad9cbf7457f31807f",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-0290d5e8-65e6-4896-a4f7-dff481feb790",
+    "generation_id": "f455088e-4de9-4c78-990a-89e2dfa508e9",
+    "timestamp": "2026-12-05T23:49:11.436Z",
+    "master_sha256": "b9bc8baef4869cda47f6ab65eb6c41322f6fe2ed8a25b9899e37c69d3bce4b9a",
+    "master_paths": [
+      "review-01/masters/copper_bloom.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/tin_quartz": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/tin_quartz.txt",
+    "prompt_utf8_sha256": "ed3a450aa5c3c8e82869d43a5ab5f7437ec3a6c0d9b6c4cdc5ab83c0d7a277be",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-f4a613d3-fda7-4acb-ac03-a890144fa3fa",
+    "generation_id": "92da380c-2339-44fd-92ad-d1a43645b724",
+    "timestamp": "2026-12-05T23:50:30.228Z",
+    "master_sha256": "a72711b8e0462aa47da7bb174837e04b31d21c7870d72bc2456d26aba50f19af",
+    "master_paths": [
+      "review-01/masters/tin_quartz.png",
+      "review-02/masters/tin_quartz.png",
+      "review-03/v1/masters/tin_quartz.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/brassroot": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/brassroot.txt",
+    "prompt_utf8_sha256": "106ca6dd351ae8ac362ee1865e96a612f801312e5ec115f537ce062a31e44f96",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-be57e600-2ad1-48bd-8ddd-5d9512b22d79",
+    "generation_id": "ad80920a-175e-439c-8e5e-23d1939c1721",
+    "timestamp": "2026-12-05T23:49:42.846Z",
+    "master_sha256": "8a81d39d29e2cc9351e6e2e8a7c05cdbba313d7f4eb624ff95f1c5e75ee9daf9",
+    "master_paths": [
+      "review-01/masters/brassroot.png",
+      "review-02/masters/brassroot.png",
+      "review-03/v1/masters/brassroot.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/evaporite_beds": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/evaporite_beds.txt",
+    "prompt_utf8_sha256": "c99c447f228a8c8f9b4547d2c5262de1047aae0addbc38f7549d948dd9373927",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-b8e65228-9814-4a9b-b1ae-01c4b4ff52a5",
+    "generation_id": "e1cc9dae-1920-4a36-a051-ca0d124cca18",
+    "timestamp": "2026-12-05T23:50:15.944Z",
+    "master_sha256": "7b9a3caad7235ff9d9445489e91d57d6a486ec0909654d0ca34473c8b9a42de2",
+    "master_paths": [
+      "review-01/masters/evaporite_beds.png",
+      "review-02/masters/evaporite_beds.png",
+      "review-03/v1/masters/evaporite_beds.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/hotstone": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/hotstone.txt",
+    "prompt_utf8_sha256": "ccce29b37cc0b9b9d907af98d74d1dca3ba04bf967f209a90cea64b0a13562e9",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-1188beda-17b2-4c41-a9bc-d71688d03455",
+    "generation_id": "54a151a7-5c7a-4f94-b0d0-65634c161418",
+    "timestamp": "2026-12-05T23:50:47.876Z",
+    "master_sha256": "f06ba3a43ca144b5b8252c9bb2e2d47c6be561f1baebbde9a65d25bd68e8d573",
+    "master_paths": [
+      "review-01/masters/hotstone.png",
+      "review-02/masters/hotstone.png",
+      "review-03/v1/masters/hotstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "first-pairs/black_shale": {
+    "prompt_file": "prompt-archive/prompts/first-pairs/black_shale.txt",
+    "prompt_utf8_sha256": "807d0bf16a3f897be300d0c6b3d9034042173c2954fd8f8e2772d0ce51f385a9",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-b3d31d8e-23fc-49af-9048-3f7618eaa1c0",
+    "generation_id": "daaa3005-684a-4ab5-89fd-697a294f0514",
+    "timestamp": "2026-12-05T23:50:01.156Z",
+    "master_sha256": "da9226a63ec236f613fc85c568b6a2e009bc48c34f8ab73160e3227e08910794",
+    "master_paths": [
+      "prompt-archive/historical-masters/black_shale.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "shale-revision/black_shale_revised": {
+    "prompt_file": "prompt-archive/prompts/shale-revision/black_shale_revised.txt",
+    "prompt_utf8_sha256": "7db59ae19db540f6e4d25ae332cb0c18c7e4e8ba6bb074ca38a882fef8587273",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-4ab250f7-19a1-416c-ba77-58accb8ed01d",
+    "generation_id": "2a24fb43-6b87-4c9d-bf17-665fb0796f1b",
+    "timestamp": "2026-12-05T23:52:54.347Z",
+    "master_sha256": "463d793669b921a453ddded2daafccba91bae0375e31710a68e48f764a48b11c",
+    "master_paths": [
+      "review-01/masters/black_shale.png",
+      "review-02/masters/black_shale.png",
+      "review-03/v1/masters/black_shale.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "iron-copper-revision/copper_bloom": {
+    "prompt_file": "prompt-archive/prompts/iron-copper-revision/copper_bloom.txt",
+    "prompt_utf8_sha256": "fcd5974a47f2533741a98dfb3ef780895c1b69152d27ea0e9b1598aff7a606a8",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-54f71cc4-6577-4ce0-9860-10910af4dd38",
+    "generation_id": "ed64335c-19c4-4c8a-81c0-1e437f0b57df",
+    "timestamp": "2026-12-05T23:58:03.281Z",
+    "master_sha256": "f52af547b4d17de84d2acddfe873a4c6d7e5c475758fe8932e38893aae6ac7c1",
+    "master_paths": [
+      "review-02/masters/copper_bloom.png",
+      "review-03/v1/masters/copper_bloom.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "iron-copper-revision/ironstone": {
+    "prompt_file": "prompt-archive/prompts/iron-copper-revision/ironstone.txt",
+    "prompt_utf8_sha256": "3f5e0cae86b0d300289ea0821a3570db1f6eef4f8817220cc58784cbcf52f031",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [],
+    "image_output_id": "exec-5ca8508d-8eb1-4e8f-8e1e-5d5ff11ef16d",
+    "generation_id": "633eb182-145c-4703-ad7d-c6669520c7d3",
+    "timestamp": "2026-12-05T23:58:18.629Z",
+    "master_sha256": "b40ca51c15680e30865c88d08b68d47470002eb9566993f1516c6cf5a5e1f76a",
+    "master_paths": [
+      "review-02/masters/ironstone.png",
+      "review-03/v1/masters/ironstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-coal_measures": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-coal_measures.txt",
+    "prompt_utf8_sha256": "30d276478393e88136d836511d251cb94d5c33071b2e3b9cb1d368a7fcf281c2",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/coal_measures.png",
+        "sha256": "ccf435dd7338de5231b6da23cb4b340d200cc352db8919334172489f6acadebd"
+      }
+    ],
+    "image_output_id": "exec-81f3e17e-985d-450a-a565-ac3a8f690efb",
+    "generation_id": "10a9dc01-f9cd-45e8-89e7-4e668fbb0eeb",
+    "timestamp": "2026-12-06T00:00:44.839Z",
+    "master_sha256": "ee785282358a2b2c6b62e654b16d49ff70552390c76b6494e635c9b24f0b4a50",
+    "master_paths": [
+      "review-03/v2/masters/coal_measures.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-ironstone": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-ironstone.txt",
+    "prompt_utf8_sha256": "8f3203fd2ad23a3258bb8a0df87edb3c960a9b60763569eca1984fb752efafbb",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/ironstone.png",
+        "sha256": "b40ca51c15680e30865c88d08b68d47470002eb9566993f1516c6cf5a5e1f76a"
+      }
+    ],
+    "image_output_id": "exec-334efa3d-fa7c-41d3-93e9-316d60b29a98",
+    "generation_id": "3873f5a6-f301-4668-8d15-5c70443cae42",
+    "timestamp": "2026-12-06T00:01:02.362Z",
+    "master_sha256": "5cacccfd27ad89d69f1910a1a2220762df7ed2b74ab13e7e000581afcca71162",
+    "master_paths": [
+      "review-03/v2/masters/ironstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-copper_bloom": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-copper_bloom.txt",
+    "prompt_utf8_sha256": "f9064c056c7dd4c0b87d550ce8629b3a3a0ff121848fb587003f751d4bbe3d33",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/copper_bloom.png",
+        "sha256": "f52af547b4d17de84d2acddfe873a4c6d7e5c475758fe8932e38893aae6ac7c1"
+      }
+    ],
+    "image_output_id": "exec-bbb5b104-33a5-4916-8c64-ac36266c7fc8",
+    "generation_id": "c448bbc1-9a9e-4850-b722-5a15155a88ba",
+    "timestamp": "2026-12-06T00:01:22.942Z",
+    "master_sha256": "44ba12ea06c34a2db103c7a4f63af0e961f7840235d808abfc921ec96ba7fb44",
+    "master_paths": [
+      "review-03/v2/masters/copper_bloom.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-tin_quartz": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-tin_quartz.txt",
+    "prompt_utf8_sha256": "d89c20df65723b105acce2ea47ff7693e7bf2182c2c14ad04b3d146bb6fdeec4",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/tin_quartz.png",
+        "sha256": "a72711b8e0462aa47da7bb174837e04b31d21c7870d72bc2456d26aba50f19af"
+      }
+    ],
+    "image_output_id": "exec-e014486e-e71c-46a1-b5e3-93db8b4041d1",
+    "generation_id": "46fd783c-fdd5-44ec-b34e-fa9e9f4cd17c",
+    "timestamp": "2026-12-06T00:01:43.939Z",
+    "master_sha256": "bc9fecb4f3fddb40af901cda914e12f0cf52ab9fc7e195f0896c2b551332ff0c",
+    "master_paths": [
+      "review-03/v2/masters/tin_quartz.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-brassroot": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-brassroot.txt",
+    "prompt_utf8_sha256": "51d5023fe27597aefd9c693e90c198139e2f0756a59738197a5139f2789b3cd9",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/brassroot.png",
+        "sha256": "8a81d39d29e2cc9351e6e2e8a7c05cdbba313d7f4eb624ff95f1c5e75ee9daf9"
+      }
+    ],
+    "image_output_id": "exec-ea2092ea-c51d-474b-bb2c-1b3a43c84679",
+    "generation_id": "4bd82e6a-17c6-4fab-b6e9-4f79da53cf2f",
+    "timestamp": "2026-12-06T00:02:26.174Z",
+    "master_sha256": "96572e8131b0acbaa0cbebc9229530f1f89b32f7c934683a0f5a2b2f457d0948",
+    "master_paths": [
+      "review-03/v2/masters/brassroot.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-evaporite_beds": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-evaporite_beds.txt",
+    "prompt_utf8_sha256": "17130e9870ea05ff8343f04a42e275f68f7d93d3a0fbbaeca31f591759d28bc9",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/evaporite_beds.png",
+        "sha256": "7b9a3caad7235ff9d9445489e91d57d6a486ec0909654d0ca34473c8b9a42de2"
+      }
+    ],
+    "image_output_id": "exec-63061369-cb62-487f-a3ae-93376199ef6f",
+    "generation_id": "358467c6-8633-457f-a5c7-b8849bca0662",
+    "timestamp": "2026-12-06T00:02:44.559Z",
+    "master_sha256": "92b0bc6f4f2600c383021df886325593a8270ce93304a2fb60f79aabe1771eeb",
+    "master_paths": [
+      "review-03/v2/masters/evaporite_beds.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-hotstone": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-hotstone.txt",
+    "prompt_utf8_sha256": "892545dfa988e69c7c14aceec0d6e5f2a8855698956df59f314dc258495fe373",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/hotstone.png",
+        "sha256": "f06ba3a43ca144b5b8252c9bb2e2d47c6be561f1baebbde9a65d25bd68e8d573"
+      }
+    ],
+    "image_output_id": "exec-9c05bbd2-db1f-464b-b7f4-75cc1ac40d55",
+    "generation_id": "2114aa6c-f8b5-489e-8b72-58a552d5072e",
+    "timestamp": "2026-12-06T00:02:07.255Z",
+    "master_sha256": "b9639826d91469343d17d7027e2d06570b055fb762a5969fcf1351211139e865",
+    "master_paths": [
+      "review-03/v2/masters/hotstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v2-black_shale": {
+    "prompt_file": "prompt-archive/prompts/triplets/v2-black_shale.txt",
+    "prompt_utf8_sha256": "eb7538b80719f4b5e5e4ff46a42ddaf50652f25ae8c1ccf37a71ef223cb29e3b",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/black_shale.png",
+        "sha256": "463d793669b921a453ddded2daafccba91bae0375e31710a68e48f764a48b11c"
+      }
+    ],
+    "image_output_id": "exec-3783fe34-90ff-4096-b1e5-82fdcc943449",
+    "generation_id": "d97bd29b-8db5-4c8a-9b88-6e62eab246ee",
+    "timestamp": "2026-12-06T00:03:01.547Z",
+    "master_sha256": "e287342ce6704c0226062d4d97fafa1f5ecd01c5d9227b75cec8ff46e20d4f1b",
+    "master_paths": [
+      "review-03/v2/masters/black_shale.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-coal_measures": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-coal_measures.txt",
+    "prompt_utf8_sha256": "06605c43c71415597605d36096cc914324fde0346eced0afd27dbcd9b8b3dcd4",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/coal_measures.png",
+        "sha256": "ccf435dd7338de5231b6da23cb4b340d200cc352db8919334172489f6acadebd"
+      }
+    ],
+    "image_output_id": "exec-6540cf07-d46e-4497-8517-62b9ee31972d",
+    "generation_id": "b24a5dc2-3111-452f-903c-88d1388addb6",
+    "timestamp": "2026-12-06T00:03:03.738Z",
+    "master_sha256": "d27d6e18f32bcccedfc7498b0e5eb611ff4f798c654c05aac264c96e5ebed8c2",
+    "master_paths": [
+      "review-03/v3/masters/coal_measures.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-ironstone": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-ironstone.txt",
+    "prompt_utf8_sha256": "ab88dd00b8a280978033ead99bef3027754d013b0e4287530f16f0f52583ba3e",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/ironstone.png",
+        "sha256": "b40ca51c15680e30865c88d08b68d47470002eb9566993f1516c6cf5a5e1f76a"
+      }
+    ],
+    "image_output_id": "exec-8b1c8cd4-87b1-4f3c-828b-bd9315ff4644",
+    "generation_id": "2f4745fe-ab22-451b-998f-075dedaf0633",
+    "timestamp": "2026-12-06T00:03:23.237Z",
+    "master_sha256": "4f1426a801f255d805c00c1c13cbfd89f7872b2ee95f0c3353e89721860661c6",
+    "master_paths": [
+      "review-03/v3/masters/ironstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-copper_bloom": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-copper_bloom.txt",
+    "prompt_utf8_sha256": "150d53e92288960f06e7a9f582849035836de63e01adebb7c7f711cf1f83d580",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/copper_bloom.png",
+        "sha256": "f52af547b4d17de84d2acddfe873a4c6d7e5c475758fe8932e38893aae6ac7c1"
+      }
+    ],
+    "image_output_id": "exec-c8234821-9939-40f4-a522-0dd7c348ffc6",
+    "generation_id": "9966d508-4900-44b7-999e-08ab3c1ff988",
+    "timestamp": "2026-12-06T00:03:44.559Z",
+    "master_sha256": "605118a547109f9064e90f9ea4ffbf3f4d3fea77bf155efd37f98faf88dfe316",
+    "master_paths": [
+      "review-03/v3/masters/copper_bloom.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-tin_quartz": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-tin_quartz.txt",
+    "prompt_utf8_sha256": "1f0346900e1eeda974544325110026fbafd0606d6efed036c153402744afdbc2",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/tin_quartz.png",
+        "sha256": "a72711b8e0462aa47da7bb174837e04b31d21c7870d72bc2456d26aba50f19af"
+      }
+    ],
+    "image_output_id": "exec-6ea41414-4ce9-41ce-ab1c-b8db9495be81",
+    "generation_id": "b5824bc5-c198-4fb0-a77b-222fc40e6e85",
+    "timestamp": "2026-12-06T00:04:03.935Z",
+    "master_sha256": "2874b9235995ea70fdf0ebfab619fee23890ae04be4de62926df6aad2415afef",
+    "master_paths": [
+      "review-03/v3/masters/tin_quartz.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-brassroot": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-brassroot.txt",
+    "prompt_utf8_sha256": "dbef309970ab1e95022c676c4946b3e26bab3d6f2ee90366e360214b4cd51ca5",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/brassroot.png",
+        "sha256": "8a81d39d29e2cc9351e6e2e8a7c05cdbba313d7f4eb624ff95f1c5e75ee9daf9"
+      }
+    ],
+    "image_output_id": "exec-9ca86a92-c838-4392-b1b3-d930329e8bde",
+    "generation_id": "462c25fc-3771-4cec-83c4-5174e1170d75",
+    "timestamp": "2026-12-06T00:04:25.787Z",
+    "master_sha256": "797134df8971c3d971d0bec5c134c063a60b742b8c56d915a049312beef16c15",
+    "master_paths": [
+      "review-03/v3/masters/brassroot.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-evaporite_beds": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-evaporite_beds.txt",
+    "prompt_utf8_sha256": "d217d4e8b307f14fc0639f5795d74a45dee1d377a0009156a41c361d91195f65",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/evaporite_beds.png",
+        "sha256": "7b9a3caad7235ff9d9445489e91d57d6a486ec0909654d0ca34473c8b9a42de2"
+      }
+    ],
+    "image_output_id": "exec-ef051c79-f142-4000-9cf1-1cd797d03543",
+    "generation_id": "501b9c1b-4b49-43eb-aa3d-f61e41220e99",
+    "timestamp": "2026-12-06T00:04:44.741Z",
+    "master_sha256": "18b1bff1f604a4c3055ddad1ce74b9c43ef8482bc0533ad7612cab37e7182798",
+    "master_paths": [
+      "review-03/v3/masters/evaporite_beds.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-hotstone": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-hotstone.txt",
+    "prompt_utf8_sha256": "5352b47f5a0b082c07399dd7b9cd100d5ca3567d1aed933b5176e3ff7c0d5c72",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/hotstone.png",
+        "sha256": "f06ba3a43ca144b5b8252c9bb2e2d47c6be561f1baebbde9a65d25bd68e8d573"
+      }
+    ],
+    "image_output_id": "exec-3ec88b0b-6339-43a5-8b09-8e9c77f4821f",
+    "generation_id": "6314c41b-18cc-41eb-ba3b-49f809952d15",
+    "timestamp": "2026-12-06T00:05:04.041Z",
+    "master_sha256": "8fda76d2f947c51f61c71349b4938ef0c9b298a1cce2fba3ca56074214791a80",
+    "master_paths": [
+      "review-03/v3/masters/hotstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "triplets/v3-black_shale": {
+    "prompt_file": "prompt-archive/prompts/triplets/v3-black_shale.txt",
+    "prompt_utf8_sha256": "8639a3bbe88e5fc44b7caa31999a9668193004638b281a71cb0c18fb96bf971e",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "review-02/masters/black_shale.png",
+        "sha256": "463d793669b921a453ddded2daafccba91bae0375e31710a68e48f764a48b11c"
+      }
+    ],
+    "image_output_id": "exec-c7754f78-0046-43c8-b640-bba53074862c",
+    "generation_id": "a24aab13-a8d0-4962-9262-c8917ea615f7",
+    "timestamp": "2026-12-06T00:05:20.978Z",
+    "master_sha256": "d7617f5c2813280ec3c72c0d7e3bab0413630e56176f8e94c94f72aa393fc03e",
+    "master_paths": [
+      "review-03/v3/masters/black_shale.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/coal_measures": {
+    "prompt_file": "prompt-archive/prompts/supporting/coal_measures.txt",
+    "prompt_utf8_sha256": "9f30b7b42e8733be5b149d60ab2fc095366b3cae9acd998726d74b26e8f5982e",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/coal_measures.png",
+        "sha256": "1f48afdaaaf9681c3b9267c0db2cabbee4ffa9fc64fbb02a2d517fad656f603f"
+      }
+    ],
+    "image_output_id": "exec-d6cc0241-9cba-491c-836c-cdf7617f2857",
+    "generation_id": "b10acbe0-12af-4a82-bd4e-f574e4356216",
+    "timestamp": "2026-12-06T00:19:44.944Z",
+    "master_sha256": "32660b4d3c266fe9b1d1814f5ac01f58118243199cd2aa346b5a37b5b4c1bfbc",
+    "master_paths": [
+      "supporting-review-01/masters/coal_measures.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/ironstone": {
+    "prompt_file": "prompt-archive/prompts/supporting/ironstone.txt",
+    "prompt_utf8_sha256": "a8531d41368535894a16382c295f3a4c63f98cab24eec7f1ab0d3b696c11b060",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/ironstone.png",
+        "sha256": "ea3695fd497bb280c937c49b5b3c518b52e96234b1f9a8535922b387f74caa08"
+      }
+    ],
+    "image_output_id": "exec-6eb51416-9feb-40ee-8b5d-6f060160f5fa",
+    "generation_id": "2861f722-08a2-4285-84f9-c51a75e02355",
+    "timestamp": "2026-12-06T00:20:29.070Z",
+    "master_sha256": "fb8bb55554266c6ced7d05c465aab4e23e4012d0398bf6a70ca6fd9bda6e78b5",
+    "master_paths": [
+      "supporting-review-01/masters/ironstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/copper_bloom": {
+    "prompt_file": "prompt-archive/prompts/supporting/copper_bloom.txt",
+    "prompt_utf8_sha256": "12ea6e0b85ab8a68df8c8f7a9f719fe4b93ce704d66bd85c5c27cd5eb2bed989",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/copper_bloom.png",
+        "sha256": "584f6b5e88a73c1a8af91cc9374a04b1c3058aeaa8e787d9d41b7edfbbbfdd45"
+      }
+    ],
+    "image_output_id": "exec-cdefe622-c64d-458e-8f22-e380e002dfcc",
+    "generation_id": "f22c1c00-b9bb-4127-845d-a3ae85959846",
+    "timestamp": "2026-12-06T00:20:03.945Z",
+    "master_sha256": "e3abed9cffe3886b29d162fe26f0185f686f6d33c73f278160db8573f2203bcb",
+    "master_paths": [
+      "supporting-review-01/masters/copper_bloom.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/tin_quartz": {
+    "prompt_file": "prompt-archive/prompts/supporting/tin_quartz.txt",
+    "prompt_utf8_sha256": "18cf806a686dffe0180f5ff39f5c3b48d8aadcfac7ad04dd020001061543bc1a",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/tin_quartz.png",
+        "sha256": "e69704eb8f63e1fd0d5b561a86a2f3c01fbd5ca0022e08733d3f7305cf29d9e7"
+      }
+    ],
+    "image_output_id": "exec-93888fc9-86a4-4e5a-8a7b-0ca71b164ef2",
+    "generation_id": "bb9b821d-c23d-40e3-9c62-78faa705caa0",
+    "timestamp": "2026-12-06T00:20:50.271Z",
+    "master_sha256": "c3645a5ce1463819ac64e318acd0121bbb5473afba3f7346782422f372ed995b",
+    "master_paths": [
+      "supporting-review-01/masters/tin_quartz.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/brassroot": {
+    "prompt_file": "prompt-archive/prompts/supporting/brassroot.txt",
+    "prompt_utf8_sha256": "e3234c5e799a7d2528971e5c897f5aa3a79141daf8b474bc2138abe72e9a81c4",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/brassroot.png",
+        "sha256": "1013ec1dab0ca8ff5805efd4de7e02eae2eadca0ee6f2ed395056087f6e25458"
+      }
+    ],
+    "image_output_id": "exec-96701f09-2d03-4947-aec6-57a835368be4",
+    "generation_id": "76bacb8e-fe80-4b25-8359-919cf3ca8af0",
+    "timestamp": "2026-12-06T00:21:11.107Z",
+    "master_sha256": "7e5fea08d70586652f27dd712226c3dc839903f7c6f44fca0aecbdf8a01a7d87",
+    "master_paths": [
+      "supporting-review-01/masters/brassroot.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/evaporite_beds": {
+    "prompt_file": "prompt-archive/prompts/supporting/evaporite_beds.txt",
+    "prompt_utf8_sha256": "1245acbe24f01a78e956649812aee62a4d14c5161069c930f610594459b91345",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/evaporite_beds.png",
+        "sha256": "072d664884b495b8559e7c11719355e0d2702b0a1c341320c2456e36ae1e4494"
+      }
+    ],
+    "image_output_id": "exec-fe1614de-1e3c-4d38-b1b1-d706c0c8927d",
+    "generation_id": "ff40599c-33f7-4571-8aa1-4af5d6e70d73",
+    "timestamp": "2026-12-06T00:21:56.570Z",
+    "master_sha256": "ed6af8ae61bb57f3bd49bcf3b28d9b2a8ec0219ba81b93f3a3cfa9aaa8a92985",
+    "master_paths": [
+      "supporting-review-01/masters/evaporite_beds.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/hotstone": {
+    "prompt_file": "prompt-archive/prompts/supporting/hotstone.txt",
+    "prompt_utf8_sha256": "1c63baccd763e10bb8f54544d6ced54405bba0bf945b75f2a3a450907a0b080f",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/hotstone.png",
+        "sha256": "aec3ffa8e847a7d9e0d674c1ee90f19d6876c5b91c1421969fc121da3b74e3dc"
+      }
+    ],
+    "image_output_id": "exec-1d6c923e-9504-4434-b875-e25d1d819386",
+    "generation_id": "b828639b-6f4f-4b65-a4c0-1116bd0dcf25",
+    "timestamp": "2026-12-06T00:21:35.792Z",
+    "master_sha256": "499ac6591808ad2e1a8b876d7602cd4e0985200136e639748cb12aad47ebf1f0",
+    "master_paths": [
+      "supporting-review-01/masters/hotstone.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/black_shale": {
+    "prompt_file": "prompt-archive/prompts/supporting/black_shale.txt",
+    "prompt_utf8_sha256": "f6e20c05391bb642f0841bb64a41c555df3a0390c8648ea8b1023d8ffb365d46",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/black_shale.png",
+        "sha256": "d4857fa90669a7c1c2fa999cced0bfa5ef863d3529bdaf80086164a99d205c07"
+      }
+    ],
+    "image_output_id": "exec-e6841f80-509c-4e0d-b695-17ac81057c7e",
+    "generation_id": "0bf19327-74b4-4947-a708-f06b0af2195a",
+    "timestamp": "2026-12-06T00:22:14.406Z",
+    "master_sha256": "d7f259f4f83796b2b03ef8becca436f1fd038499f71e9840e814907940d9e102",
+    "master_paths": [
+      "supporting-review-01/masters/black_shale.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_1": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_1.txt",
+    "prompt_utf8_sha256": "f2c4be4355ba3cdb1285a974884e898a8e030892f306d18d2af9915e60ff9eca",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-b47aab99-6de7-4df4-b336-b01325bac82a",
+    "generation_id": "067efb5c-2330-426c-8d2f-3526e0e21a91",
+    "timestamp": "2026-12-06T00:21:52.073Z",
+    "master_sha256": "480f31d865cd380670612c178a4474fbbb7d731ac69ea4365e81e9620cb05b3a",
+    "master_paths": [
+      "supporting-review-01/masters/products_1.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_2": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_2.txt",
+    "prompt_utf8_sha256": "af14b3a4984edc951ec3e4793eab0cb6530a8e825738c72220c684dd05400519",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-7bd66bef-22fe-45c9-b401-a7b240b0f62a",
+    "generation_id": "7ce36cb0-fce3-4058-b2d8-872683776ddb",
+    "timestamp": "2026-12-06T00:22:21.218Z",
+    "master_sha256": "5d1fdc5c97a98a87ee0c498069a48fcfcb848639f3a8e111f18462c1f702dd46",
+    "master_paths": [
+      "supporting-review-01/masters/products_2.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_3": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_3.txt",
+    "prompt_utf8_sha256": "633c9c418664779d5f497794139bf4c9c3598dcf2cb1fcfee2a61e2faa6a019e",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-277b0ac2-21f4-4e3e-9df2-8eb282d8fe43",
+    "generation_id": "ca209961-7074-40e5-86da-38855a35b4bc",
+    "timestamp": "2026-12-06T00:22:29.392Z",
+    "master_sha256": "e650c14f15ec2b9a7f45a68bcdbcce0887bd2d4e1df41ebf8f2039b7a7c36505",
+    "master_paths": [
+      "supporting-review-01/masters/products_3.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_4": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_4.txt",
+    "prompt_utf8_sha256": "77009f7bf4f20cb0418d60dcfa03fb42bfc4deb1fc87cc1f3fe58a44af4b477a",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-b37a0fca-daab-4afd-a701-3bf95dcf0f84",
+    "generation_id": "d5cfc816-e473-44fb-8aca-2a6d3d23022a",
+    "timestamp": "2026-12-06T00:22:44.453Z",
+    "master_sha256": "a2ee49d150e7c67f6c5a1415774c528bbc6e0bf4884b8f98a17296b311c3ecd1",
+    "master_paths": [
+      "supporting-review-01/masters/products_4.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_5": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_5.txt",
+    "prompt_utf8_sha256": "e4b3a9b37006f3fdcbf651cf5c194a3f6fccfa17257f4c0877ee528d83fb40e7",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-d845466f-b693-4a70-8ce8-4ff4a0b6e91c",
+    "generation_id": "0a2faa9d-89fc-4b54-8906-2ef23c6ff785",
+    "timestamp": "2026-12-06T00:22:59.582Z",
+    "master_sha256": "9c614c912ea078fd7fc7497be54855635606a45cd982c6cbb0768d970bc36074",
+    "master_paths": [
+      "supporting-review-01/masters/products_5.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_6": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_6.txt",
+    "prompt_utf8_sha256": "169258dd35944a333bf7545d095cb1ce67567601573a3558d227ced688416085",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-9c2d748d-5dc7-45d6-9a7e-59cfe4b6a815",
+    "generation_id": "a2e05722-95ba-45d3-ac2b-7066903179ed",
+    "timestamp": "2026-12-06T00:23:16.840Z",
+    "master_sha256": "80e00ef342b48d7695fb5d0b38b02e76e23aa6cd337f2afac5cc5aa699d261ba",
+    "master_paths": [
+      "supporting-review-01/masters/products_6.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_7": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_7.txt",
+    "prompt_utf8_sha256": "65a92669d1bac95c5648e2558a8d920fb4c45ca2d1cb9781981a44161cb9fe56",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-3e16df0b-7512-4357-ba87-37d1d47ef55f",
+    "generation_id": "85dcd8e6-cffe-466f-808e-9246f052a746",
+    "timestamp": "2026-12-06T00:23:29.791Z",
+    "master_sha256": "ca23f62a5a3eeb85e1066e76e231f9558527d572112f116769f8d4b8f5c8bae9",
+    "master_paths": [
+      "supporting-review-01/masters/products_7.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/products_8": {
+    "prompt_file": "prompt-archive/prompts/supporting/products_8.txt",
+    "prompt_utf8_sha256": "dcbc8db7695ebf07cc5b432b3860755651594ae18ef5194c3225d8112254594f",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/existing-inventory.png",
+        "sha256": "d578a423ebb3d6d1b5d472131cfb94400ca3f8107fb005e43e9121286747a25c"
+      }
+    ],
+    "image_output_id": "exec-1de2d60d-2942-4e27-9f74-0317bca6f12e",
+    "generation_id": "82dfc3b8-d341-4dee-879b-3ec28cbb9f8a",
+    "timestamp": "2026-12-06T00:23:48.586Z",
+    "master_sha256": "08def984e57fdd196891ea9fa77fa2daf433b96d6678088af99e16b007c4c95c",
+    "master_paths": [
+      "supporting-review-01/masters/products_8.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/badges_1": {
+    "prompt_file": "prompt-archive/prompts/supporting/badges_1.txt",
+    "prompt_utf8_sha256": "87876e4e86f4271805bb037d315c3b5344627f0f4848da385f6a555b8f8016de",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/badges_1.png",
+        "sha256": "9612e76679d5629ad0930ae3830c7b226387ece76870a94035dbc64e272ee58c"
+      }
+    ],
+    "image_output_id": "exec-5e440cae-1adf-48b8-98c4-065c21dea3ec",
+    "generation_id": "e897e824-92a9-4697-ac81-dd3c82503df0",
+    "timestamp": "2026-12-06T00:24:14.134Z",
+    "master_sha256": "401cb475f668bf3198f4cf306fd66e15747007d035ea19159b3478f17654d91d",
+    "master_paths": [
+      "supporting-review-01/masters/badges_1.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  },
+  "supporting/badges_2": {
+    "prompt_file": "prompt-archive/prompts/supporting/badges_2.txt",
+    "prompt_utf8_sha256": "069ece06ff7bc43972b95c179b6932a70cf48a1bbf6e4a9913fc395085b68bfb",
+    "tool": "image_gen__imagegen",
+    "transparent_background": false,
+    "reference_images": [
+      {
+        "path": "supporting-review-01/references/badges_2.png",
+        "sha256": "ce9a52e98696969a8cd646f2c6e2cc8285b7317b21b974fd5880991dc2680bca"
+      }
+    ],
+    "image_output_id": "exec-d5d95ee3-45c0-4447-b737-c5b882a0e6d6",
+    "generation_id": "fdb9dd22-bc80-4972-9070-152ce7478e9e",
+    "timestamp": "2026-12-06T00:23:02.680Z",
+    "master_sha256": "28f512a2501c8851f28cc6c126080f2ab85ee4ab8d4ccbdc7c2c95494bcf5993",
+    "master_paths": [
+      "supporting-review-01/masters/badges_2.png"
+    ],
+    "input_matches_recorded_revised_prompt": true
+  }
+}

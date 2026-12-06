@@ -121,9 +121,9 @@ public final class ExposureServerProbe {
             representative.putIfAbsent(family, block);
             BlockState def = block.defaultBlockState();
             require(def.hasProperty(ExposureState.STYLE), "Hosted STYLE missing: " + id(block));
-            require(ExposureState.STYLE.getPossibleValues().size() == 64, "STYLE must have64values");
+            require(ExposureState.STYLE.getPossibleValues().size() == 6, "expected two roles with three arrangements");
             int conversions = 0;
-            for (int style = 0; style < 64; style++) {
+            for (int style = 0; style < 6; style++) {
                 BlockState converted = block.withPropertiesOf(original.defaultBlockState().setValue(ExposureState.STYLE, style));
                 require(converted.is(block) && converted.getValue(ExposureState.STYLE) == style,
                         "withPropertiesOf lost STYLE " + id(block) + ":" + style);
@@ -151,7 +151,7 @@ public final class ExposureServerProbe {
             entry.addProperty("family", family);
             entry.addProperty("native_id", id(original));
             entry.addProperty("host_id", hosted.stone.blockId.toString());
-            entry.addProperty("style_values", 64);
+            entry.addProperty("style_values", 6);
             entry.addProperty("conversion_assertions_passed", conversions);
             entry.addProperty("round_trip_assertions_passed", conversions);
             entry.add("placement_assertions_passed", placements);
@@ -239,14 +239,13 @@ public final class ExposureServerProbe {
             description.addProperty("width", 12);
             description.addProperty("height", 8);
             JsonArray styles = new JsonArray();
-            styles.add(style(0));
-            styles.add(style(4));
+            for(int slot=0;slot<6;slot++) styles.add(slot);
             description.add("styles", styles);
             descriptions.add(description);
             for (int row = 0; row < 8; row++) for (int col = 0; col < 12; col++) {
                 JsonObject state = coords(new BlockPos(panel.x + col, 100 + row, 0));
                 state.addProperty("block", id(panel.block));
-                state.addProperty("geological_style", style(row));
+                state.addProperty("ore_face", style(row));
                 states.add(state);
             }
         }
@@ -299,8 +298,7 @@ public final class ExposureServerProbe {
         player.teleportTo(level, 0.5, 101, -2.5, 180, 0);
         try {
             for (Block block : miningBlocks) for (boolean silk : List.of(false, true)) {
-                Map<String, Integer> baseline = null;
-                for (int style : new int[] {0, 63}) {
+                for (int style=0;style<6;style++) {
                     AABB bounds = new AABB(MINE).inflate(1.5);
                     level.getEntitiesOfClass(ItemEntity.class, bounds).forEach(ItemEntity::discard);
                     ItemStack tool = new ItemStack(Items.NETHERITE_PICKAXE);
@@ -318,13 +316,44 @@ public final class ExposureServerProbe {
                     Map<String, Integer> observed = stacks(entities.stream().map(ItemEntity::getItem).toList());
                     require(expected.equals(observed), "Actual native loot mismatch " + id(block)
                             + " expected=" + expected + " observed=" + observed);
-                    if (baseline == null) baseline = observed;
-                    else require(baseline.equals(observed), "STYLE changed native drops for " + id(block));
+                    String drop=silk || style>=3 ? id(block) : "better_ore_geology:ore_chunk_"+ExposureState.family(block);
+                    var requiredDrops = !silk && style < 3 && block instanceof ModifiedOreBlock hosted
+                            ? Map.of(drop, 1, hosted.stone.blockId.toString(), 1) : Map.of(drop, 1);
+                    require(observed.equals(requiredDrops),"Wrong mining drops: expected="+requiredDrops+" observed="+observed);
+                    if (silk && style<3) require(Integer.toString(style).equals(entities.get(0).getItem().getOrCreateTagElement("BlockStateTag").getString("ore_face")),"Silk Touch lost margin role");
                     JsonObject result = new JsonObject();
                     result.addProperty("block", id(block));
                     result.addProperty("style", style);
                     result.addProperty("silk_touch", silk);
                     result.addProperty("native_destroy_block", true);
+                    if (!silk && style>=3) {
+                        ItemStack mined=entities.get(0).getItem().copy();
+                        entities.forEach(ItemEntity::discard);
+                        require(((net.minecraft.world.item.BlockItem)mined.getItem()).place(
+                                new DirectionalPlaceContext(level,MINE,Direction.DOWN,mined.copy(),Direction.NORTH)).consumesAction(),"Dropped core is not placeable");
+                        var placed=level.getBlockState(MINE);
+                        require(placed.is(block)&&placed.getValue(ExposureState.STYLE)>=3,"Core lost host or role on placement");
+                        require(player.gameMode.destroyBlock(MINE),"Could not re-mine core");
+                        var remine=level.getEntitiesOfClass(ItemEntity.class,bounds);
+                        require(stacks(remine.stream().map(ItemEntity::getItem).toList()).equals(observed),"Re-mined core changed loot");
+                        remine.forEach(ItemEntity::discard);
+                        String family=ExposureState.family(block);
+                        if(block instanceof ModifiedOreBlock hosted){
+                            var grid=new net.minecraft.world.inventory.TransientCraftingContainer(player.inventoryMenu,2,2);
+                            grid.setItem(0,mined.copy());
+                            var split=(net.minecraft.world.item.crafting.CraftingRecipe)level.getRecipeManager().byKey(
+                                new net.minecraft.resources.ResourceLocation("better_ore_geology:compat/excavated_variants/separation")).orElseThrow();
+                            require(split.matches(grid,level) && stacks(List.of(split.assemble(grid,level.registryAccess()))).equals(Map.of("better_ore_geology:ore_chunk_"+family,1))
+                                && stacks(split.getRemainingItems(grid)).equals(Map.of(hosted.stone.blockId.toString(),1)),"EV core separation rejected mined block or lost substrate");
+                        }else{
+                            var path=new net.minecraft.resources.ResourceLocation("better_ore_geology:recipes/compat/create/crushing/"+id(block).split(":")[1]+".json");
+                            try(var reader=level.getServer().getResourceManager().openAsReader(path)){
+                                var ingredient=JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("ingredients").get(0);
+                                require(net.minecraft.world.item.crafting.Ingredient.fromJson(ingredient).test(mined),"Create ingredient rejected mined core");
+                            }catch(IOException ex){throw new IllegalStateException(ex);}
+                        }
+                        result.addProperty("mined_core_placed_remined_and_accepted",true);
+                    }
                     result.add("expected_drops", GSON.toJsonTree(expected));
                     result.add("observed_drops", GSON.toJsonTree(observed));
                     results.add(result);
@@ -376,7 +405,7 @@ public final class ExposureServerProbe {
     }
 
     private static int style(int row) {
-        return ExposureField.style(0, 0x455850L + row / 4);
+        return row%6;
     }
 
     private static JsonObject coords(BlockPos pos) {

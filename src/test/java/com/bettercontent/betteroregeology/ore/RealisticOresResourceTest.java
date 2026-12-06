@@ -76,7 +76,9 @@ final class RealisticOresResourceTest {
                     ore.getAsJsonArray("block_id").asList().stream()
                             .map(value -> value.getAsString())
                             .collect(Collectors.toUnmodifiableSet()), family);
-            assertEquals(List.of("stone"), ore.getAsJsonArray("types").asList().stream()
+            var types=Set.of("coal_measures","ironstone","tin_quartz","copper_bloom").contains(family)
+                    ? List.of("stone","better_ore_geology_subwild_lining","geological_wasteland") : List.of("stone","better_ore_geology_subwild_lining");
+            assertEquals(types, ore.getAsJsonArray("types").asList().stream()
                     .map(value -> value.getAsString()).toList(), family);
             assertTrue(ore.getAsJsonArray("orename").isEmpty(),
                     family + " must not inherit conventional material ore tags");
@@ -109,7 +111,7 @@ final class RealisticOresResourceTest {
 
     @Test
     void everyOreBlockHasExposureModelAndRetainedCanonicalItemTextures() throws IOException {
-        JsonObject canonicalHashes = read(Path.of("src/test/resources/canonical_ore_texture_hashes.json"), JsonObject.class);
+        JsonObject selected = read(Path.of("art/ore-material/prompt-archive/textures.json"), JsonObject.class);
 
         try (var paths = Files.list(DATA_ROOT.resolve("better_ore_geology"))) {
             for (Path path : paths.filter(file -> file.getFileName().toString().endsWith(".json")).toList()) {
@@ -119,33 +121,30 @@ final class RealisticOresResourceTest {
                 for (OreDefinition.VariantDefinition oreVariant : definition.variants()) {
                     assertEquals(OreDefinition.TextureMode.CUBE_SIDED, oreVariant.textureMode(), path.toString());
                     String blockId = oreVariant.blockId();
-                    String textureBlockId = blockId;
-                    assertCanonicalDefinitionTextures(oreVariant, textureBlockId);
-                    assertExposureBlockstate(blockId, definition.id(), oreVariant.host());
-                    assertItemUsesCanonicalModel(blockId);
+                    JsonObject states = read(ASSET_ROOT.resolve("blockstates/" + blockId + ".json"), JsonObject.class).getAsJsonObject("variants");
+                    assertEquals(6, states.size());
+                    assertEquals("better_ore_geology:block/" + blockId + "_core_0",read(ASSET_ROOT.resolve("models/item/"+blockId+".json"),JsonObject.class).get("parent").getAsString());
                     assertFalse(Files.exists(ASSET_ROOT.resolve("models/block/" + blockId + ".json")), blockId);
 
                     Set<String> variantHashes = new HashSet<>();
-                    for (int variant = 0; variant < 3; variant++) {
-                        Path modelPath = ASSET_ROOT.resolve("models/block/" + blockId + "_" + variant + ".json");
-                        JsonObject model = read(modelPath, JsonObject.class);
-                        assertEquals("minecraft:block/cube", model.get("parent").getAsString(), modelPath.toString());
-                        JsonObject textures = model.getAsJsonObject("textures");
-                        assertEquals(textureRef(textureBlockId, variant, "south"), textures.get("particle").getAsString(), modelPath.toString());
-                        Map<String, String> faceHashes = new java.util.HashMap<>();
-                        for (String face : FACES) {
-                            String expectedTexture = textureRef(textureBlockId, variant, face);
-                            assertEquals(expectedTexture, textures.get(face).getAsString(), modelPath + " " + face);
-                            Path texturePath = ASSET_ROOT.resolve("textures/block/" + textureBlockId + "_" + variant + "_" + face + ".png");
-                            assertFinalTexture(texturePath);
-                            faceHashes.put(face, sha256(texturePath));
+                    for (int slot=0;slot<6;slot++) {
+                        String name=(slot<3?"margin":"core")+"_"+slot%3;
+                        String model=states.getAsJsonObject("ore_face="+slot).get("model").getAsString();
+                        assertEquals("better_ore_geology:block/"+blockId+"_"+name,model);
+                        Path modelPath=ASSET_ROOT.resolve("models/block/"+blockId+"_"+name+".json");
+                        JsonObject json=read(modelPath,JsonObject.class);
+                        assertEquals("minecraft:block/cube_bottom_top",json.get("parent").getAsString());
+                        var hashes=new java.util.HashMap<String,String>();
+                        for(String face:FACES){
+                            String key=face.equals("up")?"top":face.equals("down")?"bottom":"side";
+                            String tex=json.getAsJsonObject("textures").get(key).getAsString();
+                            Path png=ASSET_ROOT.resolve("textures/"+tex.split(":")[1]+".png");
+                            assertFinalTexture(png); hashes.put(face,sha256(png));
                         }
-                        assertAllFaceReuseContract(oreVariant.host(), faceHashes, modelPath);
-                        assertTrue(variantHashes.add(faceHashes.get("south")),
-                                "variants must have different approved morphology: " + modelPath);
+                        assertAllFaceReuseContract(oreVariant.host(),hashes,modelPath);
+                        assertTrue(variantHashes.add(hashes.get("south")));
+                        if(oreVariant.host().equals("stone"))assertEquals(selected.getAsJsonObject("review-06/v"+(1+slot%3)+"/16x16/"+definition.id()+"_"+(slot<3?"margin":"solid")+".png").get("sha256").getAsString(),hashes.get("south"));
                     }
-                    assertEquals(3, variantHashes.size(), blockId);
-                    assertCanonicalHashes(definition.id(), oreVariant.host(), canonicalHashes);
                 }
             }
         }
@@ -297,6 +296,8 @@ final class RealisticOresResourceTest {
     void crushedItemsAndSurfaceSamplesHaveSeparateResources() throws IOException {
         Path resources = Path.of("src/main/resources");
         Path definitions = resources.resolve("data/better_ore_geology/better_ore_geology");
+        JsonObject art = read(Path.of("tools/ore_art_manifest.json"), JsonObject.class);
+        JsonObject sampleArt = read(Path.of("tools/surface_sample_art.json"), JsonObject.class);
         try (var paths = Files.list(definitions)) {
             for (Path path : paths.filter(file -> file.getFileName().toString().endsWith(".json")).toList()) {
                 OreDefinition definition = read(path, OreDefinition.class);
@@ -307,11 +308,13 @@ final class RealisticOresResourceTest {
                 assertFalse(Files.exists(resources.resolve("data/better_ore_geology/loot_tables/blocks/" + crushed + ".json")), crushed);
                 assertTrue(Files.isRegularFile(resources.resolve("assets/better_ore_geology/blockstates/" + sample + ".json")), sample);
                 assertTrue(Files.isRegularFile(resources.resolve("data/better_ore_geology/loot_tables/blocks/" + sample + ".json")), sample);
+                JsonArray palette = art.getAsJsonObject(definition.id()).getAsJsonArray("palette");
+                JsonArray pattern = sampleArt.getAsJsonArray(definition.id());
                 for (int variant = 0; variant < 5; variant++) {
                     Path modelPath = resources.resolve(
                             "assets/better_ore_geology/models/block/" + sample + "_" + variant + ".json");
                     assertTrue(Files.isRegularFile(modelPath), sample);
-                    assertSurfaceSampleModelUsesOpaqueOreTexture(resources, modelPath);
+                    assertSurfaceSampleModelUsesMineralArt(modelPath, sample, palette, pattern);
                 }
                 JsonObject itemModel = read(
                         resources.resolve("assets/better_ore_geology/models/item/" + crushed + ".json"),
@@ -398,8 +401,7 @@ final class RealisticOresResourceTest {
                 }
                 assertTrue(hasTransparentPixel, chunk + " must use a transparent background");
                 assertTrue(hasVisiblePixel, chunk + " must contain visible ore pixels");
-                assertTrue(visibleComponents(image) >= 2,
-                        chunk + " must visibly read as multiple pieces at inventory scale");
+                assertEquals(sha256(Path.of("art/ore-material/supporting-review-01/textures/item/"+chunk+".png")),sha256(texturePath),"Use the approved freshly broken lump, not a crushed pile");
 
                 JsonObject itemModel = read(
                         resources.resolve("assets/better_ore_geology/models/item/" + chunk + ".json"),
@@ -552,7 +554,7 @@ final class RealisticOresResourceTest {
 
             Path sprite = ASSET_ROOT.resolve("textures/item/" + entry.getKey() + "_chip.png");
             BufferedImage image = ImageIO.read(sprite.toFile());
-            assertEquals(3, visibleComponents(image), chip + " must read as three separate gem shards");
+            assertEquals(sha256(Path.of("art/ore-material/supporting-review-01/textures/item").resolve(sprite.getFileName())),sha256(sprite),chip + " must use the selected rough fragment");
         }
         assertRecipeProduces("recipes/compat/hexerei/diamond_assay/tin_quartz.json", "better_ore_geology:diamond_chip");
         assertRecipeProduces("recipes/compat/pneumaticcraft/separation/tin_quartz.json", "better_ore_geology:emerald_chip");
@@ -849,29 +851,29 @@ final class RealisticOresResourceTest {
                 .get("chance").getAsDouble();
     }
 
-    private static void assertSurfaceSampleModelUsesOpaqueOreTexture(Path resources, Path modelPath) throws IOException {
+    private static void assertSurfaceSampleModelUsesMineralArt(
+            Path modelPath, String sample, JsonArray palette, JsonArray pattern) throws IOException {
         JsonObject model = read(modelPath, JsonObject.class);
         assertEquals("#all", model.getAsJsonObject("textures").get("particle").getAsString(), modelPath.toString());
-        String texture = model.getAsJsonObject("textures").get("all").getAsString();
-        assertTrue(texture.startsWith("better_ore_geology:block/"), modelPath + " texture " + texture);
-        Path texturePath = resources.resolve(
-                "assets/better_ore_geology/textures/block/" + texture.substring("better_ore_geology:block/".length()) + ".png");
+        assertEquals("better_ore_geology:block/" + sample,
+                model.getAsJsonObject("textures").get("all").getAsString(), modelPath.toString());
+        Path texturePath = ASSET_ROOT.resolve("textures/block/" + sample + ".png");
         BufferedImage image = ImageIO.read(texturePath.toFile());
         assertTrue(image != null, texturePath.toString());
         assertEquals(16, image.getWidth(), texturePath.toString());
         assertEquals(16, image.getHeight(), texturePath.toString());
-        for (int y = 0; y < image.getHeight(); y++) {
-            for (int x = 0; x < image.getWidth(); x++) {
-                assertEquals(255, image.getRGB(x, y) >>> 24, texturePath + " alpha at " + x + "," + y);
-            }
-        }
+        assertEquals(sha256(Path.of("art/ore-material/supporting-review-01/textures/block/"+sample+".png")),sha256(texturePath));
+        assertFinalTexture(texturePath);
         for (var element : model.getAsJsonArray("elements")) {
             JsonArray from = element.getAsJsonObject().getAsJsonArray("from");
             JsonArray to = element.getAsJsonObject().getAsJsonArray("to");
             assertTrue(from.get(0).getAsDouble() >= 0 && from.get(2).getAsDouble() >= 0, modelPath.toString());
             assertTrue(to.get(0).getAsDouble() <= 16 && to.get(2).getAsDouble() <= 16, modelPath.toString());
             assertTrue(from.get(1).getAsDouble() > 0, modelPath.toString());
-            assertTrue(to.get(1).getAsDouble() >= 2 && to.get(1).getAsDouble() <= 4, modelPath.toString());
+            assertTrue(to.get(1).getAsDouble() >= 0.5 && to.get(1).getAsDouble() <= 1.5, modelPath.toString());
+            double width = to.get(0).getAsDouble() - from.get(0).getAsDouble();
+            double depth = to.get(2).getAsDouble() - from.get(2).getAsDouble();
+            assertTrue(width >= 1 && width <= 3.5 && depth >= 1 && depth <= 2.5, modelPath.toString());
             for (var face : element.getAsJsonObject().getAsJsonObject("faces").entrySet()) {
                 assertEquals("#all", face.getValue().getAsJsonObject().get("texture").getAsString(),
                         modelPath + " " + face.getKey());
@@ -883,7 +885,16 @@ final class RealisticOresResourceTest {
                         modelPath + " " + face.getKey());
                 assertFalse(uv.get(0).getAsInt() == 0 && uv.get(1).getAsInt() == 0
                                 && uv.get(2).getAsInt() == 16 && uv.get(3).getAsInt() == 16,
-                        "surface chips must crop the ore texture instead of squashing a whole block face: " + modelPath);
+                        "surface chips must crop the mineral texture instead of squashing a whole block face: " + modelPath);
+                if (face.getKey().equals("up")) {
+                    Set<Integer> shades = new HashSet<>();
+                    for (int y = uv.get(1).getAsInt(); y < uv.get(3).getAsInt(); y++) {
+                        for (int x = uv.get(0).getAsInt(); x < uv.get(2).getAsInt(); x++) {
+                            shades.add(image.getRGB(x, y));
+                        }
+                    }
+                    assertTrue(shades.size() >= 2, "chip top has no mineral detail: " + modelPath + " " + uv);
+                }
             }
         }
         assertTrue(model.getAsJsonArray("elements").size() >= 3, modelPath.toString());

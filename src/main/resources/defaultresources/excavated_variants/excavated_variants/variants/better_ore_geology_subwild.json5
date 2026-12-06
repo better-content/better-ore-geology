@@ -1,0 +1,829 @@
+{
+  "mod_id": "subwild",
+  "provided_stones": [
+    {
+      "id": "minecraft_blue_ice",
+      "block_id": "minecraft:blue_ice",
+      "lang": {
+        "en_us": "Blue Ice"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_brain_coral_block",
+      "block_id": "minecraft:brain_coral_block",
+      "lang": {
+        "en_us": "Brain Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_brown_terracotta",
+      "block_id": "minecraft:brown_terracotta",
+      "lang": {
+        "en_us": "Brown Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_bubble_coral_block",
+      "block_id": "minecraft:bubble_coral_block",
+      "lang": {
+        "en_us": "Bubble Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_clay",
+      "block_id": "minecraft:clay",
+      "lang": {
+        "en_us": "Clay"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_coarse_dirt",
+      "block_id": "minecraft:coarse_dirt",
+      "lang": {
+        "en_us": "Coarse Dirt"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_cobbled_deepslate",
+      "block_id": "minecraft:cobbled_deepslate",
+      "lang": {
+        "en_us": "Cobbled Deepslate"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_cobblestone",
+      "block_id": "minecraft:cobblestone",
+      "lang": {
+        "en_us": "Cobblestone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_dead_brain_coral_block",
+      "block_id": "minecraft:dead_brain_coral_block",
+      "lang": {
+        "en_us": "Dead Brain Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_dead_bubble_coral_block",
+      "block_id": "minecraft:dead_bubble_coral_block",
+      "lang": {
+        "en_us": "Dead Bubble Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_dead_fire_coral_block",
+      "block_id": "minecraft:dead_fire_coral_block",
+      "lang": {
+        "en_us": "Dead Fire Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_dead_horn_coral_block",
+      "block_id": "minecraft:dead_horn_coral_block",
+      "lang": {
+        "en_us": "Dead Horn Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_dead_tube_coral_block",
+      "block_id": "minecraft:dead_tube_coral_block",
+      "lang": {
+        "en_us": "Dead Tube Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_dirt",
+      "block_id": "minecraft:dirt",
+      "lang": {
+        "en_us": "Dirt"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_fire_coral_block",
+      "block_id": "minecraft:fire_coral_block",
+      "lang": {
+        "en_us": "Fire Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_horn_coral_block",
+      "block_id": "minecraft:horn_coral_block",
+      "lang": {
+        "en_us": "Horn Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_ice",
+      "block_id": "minecraft:ice",
+      "lang": {
+        "en_us": "Ice"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_light_gray_terracotta",
+      "block_id": "minecraft:light_gray_terracotta",
+      "lang": {
+        "en_us": "Light Gray Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_magma_block",
+      "block_id": "minecraft:magma_block",
+      "lang": {
+        "en_us": "Magma Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_moss_block",
+      "block_id": "minecraft:moss_block",
+      "lang": {
+        "en_us": "Moss Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_mossy_cobblestone",
+      "block_id": "minecraft:mossy_cobblestone",
+      "lang": {
+        "en_us": "Mossy Cobblestone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_mycelium",
+      "block_id": "minecraft:mycelium",
+      "lang": {
+        "en_us": "Mycelium"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_obsidian",
+      "block_id": "minecraft:obsidian",
+      "lang": {
+        "en_us": "Obsidian"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_orange_terracotta",
+      "block_id": "minecraft:orange_terracotta",
+      "lang": {
+        "en_us": "Orange Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_packed_ice",
+      "block_id": "minecraft:packed_ice",
+      "lang": {
+        "en_us": "Packed Ice"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_podzol",
+      "block_id": "minecraft:podzol",
+      "lang": {
+        "en_us": "Podzol"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_prismarine",
+      "block_id": "minecraft:prismarine",
+      "lang": {
+        "en_us": "Prismarine"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_red_sand",
+      "block_id": "minecraft:red_sand",
+      "lang": {
+        "en_us": "Red Sand"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_red_terracotta",
+      "block_id": "minecraft:red_terracotta",
+      "lang": {
+        "en_us": "Red Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_sand",
+      "block_id": "minecraft:sand",
+      "lang": {
+        "en_us": "Sand"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_smooth_red_sandstone",
+      "block_id": "minecraft:smooth_red_sandstone",
+      "lang": {
+        "en_us": "Smooth Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_smooth_sandstone",
+      "block_id": "minecraft:smooth_sandstone",
+      "lang": {
+        "en_us": "Smooth Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_snow_block",
+      "block_id": "minecraft:snow_block",
+      "lang": {
+        "en_us": "Snow Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_terracotta",
+      "block_id": "minecraft:terracotta",
+      "lang": {
+        "en_us": "Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_tube_coral_block",
+      "block_id": "minecraft:tube_coral_block",
+      "lang": {
+        "en_us": "Tube Coral Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_white_terracotta",
+      "block_id": "minecraft:white_terracotta",
+      "lang": {
+        "en_us": "White Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "minecraft_yellow_terracotta",
+      "block_id": "minecraft:yellow_terracotta",
+      "lang": {
+        "en_us": "Yellow Terracotta"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_andesite",
+      "block_id": "subwild:hot_andesite",
+      "lang": {
+        "en_us": "Hot Andesite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_basalt",
+      "block_id": "subwild:hot_basalt",
+      "lang": {
+        "en_us": "Hot Basalt"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_blackstone",
+      "block_id": "subwild:hot_blackstone",
+      "lang": {
+        "en_us": "Hot Blackstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_diorite",
+      "block_id": "subwild:hot_diorite",
+      "lang": {
+        "en_us": "Hot Diorite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_granite",
+      "block_id": "subwild:hot_granite",
+      "lang": {
+        "en_us": "Hot Granite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_obsidian",
+      "block_id": "subwild:hot_obsidian",
+      "lang": {
+        "en_us": "Hot Obsidian"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_red_sandstone",
+      "block_id": "subwild:hot_red_sandstone",
+      "lang": {
+        "en_us": "Hot Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_sandstone",
+      "block_id": "subwild:hot_sandstone",
+      "lang": {
+        "en_us": "Hot Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_smooth_red_sandstone",
+      "block_id": "subwild:hot_smooth_red_sandstone",
+      "lang": {
+        "en_us": "Hot Smooth Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_smooth_sandstone",
+      "block_id": "subwild:hot_smooth_sandstone",
+      "lang": {
+        "en_us": "Hot Smooth Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_hot_stone",
+      "block_id": "subwild:hot_stone",
+      "lang": {
+        "en_us": "Hot Stone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_andesite",
+      "block_id": "subwild:molten_andesite",
+      "lang": {
+        "en_us": "Molten Andesite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_basalt",
+      "block_id": "subwild:molten_basalt",
+      "lang": {
+        "en_us": "Molten Basalt"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_blackstone",
+      "block_id": "subwild:molten_blackstone",
+      "lang": {
+        "en_us": "Molten Blackstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_diorite",
+      "block_id": "subwild:molten_diorite",
+      "lang": {
+        "en_us": "Molten Diorite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_granite",
+      "block_id": "subwild:molten_granite",
+      "lang": {
+        "en_us": "Molten Granite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_obsidian",
+      "block_id": "subwild:molten_obsidian",
+      "lang": {
+        "en_us": "Molten Obsidian"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_red_sandstone",
+      "block_id": "subwild:molten_red_sandstone",
+      "lang": {
+        "en_us": "Molten Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_sandstone",
+      "block_id": "subwild:molten_sandstone",
+      "lang": {
+        "en_us": "Molten Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_smooth_red_sandstone",
+      "block_id": "subwild:molten_smooth_red_sandstone",
+      "lang": {
+        "en_us": "Molten Smooth Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_smooth_sandstone",
+      "block_id": "subwild:molten_smooth_sandstone",
+      "lang": {
+        "en_us": "Molten Smooth Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_molten_stone",
+      "block_id": "subwild:molten_stone",
+      "lang": {
+        "en_us": "Molten Stone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_andesite",
+      "block_id": "subwild:mossy_andesite",
+      "lang": {
+        "en_us": "Mossy Andesite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_basalt",
+      "block_id": "subwild:mossy_basalt",
+      "lang": {
+        "en_us": "Mossy Basalt"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_blackstone",
+      "block_id": "subwild:mossy_blackstone",
+      "lang": {
+        "en_us": "Mossy Blackstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_diorite",
+      "block_id": "subwild:mossy_diorite",
+      "lang": {
+        "en_us": "Mossy Diorite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_dirt",
+      "block_id": "subwild:mossy_dirt",
+      "lang": {
+        "en_us": "Mossy Dirt"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_granite",
+      "block_id": "subwild:mossy_granite",
+      "lang": {
+        "en_us": "Mossy Granite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_gravel",
+      "block_id": "subwild:mossy_gravel",
+      "lang": {
+        "en_us": "Mossy Gravel"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_obsidian",
+      "block_id": "subwild:mossy_obsidian",
+      "lang": {
+        "en_us": "Mossy Obsidian"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_red_sand",
+      "block_id": "subwild:mossy_red_sand",
+      "lang": {
+        "en_us": "Mossy Red Sand"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_red_sandstone",
+      "block_id": "subwild:mossy_red_sandstone",
+      "lang": {
+        "en_us": "Mossy Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_sand",
+      "block_id": "subwild:mossy_sand",
+      "lang": {
+        "en_us": "Mossy Sand"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_sandstone",
+      "block_id": "subwild:mossy_sandstone",
+      "lang": {
+        "en_us": "Mossy Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_smooth_red_sandstone",
+      "block_id": "subwild:mossy_smooth_red_sandstone",
+      "lang": {
+        "en_us": "Mossy Smooth Red Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_smooth_sandstone",
+      "block_id": "subwild:mossy_smooth_sandstone",
+      "lang": {
+        "en_us": "Mossy Smooth Sandstone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_mossy_stone",
+      "block_id": "subwild:mossy_stone",
+      "lang": {
+        "en_us": "Mossy Stone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_wet_andesite",
+      "block_id": "subwild:wet_andesite",
+      "lang": {
+        "en_us": "Wet Andesite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_wet_diorite",
+      "block_id": "subwild:wet_diorite",
+      "lang": {
+        "en_us": "Wet Diorite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_wet_granite",
+      "block_id": "subwild:wet_granite",
+      "lang": {
+        "en_us": "Wet Granite"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_wet_obsidian",
+      "block_id": "subwild:wet_obsidian",
+      "lang": {
+        "en_us": "Wet Obsidian"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "subwild_wet_stone",
+      "block_id": "subwild:wet_stone",
+      "lang": {
+        "en_us": "Wet Stone"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "gravel",
+      "block_id": "minecraft:gravel",
+      "lang": {
+        "en_us": "Gravel"
+      },
+      "types": [
+        "gravel",
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "basalt",
+      "block_id": "minecraft:basalt",
+      "lang": {
+        "en_us": "Basalt"
+      },
+      "types": [
+        "nether",
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "blackstone",
+      "block_id": "minecraft:blackstone",
+      "lang": {
+        "en_us": "Blackstone"
+      },
+      "types": [
+        "nether",
+        "better_ore_geology_subwild_lining"
+      ]
+    }
+  ],
+  "provided_ores": []
+}

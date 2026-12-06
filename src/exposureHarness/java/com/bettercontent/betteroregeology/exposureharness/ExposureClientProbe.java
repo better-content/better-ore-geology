@@ -132,7 +132,7 @@ public final class ExposureClientProbe {
                 if (id == null || !state.hasProperty(ExposureState.STYLE)
                         || !FAMILY.equals(ExposureState.family(state.getBlock()))
                         || state.getValue(ExposureState.STYLE)
-                        != ExposureField.style(0, 0x455850L + (y - 100) / 4)) return false;
+                        != (y-100)%6) return false;
                 if (panel == 0 && !id.toString().equals("better_ore_geology:" + FAMILY)) return false;
                 if (panel == 1 && !id.toString().equals("better_ore_geology:deepslate_" + FAMILY)) return false;
                 if (panel == 2) {
@@ -180,9 +180,7 @@ public final class ExposureClientProbe {
                 sample.addProperty("style", state.getValue(ExposureState.STYLE));
                 ModelData data = model.getModelData(minecraft.level, pos, state, ModelData.EMPTY);
                 sample.addProperty("model_data_empty", data == null || data == ModelData.EMPTY);
-                if (data == null || data == ModelData.EMPTY) {
-                    throw new IllegalStateException("position-aware model data absent at " + pos + " (" + model.getClass() + ")");
-                }
+                if (data == null) throw new IllegalStateException("null model data at "+pos);
                 for (Direction side : Direction.values()) {
                     List<BakedQuad> quads = model.getQuads(state, side, RandomSource.create(0), data, RenderType.solid());
                     JsonObject face = new JsonObject();
@@ -192,7 +190,7 @@ public final class ExposureClientProbe {
                     rawSpriteNames(quads).stream().sorted().forEach(names::add);
                     face.add("source_sprites", names);
                     faces.add(face);
-                    if (quads.isEmpty()) throw new IllegalStateException("no rendered quads at " + pos + " " + side);
+                    if (quads.size()!=1) throw new IllegalStateException("expected one whole face at " + pos + " " + side);
                     Set<String> sprites = checkFullFace(quads, side, pos);
                     face.addProperty("geometry_sha256", geometryDigest(quads));
                     panelSprites.addAll(sprites);
@@ -204,12 +202,12 @@ public final class ExposureClientProbe {
             JsonArray panelNames = new JsonArray();
             panelSprites.stream().sorted().forEach(panelNames::add);
             entry.add("source_sprites", panelNames);
-            if (mixedFaces == 0 || panelSprites.size() < 2) {
-                throw new IllegalStateException("no mixed-source face in fixed " + PANEL_NAMES[panel] + " panel");
+            if (mixedFaces != 0 || panelSprites.size() < 6) {
+                throw new IllegalStateException("six distinct single-sprite faces required in " + PANEL_NAMES[panel]);
             }
         }
         int cached = ExposureBakedModel.cachedQuadCount();
-        if (cached < 1 || cached > 32768) throw new IllegalStateException("quad cache bound failed: " + cached);
+        if (cached != 0) throw new IllegalStateException("quad cache bound failed: " + cached);
         result.addProperty("cached_quad_count", cached);
         result.addProperty("ev_block", fixtureEvBlock);
         result.addProperty("blocks_inspected", 3 * 12 * 8);

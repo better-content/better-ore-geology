@@ -51,6 +51,14 @@ class ExposureDiagnosticsTest(unittest.TestCase):
         self.assertEqual('fail', self.verdict(['[12:34:56] [main/FATAL] [minecraft/Test]: failure'])['status'])
         self.assertEqual('fail', self.verdict(['WARN malformed'])['status'])
 
+    def test_exact_adlods_absence_requires_an_absent_provider(self):
+        line=warning('main', 'mixin/', audit.ADLODS_PSEUDO)
+        self.assertEqual('pass',self.verdict([line],optional_adlods_absent=True)['status'])
+        for metadata in ({},{'optional_adlods_absent':False}):
+            self.assertEqual('fail',self.verdict([line],**metadata)['status'])
+        self.assertEqual('fail',self.verdict([line,line],optional_adlods_absent=True)['status'])
+        self.assertEqual('fail',self.verdict([line.replace('Deposit)', 'Other)')],optional_adlods_absent=True)['status'])
+
     def test_malformed_optional_class_and_namespace_fail(self):
         self.assertEqual('fail', self.verdict([warning('main', 'mixin/', audit.PSEUDO.replace('SeaTerror', 'Other'))])['status'])
         self.assertEqual('fail', self.verdict([warning('main', 'mixin/', audit.PSEUDO)], optional_bic_provider_absent=False)['status'])

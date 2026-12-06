@@ -11,9 +11,9 @@ final class ExcavatedExposureContractTest {
     @Test
     void everyAlternativeRetainsItsHostGroupAndTextureOrdinal() {
         for (int host = 0; host < 3; host++) {
-            for (int current = 0; current < 12; current++) {
+            for (int current = 0; current < 6; current++) {
                 String stem = "excavated_variants:block/granite_ironstone_";
-                String location = stem + (host * 12 + current);
+                String location = stem + (host * 6 + current);
                 JsonObject source = JsonParser.parseString("""
                         {"textures":{},"elements":[{"faces":{"north":{"texture":"#side"}}}],
                          "ambientocclusion":false,"display":{"gui":{"rotation":[1,2,3]}}}
@@ -27,11 +27,11 @@ final class ExcavatedExposureContractTest {
                 assertEquals(source.get("display"), result.get("display"));
                 assertEquals(source.get("ambientocclusion"), result.get("ambientocclusion"));
                 assertEquals(2, source.getAsJsonObject("textures").size(), "Input model must remain untouched");
-                assertEquals(26, result.getAsJsonObject("textures").size());
-                for (int slot = 0; slot < 12; slot++) {
-                    assertEquals(stem + (host * 12 + slot) + "_1",
+                assertEquals(14, result.getAsJsonObject("textures").size());
+                for (int slot = 0; slot < 6; slot++) {
+                    assertEquals(stem + (host * 6 + slot) + "_1",
                             result.getAsJsonObject("textures").get("slot" + slot + "_side").getAsString());
-                    assertEquals(stem + (host * 12 + slot) + "_2",
+                    assertEquals(stem + (host * 6 + slot) + "_2",
                             result.getAsJsonObject("textures").get("slot" + slot + "_top").getAsString());
                 }
             }
@@ -56,9 +56,26 @@ final class ExcavatedExposureContractTest {
         JsonObject textures = ExcavatedExposureModels.decorate(model,
                 "excavated_variants:block/granite_ironstone_0", "ironstone")
                 .getAsJsonObject().getAsJsonObject("textures");
-        for (int slot = 0; slot < 12; slot++) {
+        for (int slot = 0; slot < 6; slot++) {
             assertEquals("#slot" + slot + "_side", textures.get("slot" + slot + "_particle").getAsString());
             assertEquals("minecraft:block/stone", textures.get("slot" + slot + "_untouched").getAsString());
+        }
+    }
+
+    @Test
+    void moltenMaskRemainsCutoutAboveTheUnmodifiedStone() {
+        String location = "excavated_variants:block/subwild_molten_andesite_ironstone_0";
+        JsonObject model = JsonParser.parseString("""
+                {"parent":"subwild:block/base/cube_all_overlay_all","textures":{"particle":"#base","base":"block/andesite"}}
+                """).getAsJsonObject();
+        assertFalse(ExcavatedExposureModels.decorate(model, location, "ironstone").getAsJsonObject().has("render_type"));
+        model.getAsJsonObject("textures").addProperty("mask",location+"_1");
+        var out=ExcavatedExposureModels.decorate(model, location, "ironstone").getAsJsonObject();
+        assertEquals("minecraft:cutout",out.get("render_type").getAsString());
+        assertEquals(model.get("parent"),out.get("parent"));
+        for(int i=0;i<6;i++) {
+            assertEquals("block/andesite",out.getAsJsonObject("textures").get("slot"+i+"_base").getAsString());
+            assertEquals(location.substring(0,location.length()-1)+i+"_1",out.getAsJsonObject("textures").get("slot"+i+"_mask").getAsString());
         }
     }
 

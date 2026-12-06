@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "better_ore_geology:block/body/deepslate_evaporite_beds/margin_0",
+    "bottom": "better_ore_geology:block/body/deepslate_evaporite_beds/margin_0_top",
+    "top": "better_ore_geology:block/body/deepslate_evaporite_beds/margin_0_top"
+  }
+}

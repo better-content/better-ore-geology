@@ -16,7 +16,7 @@
         "en_us": "Coal Measures"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
       ],
       "orename": []
     },
@@ -34,7 +34,7 @@
         "en_us": "Ironstone"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
       ],
       "orename": []
     },
@@ -52,7 +52,7 @@
         "en_us": "Copper Bloom"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
       ],
       "orename": []
     },
@@ -70,7 +70,7 @@
         "en_us": "Tin Quartz"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
       ],
       "orename": []
     },
@@ -88,7 +88,7 @@
         "en_us": "Brassroot"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining"
       ],
       "orename": []
     },
@@ -106,7 +106,7 @@
         "en_us": "Evaporite Beds"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining"
       ],
       "orename": []
     },
@@ -124,7 +124,7 @@
         "en_us": "Hotstone"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining"
       ],
       "orename": []
     },
@@ -142,7 +142,7 @@
         "en_us": "Black Shale"
       },
       "types": [
-        "stone"
+        "stone", "better_ore_geology_subwild_lining"
       ],
       "orename": []
     }

@@ -2,150 +2,228 @@
   "ambientocclusion": false,
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "better_ore_geology:block/black_shale_0_south",
+    "all": "better_ore_geology:block/surface_sample_black_shale",
     "particle": "#all"
   },
   "elements": [
     {
       "from": [
-        2,
+        6,
         0.02,
-        3
+        6
       ],
       "to": [
-        6,
-        2,
-        6
+        9.0,
+        1.0,
+        7.0
+      ],
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            11,
+            5,
+            14,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#all",
+          "uv": [
+            11,
+            5,
+            14,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            11,
+            5,
+            14,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            11,
+            5,
+            14,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#all",
+          "uv": [
+            11,
+            5,
+            14,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            11,
+            5,
+            14,
+            6
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          7.5,
+          0,
+          6.5
+        ],
+        "axis": "y",
+        "angle": -22.5,
+        "rescale": false
+      }
+    },
+    {
+      "from": [
+        9,
+        0.02,
+        7
+      ],
+      "to": [
+        10.5,
+        0.5,
+        9.5
       ],
       "faces": {
         "down": {
           "texture": "#all",
           "uv": [
             7,
-            9,
-            11,
-            12
+            5,
+            10,
+            7
           ]
         },
         "up": {
           "texture": "#all",
           "uv": [
             7,
-            9,
-            11,
-            12
+            5,
+            10,
+            7
           ]
         },
         "north": {
           "texture": "#all",
           "uv": [
             7,
-            9,
-            11,
-            11
+            5,
+            10,
+            6
           ]
         },
         "south": {
           "texture": "#all",
           "uv": [
             7,
-            9,
-            11,
-            11
+            5,
+            10,
+            6
           ]
         },
         "west": {
           "texture": "#all",
           "uv": [
             7,
-            9,
-            11,
-            11
+            5,
+            10,
+            6
           ]
         },
         "east": {
           "texture": "#all",
           "uv": [
             7,
-            9,
-            11,
-            11
+            5,
+            10,
+            6
           ]
         }
       }
     },
     {
       "from": [
-        10,
+        6,
         0.02,
-        3
+        10
       ],
       "to": [
-        14,
-        3,
-        6
+        7.5,
+        1.25,
+        12.5
       ],
       "faces": {
         "down": {
           "texture": "#all",
           "uv": [
+            6,
             4,
-            2,
-            8,
-            5
+            9,
+            6
           ]
         },
         "up": {
           "texture": "#all",
           "uv": [
+            6,
             4,
-            2,
-            8,
-            5
+            9,
+            6
           ]
         },
         "north": {
           "texture": "#all",
           "uv": [
+            6,
             4,
-            2,
-            8,
+            9,
             5
           ]
         },
         "south": {
           "texture": "#all",
           "uv": [
+            6,
             4,
-            2,
-            8,
+            9,
             5
           ]
         },
         "west": {
           "texture": "#all",
           "uv": [
+            6,
             4,
-            2,
-            8,
+            9,
             5
           ]
         },
         "east": {
           "texture": "#all",
           "uv": [
+            6,
             4,
-            2,
-            8,
+            9,
             5
           ]
         }
       },
       "rotation": {
         "origin": [
-          12.0,
+          6.75,
           0,
-          4.5
+          11.25
         ],
         "axis": "y",
         "angle": 22.5,
@@ -154,70 +232,80 @@
     },
     {
       "from": [
-        4,
+        10,
         0.02,
-        9
+        11
       ],
       "to": [
-        8,
-        3,
-        12
+        11.5,
+        1.25,
+        13.5
       ],
       "faces": {
         "down": {
           "texture": "#all",
           "uv": [
+            5,
             2,
-            2,
-            6,
-            5
+            8,
+            4
           ]
         },
         "up": {
           "texture": "#all",
           "uv": [
+            5,
             2,
-            2,
-            6,
-            5
+            8,
+            4
           ]
         },
         "north": {
           "texture": "#all",
           "uv": [
+            5,
             2,
-            2,
-            6,
-            5
+            8,
+            3
           ]
         },
         "south": {
           "texture": "#all",
           "uv": [
+            5,
             2,
-            2,
-            6,
-            5
+            8,
+            3
           ]
         },
         "west": {
           "texture": "#all",
           "uv": [
+            5,
             2,
-            2,
-            6,
-            5
+            8,
+            3
           ]
         },
         "east": {
           "texture": "#all",
           "uv": [
+            5,
             2,
-            2,
-            6,
-            5
+            8,
+            3
           ]
         }
+      },
+      "rotation": {
+        "origin": [
+          10.75,
+          0,
+          12.25
+        ],
+        "axis": "y",
+        "angle": 22.5,
+        "rescale": false
       }
     }
   ]

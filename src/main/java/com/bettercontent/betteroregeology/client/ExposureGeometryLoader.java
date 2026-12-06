@@ -28,42 +28,13 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
     public static final ExposureGeometryLoader INSTANCE = new ExposureGeometryLoader();
     private final Map<BakeKey, BakedModel> baked = new HashMap<>();
     private record BakeKey(String geometry, TextureAtlasSprite atlasEpoch, List<BlockElement> elements) {}
-    private static final JsonObject MASKS = masks();
+
 
     @SubscribeEvent public static void loaders(ModelEvent.RegisterGeometryLoaders event) { event.register("exposure", INSTANCE); }
     @SubscribeEvent public static void reloaders(RegisterClientReloadListenersEvent event) { event.registerReloadListener(INSTANCE); }
-    /** EV's weighted parent does not forward getModelData to its child geometry. */
-    @SubscribeEvent public static void positions(ModelEvent.ModifyBakingResult event) {
-        Map<BakedModel, BakedModel> wrappers = new IdentityHashMap<>();
-        event.getModels().replaceAll((location, model) -> {
-            if (!(location instanceof ModelResourceLocation state)
-                    || !state.getNamespace().equals("excavated_variants")) return model;
-            // EV 3.0.9 emits blockstate keys "" (or facing/axis), not keys for
-            // properties copied from the source ore. The old style-key filter
-            // therefore never wrapped its generated weighted parent.
-            var block = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(
-                    new ResourceLocation(state.getNamespace(), state.getPath()));
-            if (block == null || ExposureState.family(block) == null) return model;
-            return wrappers.computeIfAbsent(model, original -> new net.minecraftforge.client.model.BakedModelWrapper<BakedModel>(original) {
-                @Override public net.minecraftforge.client.model.data.ModelData getModelData(
-                        net.minecraft.world.level.BlockAndTintGetter level, net.minecraft.core.BlockPos pos,
-                        net.minecraft.world.level.block.state.BlockState blockState,
-                        net.minecraftforge.client.model.data.ModelData data) {
-                    return originalModel.getModelData(level, pos, blockState, data).derive()
-                            .with(ExposureBakedModel.POSITION, pos.immutable()).build();
-                }
-            });
-        });
-    }
     @Override public synchronized void onResourceManagerReload(ResourceManager manager) {
         baked.clear();
-        ExposureBakedModel.clearCache();
-    }
-    private static JsonObject masks() {
-        try (var stream = ExposureGeometryLoader.class.getResourceAsStream("/assets/better_ore_geology/exposure_masks.json")) {
-            if (stream == null) throw new IllegalStateException("Missing approved exposure masks");
-            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
-        } catch (java.io.IOException error) { throw new IllegalStateException(error); }
+
     }
     @Override public Geometry read(JsonObject json, JsonDeserializationContext parser) {
         String family = json.get("family").getAsString();
@@ -86,11 +57,16 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
         @Override public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
                 Function<Material, TextureAtlasSprite> sprites, ModelState state, ItemOverrides overrides, ResourceLocation location) {
             List<BlockElement> elements = base.getElements();
-            if (elements.size() != 1) throw new JsonParseException("Exposure requires a full-cube host model");
+            if (elements.isEmpty()) throw new JsonParseException("Exposure requires host geometry");
+            // SubWild molten stone is two coincident full cubes (rock and translucent lava
+            // mask). Keep the host's original draw order and map each layer's own textures;
+            // do not discard the mask, substitute stone, or treat it as a second ore role.
+            for (BlockElement layer : elements) {
+                if (!layer.from.equals(new org.joml.Vector3f(0, 0, 0)) || !layer.to.equals(new org.joml.Vector3f(16, 16, 16))
+                        || layer.rotation != null || layer.faces.size() != 6)
+                    throw new JsonParseException("Exposure requires six full-cube faces per host layer");
+            }
             BlockElement host = elements.get(0);
-            if (!host.from.equals(new org.joml.Vector3f(0, 0, 0)) || !host.to.equals(new org.joml.Vector3f(16, 16, 16))
-                    || host.rotation != null || host.faces.size() != 6)
-                throw new JsonParseException("Exposure requires six full-cube host faces");
             Set<String> slotNames = new LinkedHashSet<>();
             JsonParser.parseString(textureKey).getAsJsonObject().keySet().stream()
                     .filter(name -> name.startsWith("slot0_")).forEach(name -> slotNames.add(name.substring(6)));
@@ -103,8 +79,8 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
             synchronized (INSTANCE) {
                 BakedModel existing = INSTANCE.baked.get(key);
                 if (existing != null) return existing;
-                BakedModel[] variants = new BakedModel[12];
-                for (int slot = 0; slot < 12; slot++) {
+                BakedModel[] variants = new BakedModel[6];
+                for (int slot = 0; slot < 6; slot++) {
                     List<BlockElement> copies = new ArrayList<>();
                     for (BlockElement element : elements) {
                         Map<Direction, BlockElementFace> faces = new EnumMap<>(Direction.class);
@@ -118,13 +94,7 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
                     }
                     variants[slot] = new ElementsModel(copies).bake(context, baker, sprites, state, overrides, location);
                 }
-                JsonArray masks = MASKS.getAsJsonArray(family);
-                String[] originalMasks = new String[3];
-                for (int i = 0; i < 3; i++) {
-                    originalMasks[i] = masks.get(i).getAsString();
-                    if (originalMasks[i].length() != 256) throw new IllegalStateException("Invalid original mask " + family);
-                }
-                BakedModel result = new ExposureBakedModel(family, variants, originalMasks);
+                BakedModel result = new ExposureBakedModel(variants);
                 INSTANCE.baked.put(key, result);
                 return result;
             }

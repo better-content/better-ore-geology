@@ -7,12 +7,12 @@
       "block_id": "evaporite_beds",
       "texture_mode": "cube_sided",
       "textures": {
-        "north": "better_ore_geology:block/evaporite_beds_0_north",
-        "east": "better_ore_geology:block/evaporite_beds_0_east",
-        "south": "better_ore_geology:block/evaporite_beds_0_south",
-        "west": "better_ore_geology:block/evaporite_beds_0_west",
-        "up": "better_ore_geology:block/evaporite_beds_0_up",
-        "down": "better_ore_geology:block/evaporite_beds_0_down"
+        "north": "better_ore_geology:block/body/evaporite_beds/core_0",
+        "east": "better_ore_geology:block/body/evaporite_beds/core_0",
+        "south": "better_ore_geology:block/body/evaporite_beds/core_0",
+        "west": "better_ore_geology:block/body/evaporite_beds/core_0",
+        "up": "better_ore_geology:block/body/evaporite_beds/core_0",
+        "down": "better_ore_geology:block/body/evaporite_beds/core_0"
       },
       "copy_properties_from": "minecraft:stone"
     },
@@ -21,12 +21,12 @@
       "block_id": "deepslate_evaporite_beds",
       "texture_mode": "cube_sided",
       "textures": {
-        "north": "better_ore_geology:block/deepslate_evaporite_beds_0_north",
-        "east": "better_ore_geology:block/deepslate_evaporite_beds_0_east",
-        "south": "better_ore_geology:block/deepslate_evaporite_beds_0_south",
-        "west": "better_ore_geology:block/deepslate_evaporite_beds_0_west",
-        "up": "better_ore_geology:block/deepslate_evaporite_beds_0_up",
-        "down": "better_ore_geology:block/deepslate_evaporite_beds_0_down"
+        "north": "better_ore_geology:block/body/deepslate_evaporite_beds/core_0",
+        "east": "better_ore_geology:block/body/deepslate_evaporite_beds/core_0",
+        "south": "better_ore_geology:block/body/deepslate_evaporite_beds/core_0",
+        "west": "better_ore_geology:block/body/deepslate_evaporite_beds/core_0",
+        "up": "better_ore_geology:block/body/deepslate_evaporite_beds/core_0_top",
+        "down": "better_ore_geology:block/body/deepslate_evaporite_beds/core_0_top"
       },
       "copy_properties_from": "minecraft:deepslate"
     }

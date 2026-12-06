@@ -1,0 +1,5 @@
+{
+  "mod_id": "fallout_wastelands_",
+  "provided_stones": [{"id":"fallout_wasteland_stone","block_id":"fallout_wastelands_:wasteland_stone","lang":{"en_us":"Wasteland Stone"},"types":["geological_wasteland"]}],
+  "provided_ores": []
+}

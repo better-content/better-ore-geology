@@ -6,7 +6,9 @@
   "mixins": [
     "SeaTerrorRawGoldRewardMixin",
     "UnearthedRawOreDropMixin",
-    "ExcavatedExposureBlockMixin"
+    "ExcavatedExposureBlockMixin",
+    "AdlodsBodyMixin",
+    "ResolvedHostMixin"
   ],
   "client": [
     "ExcavatedExposureModelMixin"

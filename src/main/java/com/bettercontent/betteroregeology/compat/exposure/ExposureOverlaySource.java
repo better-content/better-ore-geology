@@ -31,7 +31,9 @@ public final class ExposureOverlaySource extends AbstractManyOperationSource {
             if (!inBounds[0] || !inBounds[1]) {
                 throw new IllegalStateException("Exposure host and overlay must cover the same face");
             }
-            return ExposureComposite.over(colors[0], colors[1]);
+            // A transparent mineral pixel is a real opening, including the substrate's
+            // alpha on hosts with an animated cutout layer over a separate stone face.
+            return (colors[1] >>> 24) == 0 ? colors[0] : ExposureComposite.over(colors[0], colors[1]);
         };
     }
 }

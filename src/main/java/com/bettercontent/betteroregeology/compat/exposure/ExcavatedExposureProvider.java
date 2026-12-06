@@ -23,7 +23,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 /** Loaded by EV's client listener discovery only when that optional mod is installed. */
 @ExcavatedVariantsListener
 public final class ExcavatedExposureProvider implements ResourceProvider {
-    private static final List<String> ROLES = List.of("quiet", "fragment", "richer", "original");
+    private static final List<String> ROLES = List.of("margin", "core");
 
     @Override
     public int priority() {
@@ -38,11 +38,11 @@ public final class ExcavatedExposureProvider implements ResourceProvider {
             Block block = ForgeRegistries.BLOCKS.getValue(ore);
             String family = block == null ? null : ExposureState.family(block);
             if (family == null) continue;
-            List<TexFaceProvider> faces = new ArrayList<>(12);
+            List<TexFaceProvider> faces = new ArrayList<>(6);
             for (String role : ROLES) {
                 for (int variant = 0; variant < 3; variant++) {
                     ResourceLocation overlay = new ResourceLocation("better_ore_geology",
-                            "block/exposure/overlays/" + family + "/" + role + "_" + variant);
+                            "block/body/overlays/" + family + "/" + role + "_" + variant);
                     faces.add(new ExposureFaces(family, overlay));
                 }
             }
@@ -56,11 +56,22 @@ public final class ExcavatedExposureProvider implements ResourceProvider {
         public TextureProducer get(Face face) {
             return (newHost, oldHost) -> {
                 Map<String, AnimationSplittingSource.TimeAwareSource> frames = new LinkedHashMap<>();
-                TexSource host = newHost.apply(source -> {
+                dev.lukebemish.excavatedvariants.api.client.TextureProducer.SourceWrapper capture = source -> {
                     String name = "host" + frames.size();
                     frames.put(name, new AnimationSplittingSource.TimeAwareSource(source.cached(), 1));
                     return new AnimationFrameCapture.Builder().setCapture(name).build();
-                });
+                };
+                // On SubWild's molten host the lower cube already draws the original stone
+                // (with different top/side textures on basalt and sandstone). The upper cube
+                // must contribute only animated lava at host pixels and opaque approved ore
+                // elsewhere. Flattening a complete opaque rock onto that cube loses the base.
+                var stack = newHost instanceof dev.lukebemish.excavatedvariants.api.client.NamedTextureProvider named
+                        ? named.getUsedTextures() : List.of();
+                var lava = new ResourceLocation("subwild", "block/lava_overlay");
+                TexSource host;
+                if (stack.size() == 2 && stack.contains(lava)) {
+                    host = capture.wrap(new TextureReaderSource.Builder().setPath(lava).build());
+                } else host = newHost.apply(capture);
                 TexSource composite = new ExposureOverlaySource(List.of(host,
                         new TextureReaderSource.Builder().setPath(overlay).build()));
                 return Pair.of(new AnimationSplittingSource.Builder().setSources(frames)

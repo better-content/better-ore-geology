@@ -1,0 +1,226 @@
+{
+  "source": "/home/dev/feature-labs/ore-material-art/review-05",
+  "host": "/home/dev/mod_source/better-ore-geology/art/host-textures/minecraft-1.20.1/stone.png",
+  "host_sha256": "0096954ee757a2184f96e5e300953a6c41855ee49e8e5ad90aeeb0444953fd9d",
+  "variants": {
+    "v1": {
+      "coal_measures": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "f82a87d579f14dc068bb1cd97cc925044a095c1ca6193bcc59ec8e84b72994ab"
+      },
+      "ironstone": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "87ee158bf84cdb5d2dec3fc65f6539a91aa0a251bb757e4d0606cf2ba0df1c66"
+      },
+      "copper_bloom": {
+        "margin_ore_texels": 52,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "3fe91949efcc2e4932942f4ed7b773a1bfd79dcbd0c2f40671e713e4fbe1e4f5"
+      },
+      "tin_quartz": {
+        "margin_ore_texels": 44,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "dfde11172a53b06afa27b7ebf95e12068889305a546b38496a4e276e07c0e455"
+      },
+      "brassroot": {
+        "margin_ore_texels": 52,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "68ebfc9ca9448f747c41d9b7a19a7b57a54dc8b7fbfe0192a57a234f7d7301a8"
+      },
+      "evaporite_beds": {
+        "margin_ore_texels": 52,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "cb3525f7618c914c43ae08c5035e71737e6ed5b4a4d1b6dddce8c5a3ef49ffff"
+      },
+      "hotstone": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "920ead3dbf84d8f91adcf1f162c9805c05e41647b792dcaddad1baf96d950568"
+      },
+      "black_shale": {
+        "margin_ore_texels": 55,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "da933d4448499aeda77f5b90f7368e7baa66a82be54ee47ddc7663c98d151d10"
+      }
+    },
+    "v2": {
+      "coal_measures": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "24ef5cbd14bd78aee0ff36584c88cfa0992fe5f7388d4b1669ea98d61b0ceead"
+      },
+      "ironstone": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "bdea5eba9aa7aff90e99ec9b40a6266b918b4a1b29c977e1928fb6178177a93d"
+      },
+      "copper_bloom": {
+        "margin_ore_texels": 53,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "70e6d7c3f4bf79cd741b2aae58d7ddbb172af30666a6d64ff61c96d088b8ba62"
+      },
+      "tin_quartz": {
+        "margin_ore_texels": 44,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "8edd802e01006b104319081b3e644c599ad68aa1d187e0d4c3563e91419112e8"
+      },
+      "brassroot": {
+        "margin_ore_texels": 46,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "b3ee47593cd35473d6f5f9a405da32586e590ae4fc111d25f8cab46109d46589"
+      },
+      "evaporite_beds": {
+        "margin_ore_texels": 46,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "c585b1f33ee9eedc225bdde48ce570b91f6176dd3d761f1784f3cdec7c6acfdb"
+      },
+      "hotstone": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "92884f5579f14c4ab5b0ce604f2eb91bceb374a345b6ad74a0798224aebee425"
+      },
+      "black_shale": {
+        "margin_ore_texels": 52,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "37350e929fdba1315471fdbe03f9dc6385047d7f01dbb7e0e7d53b2ca338326f"
+      }
+    },
+    "v3": {
+      "coal_measures": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "adbf3ee42a3e96c2e41c6a1d9de43ef833ec5a8a31214338871886a7e66777f3"
+      },
+      "ironstone": {
+        "margin_ore_texels": 48,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "4dbfcb88901b410b6687d4c6e1222d388ec074df00f41140050ffda14afab1fb"
+      },
+      "copper_bloom": {
+        "margin_ore_texels": 49,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "35c48ba27c1a398d0c6416c7da201408f882b6ba97687d677fd5d57feef61cb4"
+      },
+      "tin_quartz": {
+        "margin_ore_texels": 43,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "b1e5317a4d2c4fed39a7550e15e9e581340560ff56d41639f09590576dff31c1"
+      },
+      "brassroot": {
+        "margin_ore_texels": 46,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "4314f69b9205bd0e38ef11dd13addb9d25ad3fcc9ac56949a0076e5c796c7e70"
+      },
+      "evaporite_beds": {
+        "margin_ore_texels": 47,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "b68f4672cfbea4d5a4af48a5fd4efc7c8677241d429f47347c7fead7ed7dfbe4"
+      },
+      "hotstone": {
+        "margin_ore_texels": 48,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "eb4f15c6fb323378485dd0d88124ad7ef909276c5abd63cf1f80b08ee6302bac"
+      },
+      "black_shale": {
+        "margin_ore_texels": 54,
+        "core_host_texels": 26,
+        "core_original_texels": 230,
+        "original_core_sha256": "e5d7f9832766ef68b932f21855c1f4b796cc5b2b8b7f7ac88adb3ffef20de256"
+      }
+    }
+  },
+  "study": "10% host cores \u2014 shrink existing stone patches, retain rust flecks and anthracite",
+  "retouch": {
+    "v1": {
+      "rust_texels": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "rust_texels_per_face": 4,
+      "core_host_texels": 26
+    },
+    "v2": {
+      "rust_texels": [
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          10,
+          13
+        ]
+      ],
+      "rust_texels_per_face": 4,
+      "core_host_texels": 26
+    },
+    "v3": {
+      "rust_texels": [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "rust_texels_per_face": 4,
+      "core_host_texels": 26
+    }
+  }
+}

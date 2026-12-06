@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
-      "model": "better_ore_geology:block/copper_bloom_exposure"
+    "ore_face=0": {
+      "model": "better_ore_geology:block/copper_bloom_margin_0"
+    },
+    "ore_face=1": {
+      "model": "better_ore_geology:block/copper_bloom_margin_1"
+    },
+    "ore_face=2": {
+      "model": "better_ore_geology:block/copper_bloom_margin_2"
+    },
+    "ore_face=3": {
+      "model": "better_ore_geology:block/copper_bloom_core_0"
+    },
+    "ore_face=4": {
+      "model": "better_ore_geology:block/copper_bloom_core_1"
+    },
+    "ore_face=5": {
+      "model": "better_ore_geology:block/copper_bloom_core_2"
     }
   }
 }
