@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import signal
+import shutil
 import subprocess
 import sys
 import time
@@ -152,6 +153,7 @@ def main():
     for side in ('server', 'client'):
         (RUN / side).mkdir(parents=True, exist_ok=True)
     (RUN / 'server/eula.txt').write_text('eula=true\n')
+    shutil.copytree(ROOT / 'tools/fixtures/gravel_tools', RUN / 'server/world/datapacks/gravel_tools', dirs_exist_ok=True)
     properties = RUN / 'server/server.properties'
     if not properties.exists():
         properties.write_text('online-mode=false\nserver-ip=127.0.0.1\nserver-port=25585\nview-distance=4\n'

@@ -659,12 +659,12 @@ final class RealisticOresResourceTest {
             JsonObject blood = read(DATA_ROOT.resolve(
                     "recipes/compat/bloodmagic/separation/" + family + ".json"), JsonObject.class);
             assertEquals("bloodmagic:arc", blood.get("type").getAsString());
-            assertTrue(blood.getAsJsonObject("input").get("item").getAsString().contains("ore_chunk_"));
+            assertEquals("better_ore_geology:crushed_" + family, blood.getAsJsonObject("input").get("item").getAsString());
             assertEquals("bloodmagic:arc/cuttingfluid",
                     blood.getAsJsonObject("tool").get("tag").getAsString());
 
             JsonObject hexerei = read(DATA_ROOT.resolve(
-                    "recipes/compat/hexerei/separation/" + family + ".json"), JsonObject.class);
+                    "recipes/compat/hexerei/" + (family.equals("tin_quartz") ? "diamond_assay/" : "separation/") + family + ".json"), JsonObject.class);
             assertEquals("hexerei:mixingcauldron", hexerei.get("type").getAsString());
             assertEquals(8, hexerei.getAsJsonArray("ingredients").size());
             assertFalse(GSON.toJson(hexerei).contains("grout"));
@@ -679,6 +679,8 @@ final class RealisticOresResourceTest {
             JsonObject occultism = read(DATA_ROOT.resolve(
                     "recipes/compat/occultism/separation/" + family + ".json"), JsonObject.class);
             assertEquals("occultism:crushing", occultism.get("type").getAsString());
+            assertEquals("better_ore_geology:crushed_" + family, occultism.getAsJsonObject("result").get("item").getAsString());
+            assertEquals("better_ore_geology:crushed_" + family, ars.getAsJsonArray("output").get(0).getAsJsonObject().get("item").getAsString());
             assertFalse(occultism.get("ignore_crushing_multiplier").getAsBoolean());
 
             Path siftingDirectory = DATA_ROOT.resolve("recipes/compat/createsifter/sifting/" + family);

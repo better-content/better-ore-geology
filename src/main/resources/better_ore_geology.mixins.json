@@ -7,6 +7,7 @@
     "SeaTerrorRawGoldRewardMixin",
     "UnearthedRawOreDropMixin",
     "ExcavatedExposureBlockMixin",
+    "HostedCoreToolMixin",
     "AdlodsBodyMixin",
     "ResolvedHostMixin"
   ],

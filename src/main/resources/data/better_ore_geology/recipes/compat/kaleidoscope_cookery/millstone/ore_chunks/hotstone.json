@@ -1,0 +1,15 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "better_ore_geology:ore_chunk_hotstone"
+  },
+  "result": {
+    "item": "better_ore_geology:crushed_hotstone"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

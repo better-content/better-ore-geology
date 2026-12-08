@@ -52,21 +52,25 @@
     },
     "blood": {
       "input_count": 1,
-      "primary_units": 2
+      "feed": "crushed_evaporite_beds",
+      "primary_units": 1
     },
     "hexerei": {
       "input_count": 4,
-      "primary_units": 8
+      "feed": "crushed_evaporite_beds",
+      "primary_units": 4
     },
     "ars": {
       "input_count": 1,
-      "primary_units": 2,
+      "output": "crushed_evaporite_beds",
+      "feed_units": 2,
       "essence": "ars_nouveau:water_essence",
       "chance": 0.25
     },
     "occultism": {
       "input_count": 1,
-      "primary_units": 2,
+      "output": "crushed_evaporite_beds",
+      "feed_units": 1,
       "uses_crusher_multiplier": true
     }
   }

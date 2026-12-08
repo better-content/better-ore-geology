@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 // Reviewed upstream source: ExcavatedVariants c9b3ac5c61b1defaf7485b91828dc954c4a0dfe0 (3.0.9).
 @Pseudo
 @Mixin(targets = "dev.lukebemish.excavatedvariants.impl.ModifiedOreBlock", remap = false)
-public abstract class ExcavatedExposureBlockMixin {
+public abstract class ExcavatedExposureBlockMixin implements com.bettercontent.betteroregeology.compat.ExcavatedBlockMarker {
     @Shadow(remap = false) private static Property<?>[] staticProps;
     @Shadow(remap = false) protected Block target;
     @Shadow(remap = false) protected Block stoneTarget;
@@ -46,16 +46,7 @@ public abstract class ExcavatedExposureBlockMixin {
             CallbackInfoReturnable<java.util.List<net.minecraft.world.item.ItemStack>> callback) {
         if (!(target instanceof com.bettercontent.betteroregeology.block.GeologicalOreBlock ore)) return;
         var nativeState=target.withPropertiesOf(state);
-        var drops=target.getDrops(nativeState,params);
-        // Only split a harvested margin that actually paid out its chunk. A core or
-        // Silk Touch margin already contains the host; adding one would duplicate it.
-        if (state.getValue(ExposureState.STYLE) < 3 && drops.size() == 1 && stoneTarget != null
-                && params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY) instanceof net.minecraft.world.entity.player.Player
-                && drops.get(0).is(ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation(
-                        "better_ore_geology", "ore_chunk_" + ore.family())))) {
-            callback.setReturnValue(java.util.List.of(drops.get(0), new net.minecraft.world.item.ItemStack(stoneTarget)));
-            return;
-        }
+        var drops=ore.dropsWithHost(nativeState,params,stoneTarget);
         callback.setReturnValue(drops.stream().map(stack -> {
             if (!stack.is(target.asItem())) return stack;
             var hosted=new net.minecraft.world.item.ItemStack(state.getBlock(),stack.getCount());

@@ -296,7 +296,7 @@ def main() -> None:
         for path in item_models.glob(pattern): path.unlink()
     # Curated chunk, small-chunk, crushed-feed, and concentrate sprites are reduced
     # from committed high-resolution masters and must never be replaced here.
-    for pattern in ("*_grinding_ball.png", "diamond_concentrate.png", "*_chip.png"):
+    for pattern in ("*_grinding_ball.png", "diamond_concentrate.png"):
         for path in item_textures.glob(pattern): path.unlink()
 
     recipes = DATA / "recipes"
@@ -378,12 +378,22 @@ def main() -> None:
         write(recipes / f"crafting/small_chunks/{family}.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{NS}:{small}"}] * 9, "result": {"item": f"{NS}:{chunk}"}})
         write(recipes / f"compat/create/crushing/ore_chunks/{family}.json", {"type": "create:crushing", "conditions": [{"type": "forge:mod_loaded", "modid": "create"}], "ingredients": [{"item": f"{NS}:{chunk}"}], "processingTime": 400, "results": [{"item": f"{NS}:{crushed}", "count": 3}]})
         write(recipes / f"compat/create/milling/ore_chunks/{family}.json", {"type": "create:milling", "conditions": [{"type": "forge:mod_loaded", "modid": "create"}], "ingredients": [{"item": f"{NS}:{chunk}"}], "processingTime": 400, "results": [{"item": f"{NS}:{crushed}", "count": 2}]})
+        early_mill = recipes / "compat/kaleidoscope_cookery/millstone"
+        write(early_mill / f"ore_chunks/{family}.json", {
+            "type": "kaleidoscope_cookery:millstone", "ingredient": {"item": f"{NS}:{chunk}"},
+            "result": {"item": f"{NS}:{crushed}"},
+        })
         hosted = []
         for variant in definition["variants"]:
             block, host = variant["block_id"], variant["copy_properties_from"]
             lang[f"block.{NS}.{block}"] = (
                 f"Deepslate {family_name}" if variant["host"] == "deepslate" else family_name)
             hosted.append(f"{NS}:{block}")
+            write(early_mill / f"{block}.json", {
+                "type": "kaleidoscope_cookery:millstone",
+                "ingredient": {"type": "forge:nbt", "item": f"{NS}:{block}"},
+                "results": [{"item": f"{NS}:{chunk}"}, {"item": host}],
+            })
             silk = {"condition": "minecraft:match_tool", "predicate": {"enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
             write(DATA / f"loot_tables/blocks/{block}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [{"type": "minecraft:item", "name": f"{NS}:{block}", "conditions": [silk]}, {"type": "minecraft:item", "name": f"{NS}:{chunk}"}]}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
             write(recipes / f"compat/create/crushing/{block}.json", {"type": "create:crushing", "conditions": [{"type": "forge:mod_loaded", "modid": "create"}], "ingredients": [{"type": "forge:nbt", "item": f"{NS}:{block}"}], "processingTime": 250, "results": [{"item": f"{NS}:{chunk}"}, {"item": host}]})
@@ -414,10 +424,10 @@ def main() -> None:
                 "dry_sifting": {"input_count": 1, "primary_units": 1},
                 "waterlogged_zinc": {"input_count": 1, "grades": {"major": .125, "minor": .0625}},
                 "waterlogged_brass": {"input_count": 1, "grades": {"major": .25, "minor": .125, "trace": .05, "precious": .0125}},
-                "blood": {"input_count": 1, "primary_units": 2},
-                "hexerei": {"input_count": 4, "primary_units": 8},
-                "ars": {"input_count": 1, "primary_units": 2, "essence": ARS_ESSENCES[family], "chance": .25},
-                "occultism": {"input_count": 1, "primary_units": 2, "uses_crusher_multiplier": True},
+                "blood": {"input_count": 1, "feed": crushed, "primary_units": 1},
+                "hexerei": {"input_count": 4, "feed": crushed, "primary_units": 0 if family == "tin_quartz" else 4},
+                "ars": {"input_count": 1, "output": crushed, "feed_units": 2, "essence": ARS_ESSENCES[family], "chance": .25},
+                "occultism": {"input_count": 1, "output": crushed, "feed_units": 1, "uses_crusher_multiplier": True},
             },
         }
         if family == "tin_quartz":
@@ -444,8 +454,8 @@ def main() -> None:
         })
 
         family_sifting = recipes / f"compat/createsifter/sifting/{family}"
-        for mesh, feed in (("string", chunk), ("andesite", crushed), ("zinc", crushed), ("brass", crushed)):
-            feed_id = f"{NS}:{feed}"
+        for mesh in ("string", "andesite", "zinc", "brass"):
+            feed_id = f"{NS}:{crushed}"
             write(family_sifting / f"{mesh}_dry.json",
                   sifting_recipe(feed_id, mesh, [canonical_output(primary)], False))
             wet_results = [canonical_output(primary)]
@@ -478,22 +488,24 @@ def main() -> None:
         write(recipes / f"compat/bloodmagic/separation/{family}.json", {
             "type": "bloodmagic:arc",
             "conditions": [{"type": "forge:mod_loaded", "modid": "bloodmagic"}],
-            "input": {"item": f"{NS}:{chunk}"},
+            "input": {"item": f"{NS}:{crushed}"},
             "inputsize": 1,
             "tool": {"tag": "bloodmagic:arc/cuttingfluid"},
             "consumeingredient": False,
             "mainoutputchance": 0.0,
-            "output": canonical_output(primary, 2),
+            "output": canonical_output(primary),
             "addedoutput": [{"type": {"item": "bloodmagic:corrupted_tinydust"}, "chance": .25, "mainchance": 0.0}],
         })
 
-        write(recipes / f"compat/hexerei/separation/{family}.json", {
+        # Tin's identical paid cauldron load is reserved for its diamond assay.
+        if family != "tin_quartz":
+            write(recipes / f"compat/hexerei/separation/{family}.json", {
             "type": "hexerei:mixingcauldron",
             "conditions": [{"type": "forge:mod_loaded", "modid": "hexerei"}],
             "liquid": {"fluid": "minecraft:water"},
-            "ingredients": ([{"item": f"{NS}:{chunk}"}] * 4
+            "ingredients": ([{"item": f"{NS}:{crushed}"}] * 4
                             + [{"item": "hexerei:selenite_shard"}] * 4),
-            "output": canonical_output(primary, 8),
+            "output": canonical_output(primary, 4),
             "liquidOutput": {"fluid": "minecraft:water"},
             "fluidLevelsConsumed": 250,
             "heatRequirement": "heated",
@@ -511,7 +523,7 @@ def main() -> None:
                 "heatRequirement": "heated",
             })
 
-        ars_outputs = [dict(canonical_output(primary, 2), chance=1.0, maxRange=1), {
+        ars_outputs = [{"item": f"{NS}:{crushed}", "count": 2, "chance": 1.0, "maxRange": 1}, {
             "chance": .25, "count": 1, "item": ARS_ESSENCES[family], "maxRange": 1,
         }]
         if family == "tin_quartz":
@@ -533,7 +545,7 @@ def main() -> None:
             "crushing_time": 200,
             "ignore_crushing_multiplier": False,
             "ingredient": {"item": f"{NS}:{chunk}"},
-            "result": canonical_output(primary, 2),
+            "result": {"item": f"{NS}:{crushed}", "count": 1},
         })
 
         kind, output, fraction, fluid = MATERIALS[primary]

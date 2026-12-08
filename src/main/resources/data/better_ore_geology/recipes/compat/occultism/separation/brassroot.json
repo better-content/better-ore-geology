@@ -12,7 +12,7 @@
     "item": "better_ore_geology:ore_chunk_brassroot"
   },
   "result": {
-    "item": "better_ore_geology:zinc_concentrate",
-    "count": 2
+    "item": "better_ore_geology:crushed_brassroot",
+    "count": 1
   }
 }

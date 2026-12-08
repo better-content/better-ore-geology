@@ -72,11 +72,13 @@
     },
     "blood": {
       "input_count": 1,
-      "primary_units": 2
+      "feed": "crushed_tin_quartz",
+      "primary_units": 1
     },
     "hexerei": {
       "input_count": 4,
-      "primary_units": 8,
+      "feed": "crushed_tin_quartz",
+      "primary_units": 0,
       "diamond_assay": {
         "input": "better_ore_geology:crushed_tin_quartz",
         "input_count": 4,
@@ -88,7 +90,8 @@
     },
     "ars": {
       "input_count": 1,
-      "primary_units": 2,
+      "output": "crushed_tin_quartz",
+      "feed_units": 2,
       "essence": "ars_nouveau:manipulation_essence",
       "chance": 0.25,
       "bonus": {
@@ -98,7 +101,8 @@
     },
     "occultism": {
       "input_count": 1,
-      "primary_units": 2,
+      "output": "crushed_tin_quartz",
+      "feed_units": 1,
       "uses_crusher_multiplier": true
     }
   }

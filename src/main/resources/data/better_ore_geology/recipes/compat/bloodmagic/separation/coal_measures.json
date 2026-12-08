@@ -7,7 +7,7 @@
     }
   ],
   "input": {
-    "item": "better_ore_geology:ore_chunk_coal_measures"
+    "item": "better_ore_geology:crushed_coal_measures"
   },
   "inputsize": 1,
   "tool": {
@@ -17,7 +17,7 @@
   "mainoutputchance": 0.0,
   "output": {
     "item": "minecraft:coal",
-    "count": 4
+    "count": 2
   },
   "addedoutput": [
     {

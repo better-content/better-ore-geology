@@ -1,0 +1,15 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "better_ore_geology:ore_chunk_tin_quartz"
+  },
+  "result": {
+    "item": "better_ore_geology:crushed_tin_quartz"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 {
   "mod_id": "better_ore_exposure_probe",
-  "provided_stones": [],
+  "provided_stones": [
+    {"id":"exposure_probe_gravel", "block_id":"minecraft:gravel", "lang":{"en_us":"Probe Gravel"}, "types":["stone"]}
+  ],
   "provided_ores": [
     {
       "id": "exposure_probe_unrelated",

@@ -161,6 +161,18 @@ public final class ExposureServerProbe {
         require(!unrelated.isEmpty(), "No unrelated EV negative controls registered");
         require(miningBlocks.size() == 16, "Expected16native ore types; observed " + miningBlocks.size());
         miningBlocks.addAll(representative.values());
+        Block gravel = requiredBlock("excavated_variants:exposure_probe_gravel_ironstone");
+        var pick = new ItemStack(Items.NETHERITE_PICKAXE);
+        var shovel = new ItemStack(Items.NETHERITE_SHOVEL);
+        for (int face = 0; face < 6; face++) {
+            var state = gravel.defaultBlockState().setValue(ExposureState.STYLE, face);
+            boolean core = face >= 3;
+            require(pick.isCorrectToolForDrops(state) == core && shovel.isCorrectToolForDrops(state) != core,
+                    "Wrong gravel ore harvest tool for ore_face=" + face);
+            require((core ? pick : shovel).getDestroySpeed(state) > (core ? shovel : pick).getDestroySpeed(state),
+                    "Wrong gravel ore mining speed for ore_face=" + face);
+        }
+        if (!miningBlocks.contains(gravel)) miningBlocks.add(gravel);
         report.add("hosted_assertions", own);
         report.add("unrelated_without_style", unrelated);
         report.addProperty("family_count", families.size());
@@ -301,7 +313,8 @@ public final class ExposureServerProbe {
                 for (int style=0;style<6;style++) {
                     AABB bounds = new AABB(MINE).inflate(1.5);
                     level.getEntitiesOfClass(ItemEntity.class, bounds).forEach(ItemEntity::discard);
-                    ItemStack tool = new ItemStack(Items.NETHERITE_PICKAXE);
+                    ItemStack tool = new ItemStack(style < 3 && block.defaultBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)
+                            ? Items.NETHERITE_SHOVEL : Items.NETHERITE_PICKAXE);
                     if (silk) tool.enchant(Enchantments.SILK_TOUCH, 1);
                     player.setItemInHand(InteractionHand.MAIN_HAND, tool);
                     BlockState state = block.defaultBlockState().setValue(ExposureState.STYLE, style);
@@ -317,8 +330,9 @@ public final class ExposureServerProbe {
                     require(expected.equals(observed), "Actual native loot mismatch " + id(block)
                             + " expected=" + expected + " observed=" + observed);
                     String drop=silk || style>=3 ? id(block) : "better_ore_geology:ore_chunk_"+ExposureState.family(block);
-                    var requiredDrops = !silk && style < 3 && block instanceof ModifiedOreBlock hosted
-                            ? Map.of(drop, 1, hosted.stone.blockId.toString(), 1) : Map.of(drop, 1);
+                    String substrate = block instanceof ModifiedOreBlock hosted ? hosted.stone.blockId.toString()
+                            : id(block).startsWith("better_ore_geology:deepslate_") ? "minecraft:deepslate" : "minecraft:stone";
+                    var requiredDrops = !silk && style < 3 ? Map.of(drop, 1, substrate, 1) : Map.of(drop, 1);
                     require(observed.equals(requiredDrops),"Wrong mining drops: expected="+requiredDrops+" observed="+observed);
                     if (silk && style<3) require(Integer.toString(style).equals(entities.get(0).getItem().getOrCreateTagElement("BlockStateTag").getString("ore_face")),"Silk Touch lost margin role");
                     JsonObject result = new JsonObject();

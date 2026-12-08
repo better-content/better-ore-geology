@@ -73,21 +73,25 @@
     },
     "blood": {
       "input_count": 1,
-      "primary_units": 2
+      "feed": "crushed_black_shale",
+      "primary_units": 1
     },
     "hexerei": {
       "input_count": 4,
-      "primary_units": 8
+      "feed": "crushed_black_shale",
+      "primary_units": 4
     },
     "ars": {
       "input_count": 1,
-      "primary_units": 2,
+      "output": "crushed_black_shale",
+      "feed_units": 2,
       "essence": "ars_nouveau:abjuration_essence",
       "chance": 0.25
     },
     "occultism": {
       "input_count": 1,
-      "primary_units": 2,
+      "output": "crushed_black_shale",
+      "feed_units": 1,
       "uses_crusher_multiplier": true
     }
   }

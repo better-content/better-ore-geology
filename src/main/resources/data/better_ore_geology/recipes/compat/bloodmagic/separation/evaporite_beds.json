@@ -7,7 +7,7 @@
     }
   ],
   "input": {
-    "item": "better_ore_geology:ore_chunk_evaporite_beds"
+    "item": "better_ore_geology:crushed_evaporite_beds"
   },
   "inputsize": 1,
   "tool": {
@@ -17,7 +17,7 @@
   "mainoutputchance": 0.0,
   "output": {
     "item": "better_ore_geology:rock_salt",
-    "count": 4
+    "count": 2
   },
   "addedoutput": [
     {
