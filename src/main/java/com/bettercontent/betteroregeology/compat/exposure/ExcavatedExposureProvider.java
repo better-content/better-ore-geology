@@ -35,6 +35,22 @@ public final class ExcavatedExposureProvider implements ResourceProvider {
     public void provideOreTextures(List<ResourceLocation> ores,
             BiConsumer<ResourceLocation, List<TexFaceProvider>> consumer) {
         for (ResourceLocation ore : ores) {
+            // Malum's animated glow model is not a separable ore face. Compose a
+            // static mineral mask on the actual host without invoking our body loader.
+            if (ore.getNamespace().equals("malum")) {
+                String mask = switch (ore.getPath()) {
+                    case "brilliant_stone", "brilliant_deepslate" -> "brilliance";
+                    case "blazing_quartz_ore" -> "blazing_quartz";
+                    default -> null;
+                };
+                if (mask != null) {
+                    var overlay = new ResourceLocation("better_ore_geology", "block/gem_overlays/" + mask);
+                    consumer.accept(ore, List.of(face -> (host, ignored) -> Pair.of(
+                            new ExposureOverlaySource(List.of(host.apply(source -> source),
+                                    new TextureReaderSource.Builder().setPath(overlay).build())), List.of(overlay))));
+                    continue;
+                }
+            }
             Block block = ForgeRegistries.BLOCKS.getValue(ore);
             String family = block == null ? null : ExposureState.family(block);
             if (family == null) continue;

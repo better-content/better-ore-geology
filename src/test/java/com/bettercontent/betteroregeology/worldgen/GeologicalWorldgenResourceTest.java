@@ -127,14 +127,17 @@ final class GeologicalWorldgenResourceTest {
                 "natures_spirit:ores/ore_gold_lower",
                 "natures_spirit:ores/ore_redstone",
                 "natures_spirit:ores/ore_redstone_extra",
-                "natures_spirit:ores/ore_redstone_lower",
+                "natures_spirit:ores/ore_redstone_lower")),
+                "Nature's Spirit base metals and redstone remain replaced");
+        assertTrue(java.util.Collections.disjoint(disabledFeatures, Set.of(
+                "fallout_wastelands_:wastelanddiamondore", "twilightforest:legacy_diamond_ore",
                 "natures_spirit:ores/ore_lapis",
                 "natures_spirit:ores/ore_lapis_buried",
                 "natures_spirit:ores/ore_emerald",
                 "natures_spirit:ores/ore_diamond",
                 "natures_spirit:ores/ore_diamond_large",
                 "natures_spirit:ores/ore_diamond_buried")),
-                "Nature's Spirit must not restore Overworld ore families replaced by the geology policy");
+                "original regional gem placements must survive");
         assertEquals(disabledResources.size(), disabledFeatures.size(), "disabled feature IDs must be unique");
 
         JsonObject falloutBiomes = read(DATA.resolve("tags/worldgen/biome/fallout_wasteland.json"));
@@ -159,8 +162,7 @@ final class GeologicalWorldgenResourceTest {
         assertTrue(falloutDisabledIds.containsAll(Set.of(
                 "fallout_wastelands_:wastelandcoalore", "fallout_wastelands_:wastelandironore",
                 "fallout_wastelands_:wastelandcopperore", "fallout_wastelands_:wasteland_goldore",
-                "fallout_wastelands_:tin_ore", "fallout_wastelands_:wastelanddiamondore",
-                "fallout_wastelands_:wastelandemeraldore", "minecraft:ore_coal_upper",
+                "fallout_wastelands_:tin_ore", "minecraft:ore_coal_upper",
                 "minecraft:ore_coal_lower", "minecraft:ore_iron_upper", "minecraft:ore_iron_middle",
                 "minecraft:ore_iron_small", "minecraft:ore_gold", "minecraft:ore_gold_lower",
                 "minecraft:ore_copper")), "only overlapping vanilla/custom routes are retired in the Wasteland");
@@ -173,6 +175,8 @@ final class GeologicalWorldgenResourceTest {
                     read(DATA.resolve("forge/biome_modifier/add_" + family + "_home.json"))
                             .get("biomes").getAsString());
         }
+        assertTrue(java.util.Collections.disjoint(falloutDisabledIds, Set.of(
+                "fallout_wastelands_:wastelanddiamondore", "fallout_wastelands_:wastelandemeraldore")));
         assertFalse(falloutDisabledIds.contains("fallout_wastelands_:lead_ore"));
         assertFalse(falloutDisabledIds.contains("fallout_wastelands_:uranium_ore"));
         assertFalse(falloutDisabledIds.contains("fallout_wastelands_:wasteland_aluminum_ore"));

@@ -14,7 +14,7 @@ public final class ExposureState {
 
     public static String family(Block block) {
         if (block instanceof GeologicalOreBlock ore) return ore.family();
-        var variant = ExcavatedVariantSupport.identify(block.asItem());
+        var variant = ExcavatedVariantSupport.identifyBlock(block);
         return variant == null ? null : variant.family();
     }
 

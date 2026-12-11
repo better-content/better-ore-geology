@@ -9,7 +9,7 @@
     "ExcavatedExposureBlockMixin",
     "HostedCoreToolMixin",
     "AdlodsBodyMixin",
-    "ResolvedHostMixin"
+    "OreReplacementExposureMixin"
   ],
   "client": [
     "ExcavatedExposureModelMixin"

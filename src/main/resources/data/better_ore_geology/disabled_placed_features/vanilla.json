@@ -16,15 +16,8 @@
     "minecraft:ore_gold_lower",
     "minecraft:ore_redstone",
     "minecraft:ore_redstone_lower",
-    "minecraft:ore_diamond",
-    "minecraft:ore_diamond_large",
-    "minecraft:ore_diamond_buried",
     "born_in_chaos_v1:infected_diamond_ore_feature",
     "born_in_chaos_v1:infected_deepslate_diamond_ore_feature",
-    "fallout_wastelands_:wastelanddiamondore",
-    "natures_spirit:ores/ore_diamond",
-    "natures_spirit:ores/ore_diamond_large",
-    "natures_spirit:ores/ore_diamond_buried",
     "natures_spirit:ores/ore_coal_upper",
     "natures_spirit:ores/ore_coal_lower",
     "natures_spirit:ores/ore_iron_upper",
@@ -37,13 +30,6 @@
     "natures_spirit:ores/ore_gold_lower",
     "natures_spirit:ores/ore_redstone",
     "natures_spirit:ores/ore_redstone_extra",
-    "natures_spirit:ores/ore_redstone_lower",
-    "natures_spirit:ores/ore_lapis",
-    "natures_spirit:ores/ore_lapis_buried",
-    "natures_spirit:ores/ore_emerald",
-    "twilightforest:legacy_diamond_ore",
-    "minecraft:ore_lapis",
-    "minecraft:ore_lapis_buried",
-    "minecraft:ore_emerald"
+    "natures_spirit:ores/ore_redstone_lower"
   ]
 }

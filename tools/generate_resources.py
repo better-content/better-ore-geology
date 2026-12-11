@@ -122,12 +122,6 @@ DISABLED_VANILLA_FEATURES = [
     "minecraft:ore_gold_lower",
     "minecraft:ore_redstone",
     "minecraft:ore_redstone_lower",
-    "minecraft:ore_diamond",
-    "minecraft:ore_diamond_large",
-    "minecraft:ore_diamond_buried",
-    "minecraft:ore_lapis",
-    "minecraft:ore_lapis_buried",
-    "minecraft:ore_emerald",
 ]
 
 

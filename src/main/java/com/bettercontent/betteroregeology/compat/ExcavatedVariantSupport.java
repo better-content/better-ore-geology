@@ -26,6 +26,12 @@ public final class ExcavatedVariantSupport {
         if (!ModList.get().isLoaded("excavated_variants")) return null;
         ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
         Block block = itemId == null ? null : ForgeRegistries.BLOCKS.getValue(itemId);
+        return identifyBlock(block);
+    }
+
+    /** Safe during block registration, when the matching BlockItem may not exist yet. */
+    public static @Nullable Variant identifyBlock(@Nullable Block block) {
+        if (!ModList.get().isLoaded("excavated_variants")) return null;
         if (!(block instanceof ModifiedOreBlock modifiedOre)) {
             return null;
         }
@@ -54,7 +60,7 @@ public final class ExcavatedVariantSupport {
                 if (variants == null) {
                     Map<String, Variant> discovered = new LinkedHashMap<>();
                     for (Block block : ForgeRegistries.BLOCKS.getValues()) {
-                        Variant variant = identify(block.asItem());
+                        Variant variant = identifyBlock(block);
                         if (variant != null) {
                             discovered.put(key(variant.family(), variant.substrate().asItem()), variant);
                         }
