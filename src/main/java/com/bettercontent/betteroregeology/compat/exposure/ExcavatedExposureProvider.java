@@ -32,6 +32,22 @@ public final class ExcavatedExposureProvider implements ResourceProvider {
     }
 
     @Override
+    public void provideStoneTextures(List<ResourceLocation> stones, BiConsumer<ResourceLocation,
+            List<dev.lukebemish.excavatedvariants.api.client.ModelData>> consumer) {
+        var podzol = new ResourceLocation("minecraft", "podzol");
+        if (!stones.contains(podzol)) return;
+        // EV drops the snowy predicate when collecting host models. Keep only the
+        // uncovered host, for every ore, without changing vanilla podzol's blockstate.
+        try {
+            var model = dev.lukebemish.excavatedvariants.impl.client.ParsedModel.getFromLocation(
+                    new ResourceLocation("minecraft", "block/podzol"));
+            consumer.accept(podzol, List.of(model.makeStoneModel()));
+        } catch (java.io.IOException ex) {
+            com.mojang.logging.LogUtils.getLogger().warn("Cannot read podzol model; keeping default EV host", ex);
+        }
+    }
+
+    @Override
     public void provideOreTextures(List<ResourceLocation> ores,
             BiConsumer<ResourceLocation, List<TexFaceProvider>> consumer) {
         for (ResourceLocation ore : ores) {

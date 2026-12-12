@@ -37,6 +37,6 @@ env = dict(os.environ, **launch['environment'], LIBGL_ALWAYS_SOFTWARE='1', ALSOF
 with (out/'client.log').open('w') as log:
     subprocess.run(['xvfb-run','-a',*cmd], cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
 report = (out/'report.txt').read_text()
-if not report.startswith('PASS: 1152 baked faces') or f'Layered SubWild faces checked: {3168 if a.subwild else 0}.' not in report:
+if not report.startswith(f'PASS: {1440 if a.subwild else 1152} baked faces') or f'Layered SubWild faces checked: {3168 if a.subwild else 0}.' not in report:
     raise SystemExit('Incomplete pixel report: '+report)
 print(report.strip())

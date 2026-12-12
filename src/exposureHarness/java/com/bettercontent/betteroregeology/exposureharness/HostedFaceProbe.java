@@ -28,8 +28,9 @@ public final class HostedFaceProbe {
         done=true;
         try {
             int count=0;
-            for(var def:ModBlocks.oreDefinitions()) for(String host:new String[]{"stone","andesite","granite","deepslate"}) {
-                String family=def.id(),id=switch(host){case "stone"->"better_ore_geology:"+family;case "deepslate"->"better_ore_geology:deepslate_"+family;default->"excavated_variants:"+host+"_"+family;};
+            for(var def:ModBlocks.oreDefinitions()) for(String host:new String[]{"stone","andesite","granite","deepslate","podzol"}) {
+                if (host.equals("podzol") && !Boolean.getBoolean("geology.checkLayered")) continue; // SubWild-gated host
+                String family=def.id(),id=switch(host){case "podzol"->"excavated_variants:minecraft_podzol_"+family;case "stone"->"better_ore_geology:"+family;case "deepslate"->"better_ore_geology:deepslate_"+family;default->"excavated_variants:"+host+"_"+family;};
                 var block=ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));var rock=ForgeRegistries.BLOCKS.getValue(new ResourceLocation("minecraft",host));
                 for(int slot=0;slot<6;slot++) {
                     String file="textures/block/body/overlays/"+family+"/"+(slot<3?"margin":"core")+"_"+slot%3+".png";
