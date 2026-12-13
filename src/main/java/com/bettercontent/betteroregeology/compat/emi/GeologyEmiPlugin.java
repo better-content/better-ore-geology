@@ -1,6 +1,7 @@
 package com.bettercontent.betteroregeology.compat.emi;
 
 import com.bettercontent.betteroregeology.compat.ExcavatedVariantSupport;
+import com.bettercontent.betteroregeology.registry.ModItems;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
@@ -26,6 +27,14 @@ import java.util.List;
 @EmiEntrypoint
 public final class GeologyEmiPlugin implements EmiPlugin {
     @Override public void register(EmiRegistry registry) {
+        if (ModItems.usesPackNuggets()) {
+            // Keep saved items registered and usable in one-way recovery recipes.
+            registry.removeEmiStacks(stack -> {
+                ResourceLocation key = stack.getId();
+                return key != null && key.getNamespace().equals("better_ore_geology")
+                        && (key.getPath().endsWith("_concentrate") || key.getPath().startsWith("rinsed_"));
+            });
+        }
         if (!ModList.get().isLoaded("excavated_variants")) return;
         registerHostedOres(registry);
     }

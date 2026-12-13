@@ -1,10 +1,14 @@
 package com.bettercontent.betteroregeology.mixin;
 
+import com.bettercontent.betteroregeology.block.HeatedOreBlock;
 import com.bettercontent.betteroregeology.visual.ExposureState;
 import dev.lukebemish.excavatedvariants.impl.data.BaseOre;
 import dev.lukebemish.excavatedvariants.impl.data.BaseStone;
 import java.util.Arrays;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -36,6 +40,16 @@ public abstract class ExcavatedExposureBlockMixin implements com.bettercontent.b
         Property<?>[] expanded = Arrays.copyOf(staticProps, staticProps.length + 1);
         expanded[staticProps.length] = ExposureState.STYLE;
         staticProps = expanded;
+    }
+
+    @Inject(method = {
+            "stepOn(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V",
+            "m_141947_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/Entity;)V"},
+            at = @At("TAIL"), require = 1, expect = 1, allow = 1, remap = false)
+    private void betterOre$hostedHeat(Level level, BlockPos pos, BlockState state, Entity entity, CallbackInfo callback) {
+        if (target instanceof HeatedOreBlock ore) {
+            ore.stepOn(level, pos, ore.withPropertiesOf(state), entity);
+        }
     }
 
     // EV normally delegates loot with the native ore's *default* state, losing the core distinction.

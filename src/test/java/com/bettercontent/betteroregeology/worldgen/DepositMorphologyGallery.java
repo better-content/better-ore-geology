@@ -36,8 +36,8 @@ public final class DepositMorphologyGallery {
             "copper_bloom", new Color(70, 181, 139),
             "tin_quartz", new Color(210, 208, 191),
             "brassroot", new Color(190, 163, 66),
-            "evaporite_beds", new Color(212, 197, 174),
-            "hotstone", new Color(224, 69, 49),
+            "highland_skarn", new Color(212, 197, 174),
+            "embercrown", new Color(224, 114, 49),
             "black_shale", new Color(122, 84, 160));
 
     private DepositMorphologyGallery() {}
@@ -79,7 +79,7 @@ public final class DepositMorphologyGallery {
         graphics.drawString(morphology.getSerializedName() + "  |  deterministic samples at min / target / max body budget", 43, 76);
 
         String[] classes = {"HOME — dominant Y-band body", "ECHO — distant-band body"};
-        for (int row = 0; row < 2; row++) {
+        for (int row = 0; row < (definition.has("echo") ? 2 : 1); row++) {
             int target = definition.get((row == 0 ? "home" : "echo") + "_budget").getAsInt();
             int spread = definition.get((row == 0 ? "home" : "echo") + "_spread").getAsInt();
             DepositClass depositClass = row == 0 ? DepositClass.HOME : DepositClass.ECHO;
@@ -166,7 +166,7 @@ public final class DepositMorphologyGallery {
         int[] archetypes = new int[4];
         int minX = Integer.MAX_VALUE, maxX = 0, minY = Integer.MAX_VALUE, maxY = 0, minZ = Integer.MAX_VALUE, maxZ = 0;
         for (int index = 0; index < 256; index++) {
-            boolean echo = index % 4 == 0;
+            boolean echo = definition.has("echo") && index % 4 == 0;
             String prefix = echo ? "echo" : "home";
             int target = definition.get(prefix + "_budget").getAsInt();
             int spread = definition.get(prefix + "_spread").getAsInt();
@@ -190,7 +190,9 @@ public final class DepositMorphologyGallery {
         result.put("span_x_min_max", List.of(minX, maxX)); result.put("span_y_min_max", List.of(minY, maxY));
         result.put("span_z_min_max", List.of(minZ, maxZ));
         result.put("home_y", List.of(definition.getAsJsonArray("home").get(0).getAsInt(), definition.getAsJsonArray("home").get(1).getAsInt()));
-        result.put("echo_y", List.of(definition.getAsJsonArray("echo").get(0).getAsInt(), definition.getAsJsonArray("echo").get(1).getAsInt()));
+        if (definition.has("echo")) {
+            result.put("echo_y", List.of(definition.getAsJsonArray("echo").get(0).getAsInt(), definition.getAsJsonArray("echo").get(1).getAsInt()));
+        }
         return result;
     }
 

@@ -9,8 +9,9 @@
         "ore:copper_bloom",
         "ore:tin_quartz",
         "ore:brassroot",
-        "ore:evaporite_beds",
-        "ore:hotstone",
+        "ore:highland_skarn",
+        "ore:ghostpitch",
+        "ore:embercrown",
         "ore:black_shale"
       ]
     }

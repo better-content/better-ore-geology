@@ -1,0 +1,88 @@
+{
+  "generations": [
+    {
+      "tool": "image_gen",
+      "tool_output_directory_id": "01a26c99-6061-7913-a7d3-276bcaf9c155",
+      "tool_output_id": "exec-5d616e18-c3a7-4742-b134-0e3334462edb",
+      "prompt": {
+        "path": "ghostpitch-prompt.txt",
+        "sha256": "7d18cb98c8745b8bd35da2fa1f8327e2a422af308ab8d301d2f00f4872145885"
+      },
+      "references": [
+        {
+          "path": "../review-07/black_shale.png",
+          "sha256": "16d1545b112b75a1d6933af8adc5c99e555db860e2f10491c0db03996287ccc6"
+        },
+        {
+          "path": "../review-07/highland_skarn.png",
+          "sha256": "e25ac42abb5435b2a4401951b87cd1f84c0f701dd19967d7defc50a3cc512bad"
+        }
+      ],
+      "transparent_background": false,
+      "output": {
+        "path": "ghostpitch.png",
+        "sha256": "433e05ab74b49ceb4a3857853c91de9ffe4426c00e280a2535002995f4f3e60d",
+        "dimensions_px": [
+          1774,
+          887
+        ]
+      }
+    },
+    {
+      "tool": "image_gen",
+      "tool_output_directory_id": "01a26c99-6061-7913-a7d3-276bcaf9c155",
+      "tool_output_id": "exec-b3baae98-37be-4253-9f94-c02141a2b926",
+      "prompt": {
+        "path": "embercrown-prompt.txt",
+        "sha256": "2fa220e9ee8cb1cb19e5e4e5991c2432aee6a3322663daf89bc053765f2bb278"
+      },
+      "references": [
+        {
+          "path": "../review-07/black_shale.png",
+          "sha256": "16d1545b112b75a1d6933af8adc5c99e555db860e2f10491c0db03996287ccc6"
+        },
+        {
+          "path": "../review-07/highland_skarn.png",
+          "sha256": "e25ac42abb5435b2a4401951b87cd1f84c0f701dd19967d7defc50a3cc512bad"
+        }
+      ],
+      "transparent_background": false,
+      "output": {
+        "path": "embercrown.png",
+        "sha256": "fc7bbb681dbf86aa8c7937c000e0834252cef4a4f2a0b88f3687a6e495f96a28",
+        "dimensions_px": [
+          1774,
+          887
+        ]
+      }
+    },
+    {
+      "tool": "image_gen",
+      "tool_output_directory_id": "01a26c99-6061-7913-a7d3-276bcaf9c155",
+      "tool_output_id": "exec-d73c6efc-19dc-48ee-bfaa-6cb1898237ac",
+      "prompt": {
+        "path": "items-prompt.txt",
+        "sha256": "2a115c8bec7d1ab411e4a5c6b98828df0dafe029c09366d22d2655350ac9fec9"
+      },
+      "references": [
+        {
+          "path": "ghostpitch.png",
+          "sha256": "433e05ab74b49ceb4a3857853c91de9ffe4426c00e280a2535002995f4f3e60d"
+        },
+        {
+          "path": "embercrown.png",
+          "sha256": "fc7bbb681dbf86aa8c7937c000e0834252cef4a4f2a0b88f3687a6e495f96a28"
+        }
+      ],
+      "transparent_background": false,
+      "output": {
+        "path": "items.png",
+        "sha256": "63b47ce37e8d7fc0868668e00378c49488668cba19fc140a80df9a1ed5ca62f5",
+        "dimensions_px": [
+          1254,
+          1254
+        ]
+      }
+    }
+  ]
+}

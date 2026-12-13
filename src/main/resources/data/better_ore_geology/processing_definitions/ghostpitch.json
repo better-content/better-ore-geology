@@ -1,0 +1,71 @@
+{
+  "schema": "bc.better_ore_geology.processing.v3",
+  "family": "ghostpitch",
+  "primary": {
+    "material": "uranium",
+    "output": {
+      "item": "better_ore_geology:uranium_concentrate",
+      "count": 1
+    }
+  },
+  "stages": {
+    "chunk": "ore_chunk_ghostpitch",
+    "crushed": "crushed_ghostpitch",
+    "rinsed": "rinsed_ghostpitch"
+  },
+  "routes": {
+    "tech": {
+      "input_count": 4,
+      "pressure": 2.0,
+      "primary_count": 4,
+      "coproducts": []
+    },
+    "hand_sifting": {
+      "input_count": 1,
+      "primary_units": 1
+    },
+    "dry_sifting": {
+      "input_count": 1,
+      "primary_units": 1
+    },
+    "waterlogged_zinc": {
+      "input_count": 1,
+      "grades": {
+        "major": 0.125,
+        "minor": 0.0625
+      }
+    },
+    "waterlogged_brass": {
+      "input_count": 1,
+      "grades": {
+        "major": 0.25,
+        "minor": 0.125,
+        "trace": 0.05,
+        "precious": 0.0125
+      }
+    },
+    "blood": {
+      "input_count": 1,
+      "feed": "crushed_ghostpitch",
+      "primary_units": 1
+    },
+    "hexerei": {
+      "input_count": 4,
+      "feed": "crushed_ghostpitch",
+      "primary_units": 4
+    },
+    "ars": {
+      "input_count": 1,
+      "output": "crushed_ghostpitch",
+      "feed_units": 2,
+      "essence": "ars_nouveau:fire_essence",
+      "chance": 0.25
+    },
+    "occultism": {
+      "input_count": 1,
+      "output": "crushed_ghostpitch",
+      "feed_units": 1,
+      "uses_crusher_multiplier": true
+    }
+  }
+}

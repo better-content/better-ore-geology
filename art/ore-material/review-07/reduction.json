@@ -1,0 +1,22 @@
+{
+  "black_shale": {
+    "source": "black_shale.png",
+    "sha256": "16d1545b112b75a1d6933af8adc5c99e555db860e2f10491c0db03996287ccc6",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mineral_texels_margin": 73,
+    "core_host_texels": 26
+  },
+  "highland_skarn": {
+    "source": "highland_skarn.png",
+    "sha256": "e25ac42abb5435b2a4401951b87cd1f84c0f701dd19967d7defc50a3cc512bad",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mineral_texels_margin": 77,
+    "core_host_texels": 26
+  }
+}

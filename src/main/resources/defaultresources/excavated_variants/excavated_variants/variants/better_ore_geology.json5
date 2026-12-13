@@ -93,17 +93,17 @@
       "orename": []
     },
     {
-      "id": "evaporite_beds",
+      "id": "highland_skarn",
       "stone": [
         "stone",
         "deepslate"
       ],
       "block_id": [
-        "better_ore_geology:evaporite_beds",
-        "better_ore_geology:deepslate_evaporite_beds"
+        "better_ore_geology:highland_skarn",
+        "better_ore_geology:deepslate_highland_skarn"
       ],
       "lang": {
-        "en_us": "Evaporite Beds"
+        "en_us": "Highland Skarn"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"
@@ -111,17 +111,35 @@
       "orename": []
     },
     {
-      "id": "hotstone",
+      "id": "ghostpitch",
       "stone": [
         "stone",
         "deepslate"
       ],
       "block_id": [
-        "better_ore_geology:hotstone",
-        "better_ore_geology:deepslate_hotstone"
+        "better_ore_geology:ghostpitch",
+        "better_ore_geology:deepslate_ghostpitch"
       ],
       "lang": {
-        "en_us": "Hotstone"
+        "en_us": "Ghostpitch"
+      },
+      "types": [
+        "stone", "better_ore_geology_subwild_lining"
+      ],
+      "orename": []
+    },
+    {
+      "id": "embercrown",
+      "stone": [
+        "stone",
+        "deepslate"
+      ],
+      "block_id": [
+        "better_ore_geology:embercrown",
+        "better_ore_geology:deepslate_embercrown"
+      ],
+      "lang": {
+        "en_us": "Embercrown"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"

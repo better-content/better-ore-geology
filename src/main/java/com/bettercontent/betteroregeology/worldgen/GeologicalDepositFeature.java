@@ -26,6 +26,11 @@ public final class GeologicalDepositFeature extends Feature<GeologicalOreConfigu
         RandomSource random = context.random();
         GeologicalOreConfiguration config = context.config();
         BlockPos origin = context.origin();
+        for (var target : config.targets()) {
+            if (target.state.getBlock() instanceof GeologicalOreBlock ore && ore.family().equals("ghostpitch")) {
+                return false;
+            }
+        }
         int budget = new DepositBudget(config.blockBudget(), config.budgetSpread()).sample(random);
         long occurrenceSalt = random.nextLong();
         int placed = 0, candidates = 0, unavailable = 0, nativeReturnsTrue = 0;
@@ -37,9 +42,11 @@ public final class GeologicalDepositFeature extends Feature<GeologicalOreConfigu
         if (family != null) {
             // General stone/deepslate occurrences admit registered alternate substrates. A single
             // dimension-specific target (e.g. holystone) must still pass its own host predicate.
-            boolean ordinary = config.targets().size()==2 && config.targets().get(0).target.test(Blocks.STONE.defaultBlockState(),random)
+            int targetCount = config.targets().size();
+            boolean ordinary = (targetCount == 2 || (family.equals("embercrown") && targetCount == 3))
+                    && config.targets().get(0).target.test(Blocks.STONE.defaultBlockState(),random)
                     && config.targets().get(1).target.test(Blocks.DEEPSLATE.defaultBlockState(),random);
-            var result = HostedBodyPlacement.place(level, origin, config.morphology().sample(sampleContext), family, (p, rock) -> {
+            var result = HostedBodyPlacement.place(level, sampleContext, config.morphology(), family, (p, rock) -> {
                 boolean eligible=config.targets().stream().anyMatch(t -> t.target.test(rock,random));
                 if (!eligible && ordinary && !rock.isAir()) eligible=ExcavatedVariantSupport.find(family,rock.getBlock().asItem())!=null;
                 return eligible && (config.discardChanceOnAirExposure()<=0 || random.nextFloat()>=config.discardChanceOnAirExposure()

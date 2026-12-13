@@ -13,3 +13,11 @@ The user selected [Review 06](review-06/ore-art-review.png) as the ore texture s
 Margins are host-dominant with mineral flecks; each core has 26 of 256 texels of host stone. Preserve the verdigris margin and fresh copper core, rusty ironstone margin and magnetite core with four rust texels, and subtle anthracite sheen on coal. For alternate hosts, preserve the selected mineral pixels rather than reverting to older overlay colours.
 
 [Checksums of the selected PNGs](review-06/approved-textures.sha256) pin the exact artwork. Verify from `review-06/` with `sha256sum -c approved-textures.sha256`. The [prompt archive](prompt-archive/README.md) is part of the art source: it links each selected face to its exact generation prompt, input references, and master, with later pixel edits recorded separately. This is an art selection, not a record of runtime integration or release.
+
+## Black Shale and Highland Skarn
+
+[Review 07](review-07/README.md) supplies the active Black Shale and Highland Skarn block and inventory art. The earlier Black Shale and Evaporite Beds artwork and its prompt archive document the prior selections.
+
+## Ghostpitch and Embercrown
+
+[Review 08](review-08/README.md) supplies the active Ghostpitch and Embercrown block and inventory art, including uranium and thorium concentrates. The Hotstone art remains in its historical archives. The other seven active body families retain their earlier selections.

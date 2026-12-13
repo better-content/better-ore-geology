@@ -1,6 +1,6 @@
 """Read a stopped four-mod test world's Forge registry and actual block-state arrays.
 Usage: python check_subwild_chunks.py PATH/TO/world (requires nbtlib, numpy).
-Counts below Y=48; exposure counts conservatively exclude section boundary faces.
+Counts below Y=48 plus Embercrown's shore sections. Exposure counts exclude section boundary faces.
 """
 from collections import Counter
 from pathlib import Path
@@ -12,7 +12,7 @@ import nbtlib
 import numpy as np
 from generate_subwild_hosts import hosts
 
-FAMILIES = 'ironstone copper_bloom coal_measures tin_quartz brassroot black_shale hotstone evaporite_beds'.split()
+FAMILIES = 'ironstone copper_bloom coal_measures tin_quartz brassroot black_shale ghostpitch embercrown highland_skarn'.split()
 
 
 def check(world):
@@ -44,10 +44,13 @@ def check(world):
             chunks += 1
             for section in chunk['sections']:
                 states = section.get('block_states')
-                if states is None or int(section['Y']) >= 3:
+                section_y = int(section['Y'])
+                if states is None or section_y > 4:
                     continue
                 palette = [str(t['Name']) for t in states['palette']]
                 found = targets.keys() & set(palette)
+                if section_y >= 3:
+                    found = {variant for variant in found if targets[variant][1] == 'embercrown'}
                 if not found:
                     continue
                 bits = max(4, (len(palette)-1).bit_length())

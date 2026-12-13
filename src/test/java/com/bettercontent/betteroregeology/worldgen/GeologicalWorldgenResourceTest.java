@@ -17,13 +17,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 final class GeologicalWorldgenResourceTest {
     private static final Path DATA = Path.of("src/main/resources/data/better_ore_geology");
 
-    @Test void resourcesUseOneDualHostConfigurationAndTwoAltitudeProfilesPerFamily() throws Exception {
+    @Test void resourcesUseOneConfigurationPerFamilyWithHomeAndApplicableEchoProfiles() throws Exception {
         JsonObject manifest = read(Path.of("tools/geological_worldgen.json"));
         assertEquals(14, manifest.size());
         assertFalse(Files.exists(DATA.resolve("realistic_ore_generation")));
         assertEquals(manifest.keySet(), stems(DATA.resolve("worldgen/configured_feature")));
-        assertEquals(33, stems(DATA.resolve("worldgen/placed_feature")).size());
+        assertEquals(31, stems(DATA.resolve("worldgen/placed_feature")).size());
 
+        Set<String> overworldFamiliesWithEcho = new HashSet<>();
         for (String family : manifest.keySet()) {
             JsonObject definition = manifest.getAsJsonObject(family);
             JsonObject configured = read(DATA.resolve("worldgen/configured_feature/" + family + ".json"));
@@ -50,7 +51,9 @@ final class GeologicalWorldgenResourceTest {
             assertEquals("home", config.get("deposit_class").getAsString());
 
             assertProfile(family, "home", "minecraft:trapezoid", definition);
+            if (!definition.has("echo")) continue;
             assertProfile(family, "echo", "minecraft:uniform", definition);
+            if (!definition.has("biomes")) overworldFamiliesWithEcho.add(family);
             JsonObject echo = read(DATA.resolve("worldgen/placed_feature/" + family + "_echo.json"))
                     .getAsJsonObject("feature").getAsJsonObject("config");
             assertEquals(definition.get("echo_budget"), echo.get("block_budget"));
@@ -58,6 +61,76 @@ final class GeologicalWorldgenResourceTest {
             assertEquals("echo", echo.get("deposit_class").getAsString());
             assertSupplyEnvelope(family, definition);
         }
+        assertEquals(Set.of("coal_measures", "ironstone", "copper_bloom", "tin_quartz",
+                "brassroot", "black_shale"), overworldFamiliesWithEcho);
+    }
+
+    @Test void ghostpitchAndEmbercrownHaveExclusiveRoutes() throws IOException {
+        for (String directory : Set.of("worldgen/configured_feature", "worldgen/placed_feature",
+                "forge/biome_modifier")) {
+            try (var files = Files.list(DATA.resolve(directory))) {
+                for (Path file : files.filter(path -> path.toString().endsWith(".json")).toList()) {
+                    String resource = file.getFileName() + Files.readString(file);
+                    assertFalse(resource.contains("hotstone"), file.toString());
+                    assertFalse(resource.contains("ghostpitch"), file.toString());
+                    if (resource.contains("embercrown")) {
+                        assertTrue(Set.of("embercrown.json", "embercrown_home.json",
+                                "add_embercrown_home.json").contains(file.getFileName().toString()), file.toString());
+                        assertFalse(resource.contains("embercrown_echo"), file.toString());
+                    }
+                }
+            }
+        }
+        var config = read(DATA.resolve("worldgen/configured_feature/embercrown.json")).getAsJsonObject("config");
+        assertEquals("shoreline_strand_lenses", config.get("morphology").getAsString());
+        assertEquals(16, config.get("block_budget").getAsInt());
+        assertEquals(4, config.get("budget_spread").getAsInt());
+        assertEquals("better_ore_geology:embercrown_sediments", targetTag(config, 2));
+        var home = read(DATA.resolve("worldgen/placed_feature/embercrown_home.json"));
+        assertEquals("better_ore_geology:embercrown", home.get("feature").getAsString());
+        var placement = home.getAsJsonArray("placement");
+        assertEquals("minecraft:rarity_filter", placement.get(0).getAsJsonObject().get("type").getAsString());
+        assertEquals(2, placement.get(0).getAsJsonObject().get("chance").getAsInt());
+        assertEquals("minecraft:biome", placement.get(3).getAsJsonObject().get("type").getAsString());
+        var range = placement.get(2).getAsJsonObject().getAsJsonObject("height");
+        assertEquals(52, range.getAsJsonObject("min_inclusive").get("absolute").getAsInt());
+        assertEquals(64, range.getAsJsonObject("max_inclusive").get("absolute").getAsInt());
+        var modifier = read(DATA.resolve("forge/biome_modifier/add_embercrown_home.json"));
+        assertEquals("better_ore_geology:embercrown_home", modifier.get("features").getAsString());
+        assertEquals("underground_ores", modifier.get("step").getAsString());
+        var shores = read(DATA.resolve("tags/worldgen/biome/embercrown_shores.json")).getAsJsonArray("values");
+        assertEquals("#minecraft:is_beach", shores.get(0).getAsString());
+        assertEquals("#forge:is_beach", shores.get(1).getAsJsonObject().get("id").getAsString());
+        assertFalse(shores.get(1).getAsJsonObject().get("required").getAsBoolean());
+        assertEquals("minecraft:stony_shore", shores.get(2).getAsString());
+    }
+
+    @Test void highlandSkarnHasExactlyOneRareBoundedMountainProfile() throws IOException {
+        String family = "highland_skarn";
+        var manifest = read(Path.of("tools/geological_worldgen.json")).getAsJsonObject(family);
+        assertFalse(manifest.keySet().stream().anyMatch(key -> key.startsWith("echo")));
+        assertTrue(stems(DATA.resolve("worldgen/configured_feature")).stream().noneMatch(id -> id.contains("evaporite")));
+        assertEquals(Set.of(family + "_home"), stems(DATA.resolve("worldgen/placed_feature")).stream()
+                .filter(id -> id.contains(family) || id.contains("evaporite")).collect(Collectors.toSet()));
+        assertEquals(Set.of("add_" + family + "_home"), stems(DATA.resolve("forge/biome_modifier")).stream()
+                .filter(id -> id.contains(family) || id.contains("evaporite")).collect(Collectors.toSet()));
+        var home = read(DATA.resolve("worldgen/placed_feature/highland_skarn_home.json"));
+        assertEquals("better_ore_geology:highland_skarn", home.get("feature").getAsString());
+        var placements = home.getAsJsonArray("placement");
+        var rarity = placements.get(0).getAsJsonObject();
+        assertEquals("minecraft:rarity_filter", rarity.get("type").getAsString());
+        assertEquals(8, rarity.get("chance").getAsInt());
+        var height = placements.get(2).getAsJsonObject().getAsJsonObject("height");
+        assertEquals(121, height.getAsJsonObject("min_inclusive").get("absolute").getAsInt());
+        assertEquals(192, height.getAsJsonObject("max_inclusive").get("absolute").getAsInt());
+        var config = read(DATA.resolve("worldgen/configured_feature/highland_skarn.json")).getAsJsonObject("config");
+        assertEquals("stacked_replacement_lenses", config.get("morphology").getAsString());
+        assertEquals(32, config.get("block_budget").getAsInt());
+        assertEquals(8, config.get("budget_spread").getAsInt());
+        assertEquals("better_ore_geology:highland_skarn", targetState(config, 0));
+        assertEquals("better_ore_geology:deepslate_highland_skarn", targetState(config, 1));
+        var biomeModifier = read(DATA.resolve("forge/biome_modifier/add_highland_skarn_home.json"));
+        assertEquals("better_ore_geology:highland_skarn_home", biomeModifier.get("features").getAsString());
     }
 
     @Test void depositsUseApprovedDimensionHostMappings() throws Exception {
@@ -69,6 +142,10 @@ final class GeologicalWorldgenResourceTest {
                     assertEquals("#better_ore_geology:aether_biomes", biomes);
                 } else if (name.startsWith("add_fallout_")) {
                     assertEquals("#better_ore_geology:fallout_wasteland", biomes);
+                } else if (name.equals("add_highland_skarn_home.json")) {
+                    assertEquals("#minecraft:is_mountain", biomes);
+                } else if (name.equals("add_embercrown_home.json")) {
+                    assertEquals("#better_ore_geology:embercrown_shores", biomes);
                 } else if (name.equals("add_twilight_gold_home.json")
                         || name.equals("add_twilight_gold_echo.json")
                         || name.equals("add_tin_quartz_twilight.json")
@@ -232,11 +309,7 @@ final class GeologicalWorldgenResourceTest {
         double baseline = definition.get("baseline_supply").getAsDouble();
         assertTrue(Math.abs((home + echo) / baseline - 1.0) <= 0.040001, family + " changed supply");
         double share = echo / (home + echo);
-        if (family.equals("hotstone")) {
-            assertTrue(share >= 0.04 && share <= 0.06, "hotstone echo share " + share);
-        } else {
-            assertTrue(share >= 0.10 && share <= 0.20, family + " echo share " + share);
-        }
+        assertTrue(share >= 0.10 && share <= 0.20, family + " echo share " + share);
         assertTrue(definition.get("echo_budget").getAsInt() > definition.get("home_budget").getAsInt(),
                 family + " echo bodies must be larger");
     }

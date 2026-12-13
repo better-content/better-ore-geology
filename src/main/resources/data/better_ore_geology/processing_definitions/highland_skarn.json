@@ -1,0 +1,77 @@
+{
+  "schema": "bc.better_ore_geology.processing.v3",
+  "family": "highland_skarn",
+  "primary": {
+    "material": "tungsten",
+    "output": {
+      "item": "better_ore_geology:tungsten_concentrate",
+      "count": 1
+    }
+  },
+  "stages": {
+    "chunk": "ore_chunk_highland_skarn",
+    "crushed": "crushed_highland_skarn",
+    "rinsed": "rinsed_highland_skarn"
+  },
+  "routes": {
+    "tech": {
+      "input_count": 4,
+      "pressure": 2.0,
+      "primary_count": 4,
+      "coproducts": [
+        {
+          "material": "molybdenum",
+          "grade": "minor",
+          "nominal_chance": 0.5,
+          "guaranteed_count": 1
+        }
+      ]
+    },
+    "hand_sifting": {
+      "input_count": 1,
+      "primary_units": 1
+    },
+    "dry_sifting": {
+      "input_count": 1,
+      "primary_units": 1
+    },
+    "waterlogged_zinc": {
+      "input_count": 1,
+      "grades": {}
+    },
+    "waterlogged_brass": {
+      "input_count": 1,
+      "grades": {}
+    },
+    "blood": {
+      "input_count": 1,
+      "feed": "crushed_highland_skarn",
+      "primary_units": 1
+    },
+    "hexerei": {
+      "input_count": 4,
+      "feed": "crushed_highland_skarn",
+      "primary_units": 4
+    },
+    "ars": {
+      "input_count": 1,
+      "output": "crushed_highland_skarn",
+      "feed_units": 2,
+      "essence": "ars_nouveau:earth_essence",
+      "chance": 0.25
+    },
+    "occultism": {
+      "input_count": 1,
+      "output": "crushed_highland_skarn",
+      "feed_units": 1,
+      "uses_crusher_multiplier": true
+    },
+    "waterlogged_andesite": {
+      "input_count": 1,
+      "output": {
+        "item": "better_ore_geology:molybdenum_concentrate",
+        "count": 1
+      }
+    }
+  }
+}

@@ -1,13 +1,13 @@
 """Read-only search of a stopped pack save. List actual ore cells, not merely palette entries.
-Associate with ADLODS only near that family's recorded center; distant examples are candidates
-for ordinary generation, not attribution by a block ID (the two routes deliberately share IDs).
+For families using both routes, classify examples by distance to a recorded ADLODS center.
+Ghostpitch and Embercrown have exclusive production routes.
 """
 import argparse,collections,io,json,zlib
 from pathlib import Path
 import nbtlib
 import numpy as np
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('world',type=Path);args=p.parse_args();world=args.world
-families=['coal_measures','ironstone','copper_bloom','tin_quartz','brassroot','evaporite_beds','hotstone','black_shale'];names={'coal':'coal_measures','iron':'ironstone',**dict(zip(families,families))}
+families=['coal_measures','ironstone','copper_bloom','tin_quartz','brassroot','highland_skarn','ghostpitch','embercrown','black_shale'];names={'coal':'coal_measures','iron':'ironstone',**dict(zip(families,families))}
 save=nbtlib.load(world/'level.dat');registry={str(r['K']) for r in save['fml']['Registries']['minecraft:block']['ids']};pairs={f:sorted(k for k in registry if k.startswith('excavated_variants:') and k.endswith('_'+f)) for f in families};clues={};level=save['Data'];spawn=tuple(int(level['Spawn'+a]) for a in 'XYZ');reports=collections.defaultdict(list);file=world/'data/large_ore_deposits.dat'
 def signed(i,b):return (i+(1<<(b-1)))%(1<<b)-(1<<(b-1))
 if file.exists():
@@ -49,7 +49,11 @@ for mca in sorted((world/'region').glob('r.*.mca')):
                         if f not in clues or dist(pos,spawn)<dist(clues[f],spawn):clues[f]=pos
                         continue
                     near=min(reports[f],key=lambda r:dist(pos,r[0]),default=None);d=dist(pos,near[0]) if near else 10**12
-                    if d<=25:kind='near_adlods_center';rank=(dist(pos,spawn),d);extra={'adlods_center':near[0],'reported_size':near[1]}
+                    if f=='embercrown':kind='shore_scatter';rank=(dist(pos,spawn),);extra={}
+                    elif d<=25:kind='near_adlods_center';rank=(dist(pos,spawn),d);extra={'adlods_center':near[0],'reported_size':near[1]}
+                    elif f=='ghostpitch':
+                        kind='adlods_body';rank=(dist(pos,spawn),d)
+                        extra={'nearest_adlods_center':near[0]} if near else {}
                     elif d>48**2:kind='away_from_adlods';rank=(dist(pos,spawn),);extra={}
                     else:continue
                     key=f,kind;rank=(slot<3,*rank)

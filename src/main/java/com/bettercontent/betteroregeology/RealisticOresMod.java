@@ -48,6 +48,7 @@ public final class RealisticOresMod {
             ModItems.getAllProcessingItems().forEach(event::accept);
             event.accept(ModFluids.TITANIUM.bucket().get());
             event.accept(ModFluids.THORIUM.bucket().get());
+            event.accept(ModFluids.MOLYBDENUM.bucket().get());
         }
     }
 

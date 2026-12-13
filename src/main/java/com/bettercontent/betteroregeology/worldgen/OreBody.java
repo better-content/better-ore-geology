@@ -52,7 +52,7 @@ public final class OreBody {
                     s.run(x,x*.5,0,x+2,x*.5+bend,z,1.35,1.35,1.35);
                     s.run(x+2,x*.5+bend,z,x+4,x*.5+2*bend,z*1.2,.9,.9,.9);}
             }
-            case STACKED_EVAPORITE_BEDS -> {
+            case STACKED_REPLACEMENT_LENSES -> {
                 for(int layer=0;layer<(type==1?3:2);layer++) for(int i=-2;i<=2;i++)
                     s.lens(i*2,layer*3.9+.6*Math.sin(i+drift),layer*bend,3.5,1.3+.4*Math.cos(i),3.2);
             }
@@ -65,6 +65,12 @@ public final class OreBody {
                 for(int film=-1;film<=1;film++) for(int i=-3;i<3;i++) {
                     double y=type==1?i*3.5:.9*Math.sin(i+drift), next=type==1?(i+1)*3.5:.9*Math.sin(i+1+drift);
                     s.run(i*2,y+film*.9,film*(1.8+Math.sin(i)),(i+1)*2,next+film*.9,film*(1.8+Math.sin(i+1)),1.7,1.15,1.35);}
+            }
+            case SHORELINE_STRAND_LENSES -> {
+                double thickness = 1.1 + Math.min(1.0, budget / 160.0);
+                s.lens(-2, 0, drift, 6.5, thickness, 2.6);
+                s.lens(12 + type, (type - 1) * .7, bend * (1.5 + type), 5.2, thickness, 2.3);
+                if (type >= 2) s.lens(-13, bend, 2 * drift, 4.1, thickness, 2);
             }
         }
         // Industrial volumes buy additional geological structure, not a magnified small vein.
@@ -85,16 +91,19 @@ public final class OreBody {
                     s.run(x,x*.5,0,x-1,x*.5+2,side*1.8,1.55,1.5,1.55);
                     s.run(x-1,x*.5+2,side*1.8,x+2,x*.5+3,side*2.35,1.1,1.05,1.1);
                 }
-                case STACKED_EVAPORITE_BEDS -> s.lens(x,y+3.9*(i%2),side,5,1.45,3.7);
+                case STACKED_REPLACEMENT_LENSES -> s.lens(x,y+3.9*(i%2),side,5,1.45,3.7);
                 case BRECCIA_PIPE_WITH_RADIAL_DIKES -> s.run(0,sign*6,sign,drift*3,sign*(12+i),sign*2,2.5,2.3,2.4);
                 case LAMINATED_SHALE_STRINGERS -> s.run(-5,y,side,5,y+sign,side*.7,2,1.15,1.4);
+                case SHORELINE_STRAND_LENSES -> s.lens(x, y, side, 5, 1.3, 2.9);
             }
         }
         // At ordinary scale a long thin trace can consume the entire budget without a
         // recognizable interior. Give some archetypes a denser local lens/junction in the
         // same continuous density field; don't assign core to any chosen block. A cave can
         // still cut it open and pinnacles / thin end members remain all margin.
-        if(budget>=12 && budget<=96 && type!=1) s.junction=true;
+        if (budget >= 12 && budget <= 96 && type != 1) {
+            s.junctionRadius = kind == DepositMorphology.SHORELINE_STRAND_LENSES ? 1.2 : 1.4 + .16 * s.stretch;
+        }
         return s.finish();
     }
 
@@ -102,7 +111,7 @@ public final class OreBody {
     private static final class Shape {
         final int n; final double scale,cos,sin,stretch,lift,tilt; final long salt;
         final List<Segment> parts=new ArrayList<>();
-        boolean junction;
+        double junctionRadius;
         Shape(int n,int strike,long salt){this.n=n;scale=Math.cbrt(n/280.0/(1+.26*Math.min(8,(n-1)/300)));double a=strike*Math.PI/16;
             cos=Math.cos(a);sin=Math.sin(a);this.salt=salt; Random jitter=new Random(~salt);
             stretch=.88+.24*jitter.nextDouble();lift=.9+.22*jitter.nextDouble();tilt=.32*(jitter.nextDouble()-.5);}
@@ -129,11 +138,10 @@ public final class OreBody {
                         }
                 }
             }
-            if(junction){
-                double radius=1.4+.16*stretch;
+            if(junctionRadius>0){
                 for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)for(int k=-2;k<=2;k++){
                     double u=i*cos+k*sin,v=-i*sin+k*cos;
-                    double density=(u*u/1.3+j*j+v*v)/(radius*radius);
+                    double density=(u*u/1.3+j*j+v*v)/(junctionRadius*junctionRadius);
                     if(density<=1)ranks.merge(new BlockPos(i,j,k),density-.59,Math::min);
                 }
             }

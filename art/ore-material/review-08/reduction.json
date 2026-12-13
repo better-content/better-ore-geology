@@ -1,0 +1,28 @@
+{
+  "ghostpitch": {
+    "source": "ghostpitch.png",
+    "sha256": "433e05ab74b49ceb4a3857853c91de9ffe4426c00e280a2535002995f4f3e60d",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mineral_texels_margin": 81,
+    "core_first_column_inset_px": 8,
+    "core_host_texels": 26,
+    "host_mask_source": "../review-06/v1/host-masks/hotstone.png",
+    "host_mask_sha256": "8e5abef6a3f8ca10cff0697f3fb217794dd8918c52811ee9508859b803d4f630"
+  },
+  "embercrown": {
+    "source": "embercrown.png",
+    "sha256": "fc7bbb681dbf86aa8c7937c000e0834252cef4a4f2a0b88f3687a6e495f96a28",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "mineral_texels_margin": 77,
+    "core_first_column_inset_px": 8,
+    "core_host_texels": 26,
+    "host_mask_source": "../review-06/v2/host-masks/evaporite_beds.png",
+    "host_mask_sha256": "fa4d8893df97af9cbe9dae94539317629f58b56e23d0b807a8aa148cecefe654"
+  }
+}

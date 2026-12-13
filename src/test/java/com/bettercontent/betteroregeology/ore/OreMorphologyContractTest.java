@@ -9,6 +9,7 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -19,9 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 final class OreMorphologyContractTest {
     private static final Path MASTERS = Path.of("art/block-masters/geology-v7");
     private static final Path EXPOSURE_MASTERS = Path.of("art/block-masters/exposure-v1");
-    private static final Path EXPOSURE_ASSETS = Path.of("src/main/resources/assets/better_ore_geology");
     private static final String[] EXPOSURE_ROLES = {"quiet", "fragment", "richer", "original"};
-    private static final Map<String, String> MORPHOLOGIES = Map.of(
+    private static final Map<String, String> HISTORICAL_MORPHOLOGIES = Map.of(
         "hotstone", "asymmetric_breccia_pipe_with_radial_fissures",
         "copper_bloom", "branching_stockwork_with_oxidation_halos",
         "tin_quartz", "steep_quartz_lodes_with_cassiterite_splays",
@@ -32,11 +32,17 @@ final class OreMorphologyContractTest {
         "black_shale", "tapered_fissility_oblique_cleavage_and_crenulated_carbon_wisps");
 
     @Test
-    void manifestLocksTheEightNonColorMorphologies() throws Exception {
+    void manifestLocksTheNineNonColorMorphologies() throws Exception {
         JsonObject manifest = JsonParser.parseString(
                 Files.readString(Path.of("tools/ore_art_manifest.json"))).getAsJsonObject();
-        assertEquals(MORPHOLOGIES.keySet(), manifest.keySet());
-        MORPHOLOGIES.forEach((family, morphology) ->
+        var active = new HashMap<>(HISTORICAL_MORPHOLOGIES);
+        active.remove("evaporite_beds");
+        active.remove("hotstone");
+        active.put("highland_skarn", "interlocking_scheelite_wedges_and_foliated_molybdenite_in_calc_silicate_matrix");
+        active.put("ghostpitch", "steep_angular_pitchblende_fractures_with_green_glints");
+        active.put("embercrown", "monazite_crystal_fans_in_sweeping_heavy_sand_bands");
+        assertEquals(active.keySet(), manifest.keySet());
+        active.forEach((family, morphology) ->
             assertEquals(morphology,
                     manifest.getAsJsonObject(family).get("morphology").getAsString(), family));
     }
@@ -44,7 +50,7 @@ final class OreMorphologyContractTest {
     @Test
     void approvedMastersSurviveDirectReductionAsDistinctEdgeCrossingTextures() throws Exception {
         Set<Integer> silhouettes = new HashSet<>();
-        for (String family : MORPHOLOGIES.keySet()) {
+        for (String family : HISTORICAL_MORPHOLOGIES.keySet()) {
             for (int variant = 0; variant < 3; variant++) {
                 Path path = MASTERS.resolve(family).resolve("variant_" + variant + ".png");
                 BufferedImage master = ImageIO.read(path.toFile());
@@ -77,10 +83,10 @@ final class OreMorphologyContractTest {
     @Test
     void exposureCategoriesRetainIndependentReadableClustersAndExactOriginalMasks() throws Exception {
         JsonObject originalMasks = JsonParser.parseString(Files.readString(
-                EXPOSURE_ASSETS.resolve("exposure_masks.json"))).getAsJsonObject();
-        assertEquals(MORPHOLOGIES.keySet(), originalMasks.keySet());
+                Path.of("src/test/resources/historical_exposure_masks.json"))).getAsJsonObject();
+        assertEquals(HISTORICAL_MORPHOLOGIES.keySet(), originalMasks.keySet());
         Set<String> silhouettes = new HashSet<>();
-        for (String family : MORPHOLOGIES.keySet()) {
+        for (String family : HISTORICAL_MORPHOLOGIES.keySet()) {
             for (String role : EXPOSURE_ROLES) for (int variant = 0; variant < 3; variant++) {
                 Path path = EXPOSURE_MASTERS.resolve(family).resolve(role)
                         .resolve("variant_" + variant + ".png");

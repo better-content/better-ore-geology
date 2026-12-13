@@ -4,7 +4,7 @@ import argparse,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'src/main/resources/assets/better_ore_geology'
-FAMILIES=('coal_measures','ironstone','copper_bloom','tin_quartz','brassroot','evaporite_beds','hotstone','black_shale')
+FAMILIES=('coal_measures','ironstone','copper_bloom','tin_quartz','brassroot','highland_skarn', 'ghostpitch', 'embercrown', 'black_shale')
 FACES=('north','east','south','west','up','down')
 
 def resources(family,host):

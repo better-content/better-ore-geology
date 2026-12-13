@@ -8,6 +8,7 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.Reader;
@@ -30,17 +31,31 @@ final class RealisticOresResourceTest {
     private static final Path DATA_ROOT = Path.of("src/main/resources/data/better_ore_geology");
     private static final Path RESOURCE_ROOT = Path.of("src/main/resources");
     private static final Path ASSET_ROOT = RESOURCE_ROOT.resolve("assets/better_ore_geology");
+    private static final Path SKARN_ART_REVIEW = Path.of("art/ore-material/review-07");
+    private static final Path RADIOACTIVE_ART_REVIEW = Path.of("art/ore-material/review-08");
+    private static final Map<String, Path> ART_REVIEWS = Map.of(
+            "black_shale", SKARN_ART_REVIEW, "highland_skarn", SKARN_ART_REVIEW,
+            "ghostpitch", RADIOACTIVE_ART_REVIEW, "embercrown", RADIOACTIVE_ART_REVIEW);
     private static final Set<String> FACES = Set.of("north", "east", "south", "west", "up", "down");
     private static final List<String> EXPOSURE_ROLES = List.of("quiet", "fragment", "richer", "original");
     private static final Set<String> SALIENT_FAMILIES = Set.of(
             "coal_measures", "ironstone", "copper_bloom", "tin_quartz", "brassroot",
-            "evaporite_beds", "hotstone", "black_shale");
+            "highland_skarn", "ghostpitch", "embercrown", "black_shale");
     private static final Set<String> RETAINED_MATERIALS = Set.of(
             "aluminum", "cadmium", "cobalt", "copper", "gold", "iron", "lead", "nickel",
-            "osmium", "silver", "thorium", "tin", "titanium", "uranium", "zinc");
+            "molybdenum", "osmium", "silver", "thorium", "tin", "titanium", "tungsten", "uranium", "zinc");
 
     @Test
-    void packagedOreDefinitionsExposeExactlyTheEightGeologicalFamilies() throws IOException {
+    void radioactiveConcentratesUseTheirReviewedSprites() throws IOException {
+        for (String material : List.of("uranium", "thorium")) {
+            String name = material + "_concentrate.png";
+            assertEquals(sha256(RADIOACTIVE_ART_REVIEW.resolve("native").resolve(name)),
+                    sha256(ASSET_ROOT.resolve("textures/item").resolve(name)));
+        }
+    }
+
+    @Test
+    void packagedOreDefinitionsExposeExactlyTheNineGeologicalFamilies() throws IOException {
         try (var paths = Files.list(DATA_ROOT.resolve("better_ore_geology"))) {
             Set<String> families = paths
                     .filter(path -> path.getFileName().toString().endsWith(".json"))
@@ -87,10 +102,16 @@ final class RealisticOresResourceTest {
                     + family + ".json5");
             JsonObject modifier = read(modifierPath, JsonObject.class);
             assertEquals("ore:" + family, modifier.get("filter").getAsString(), modifierPath.toString());
-            assertEquals(Set.of(
+            var expectedTags = new HashSet<>(Set.of(
                             "minecraft:blocks/mineable/pickaxe",
                             "better_ore_geology:blocks/deposit_ore_blocks/" + family,
-                            "better_ore_geology:blocks/deposit_ore_blocks"),
+                            "better_ore_geology:blocks/deposit_ore_blocks"));
+            if (family.equals("ghostpitch")) {
+                expectedTags.add("better_ore_geology:blocks/radioactive_forms/uranium/hosted_ore_blocks");
+            } else if (family.equals("embercrown")) {
+                expectedTags.add("better_ore_geology:blocks/radioactive_forms/thorium/hosted_ore_blocks");
+            }
+            assertEquals(expectedTags,
                     modifier.getAsJsonArray("tags").asList().stream()
                             .map(value -> value.getAsString())
                             .collect(Collectors.toUnmodifiableSet()),
@@ -112,6 +133,8 @@ final class RealisticOresResourceTest {
     @Test
     void everyOreBlockHasExposureModelAndRetainedCanonicalItemTextures() throws IOException {
         JsonObject selected = read(Path.of("art/ore-material/prompt-archive/textures.json"), JsonObject.class);
+        JsonObject canonical = read(Path.of("src/test/resources/canonical_ore_texture_hashes.json"), JsonObject.class);
+        assertEquals(SALIENT_FAMILIES, canonical.keySet());
 
         try (var paths = Files.list(DATA_ROOT.resolve("better_ore_geology"))) {
             for (Path path : paths.filter(file -> file.getFileName().toString().endsWith(".json")).toList()) {
@@ -143,7 +166,25 @@ final class RealisticOresResourceTest {
                         }
                         assertAllFaceReuseContract(oreVariant.host(),hashes,modelPath);
                         assertTrue(variantHashes.add(hashes.get("south")));
-                        if(oreVariant.host().equals("stone"))assertEquals(selected.getAsJsonObject("review-06/v"+(1+slot%3)+"/16x16/"+definition.id()+"_"+(slot<3?"margin":"solid")+".png").get("sha256").getAsString(),hashes.get("south"));
+                        String family = definition.id();
+                        String host = oreVariant.host();
+                        String hashKey = host + "_" + name;
+                        JsonObject familyHashes = canonical.getAsJsonObject(family);
+                        assertEquals(18, familyHashes.size(), family);
+                        assertEquals(familyHashes.get(hashKey).getAsString(), hashes.get("south"), modelPath.toString());
+                        if (host.equals("deepslate")) {
+                            assertEquals(familyHashes.get(hashKey + "_top").getAsString(), hashes.get("up"), modelPath.toString());
+                        }
+                        Path review = ART_REVIEWS.get(family);
+                        if (review != null && slot % 3 == 0) {
+                            String role = slot < 3 ? "margin" : "core";
+                            assertEquals(sha256(review.resolve("native/" + family + "_" + host + "_" + role + ".png")),
+                                    hashes.get("south"), modelPath.toString());
+                        } else if (review == null && host.equals("stone")) {
+                            String approved = "review-06/v" + (1 + slot % 3) + "/16x16/" + family
+                                    + "_" + (slot < 3 ? "margin" : "solid") + ".png";
+                            assertEquals(selected.getAsJsonObject(approved).get("sha256").getAsString(), hashes.get("south"));
+                        }
                     }
                 }
             }
@@ -401,7 +442,14 @@ final class RealisticOresResourceTest {
                 }
                 assertTrue(hasTransparentPixel, chunk + " must use a transparent background");
                 assertTrue(hasVisiblePixel, chunk + " must contain visible ore pixels");
-                assertEquals(sha256(Path.of("art/ore-material/supporting-review-01/textures/item/"+chunk+".png")),sha256(texturePath),"Use the approved freshly broken lump, not a crushed pile");
+                Path approvedChunk = switch (definition.id()) {
+                    case "black_shale" -> SKARN_ART_REVIEW.resolve("native/black_shale_chunk.png");
+                    case "highland_skarn" -> SKARN_ART_REVIEW.resolve("native/skarn_chunk.png");
+                    case "ghostpitch", "embercrown" ->
+                            RADIOACTIVE_ART_REVIEW.resolve("native/" + definition.id() + "_chunk.png");
+                    default -> Path.of("art/ore-material/supporting-review-01/textures/item", chunk + ".png");
+                };
+                assertEquals(sha256(approvedChunk), sha256(texturePath), "Use the approved freshly broken lump");
 
                 JsonObject itemModel = read(
                         resources.resolve("assets/better_ore_geology/models/item/" + chunk + ".json"),
@@ -512,27 +560,27 @@ final class RealisticOresResourceTest {
                 assertEquals(2, millingResults.get(0).getAsJsonObject().get("count").getAsInt(),
                         chunkMillingPath.toString());
 
-                boolean metalPrimary = !Set.of("coal_measures", "evaporite_beds", "black_shale", "tin_quartz")
-                        .contains(definition.id()); // Tin Quartz's unavailable four-nugget route is retired.
+                boolean nativeNuggetPrimary = !Set.of("coal_measures", "highland_skarn", "black_shale", "tin_quartz", "embercrown")
+                        .contains(definition.id());
                 for (String recipeType : List.of("furnace", "blasting")) {
                     Path chunkCookPath = resources.resolve("data/better_ore_geology/recipes/thermal/"
                             + recipeType + "/" + definition.id() + "_chunk.json");
                     Path crushedCookPath = resources.resolve("data/better_ore_geology/recipes/thermal/"
                             + recipeType + "/" + definition.id() + "_crushed.json");
-                    assertEquals(metalPrimary, Files.exists(chunkCookPath), chunkCookPath.toString());
+                    assertEquals(nativeNuggetPrimary, Files.exists(chunkCookPath), chunkCookPath.toString());
                     assertFalse(Files.exists(crushedCookPath), crushedCookPath.toString());
-                    if (metalPrimary) {
+                    if (nativeNuggetPrimary) {
                         assertEquals(4, read(chunkCookPath, JsonObject.class)
                                 .getAsJsonObject("result").get("count").getAsInt(), chunkCookPath.toString());
                     }
                 }
             }
         }
-        assertEquals(8, definitionCount);
+        assertEquals(SALIENT_FAMILIES.size(), definitionCount);
         Path chunkMillingDirectory = resources.resolve(
                 "data/better_ore_geology/recipes/compat/create/milling/ore_chunks");
         try (var millingPaths = Files.list(chunkMillingDirectory)) {
-            assertEquals(8, millingPaths.filter(path -> path.getFileName().toString().endsWith(".json")).count(),
+            assertEquals(SALIENT_FAMILIES.size(), millingPaths.filter(path -> path.getFileName().toString().endsWith(".json")).count(),
                     chunkMillingDirectory.toString());
         }
     }
@@ -622,7 +670,7 @@ final class RealisticOresResourceTest {
         try (var paths = Files.list(processing)) {
             definitions = paths.filter(path -> path.toString().endsWith(".json")).toList();
         }
-        assertEquals(8, definitions.size());
+        assertEquals(SALIENT_FAMILIES.size(), definitions.size());
         assertEquals(SALIENT_FAMILIES, definitions.stream()
                 .map(path -> path.getFileName().toString().replace(".json", ""))
                 .collect(Collectors.toUnmodifiableSet()));
@@ -631,7 +679,11 @@ final class RealisticOresResourceTest {
         for (Path path : definitions) {
             JsonObject definition = read(path, JsonObject.class);
             assertEquals("bc.better_ore_geology.processing.v3", definition.get("schema").getAsString());
-            assertEquals(routeIds, definition.getAsJsonObject("routes").keySet());
+            Set<String> expectedRoutes = new HashSet<>(routeIds);
+            if (definition.get("family").getAsString().equals("highland_skarn")) {
+                expectedRoutes.add("waterlogged_andesite");
+            }
+            assertEquals(expectedRoutes, definition.getAsJsonObject("routes").keySet());
             assertEquals(4, definition.getAsJsonObject("routes").getAsJsonObject("tech")
                     .get("input_count").getAsInt());
             assertEquals(2.0, definition.getAsJsonObject("routes").getAsJsonObject("tech")
@@ -743,8 +795,11 @@ final class RealisticOresResourceTest {
         }
         assertFalse(Files.exists(DATA_ROOT.resolve("recipes/crafting/immediate/evaporite_rock_salt.json")));
         assertFalse(Files.exists(DATA_ROOT.resolve("recipes/crafting/immediate/black_shale_soul_sand.json")));
-        assertTrue(Files.exists(DATA_ROOT.resolve("recipes/crafting/immediate/hotstone_magma.json")));
-        for (String material : List.of("titanium", "thorium")) {
+        JsonObject magma = read(DATA_ROOT.resolve("recipes/crafting/immediate/embercrown_magma.json"), JsonObject.class);
+        assertEquals("better_ore_geology:ore_chunk_embercrown", magma.getAsJsonObject("key")
+                .getAsJsonObject("H").get("item").getAsString());
+        assertEquals("minecraft:magma_block", magma.getAsJsonObject("result").get("item").getAsString());
+        for (String material : List.of("titanium", "thorium", "molybdenum")) {
             JsonObject moltenTag = read(RESOURCE_ROOT.resolve(
                     "data/forge/tags/fluids/molten_" + material + ".json"), JsonObject.class);
             assertEquals(2, moltenTag.getAsJsonArray("values").size());
@@ -768,7 +823,7 @@ final class RealisticOresResourceTest {
             }
         }
         for (String material : List.of("beryl", "beryllium", "calcium", "carbon", "chromium", "gallium",
-                "iridium", "magnesium", "phosphate", "platinum", "silicon", "sodium", "tantalum", "tungsten")) {
+                "iridium", "magnesium", "phosphate", "platinum", "silicon", "sodium", "tantalum")) {
             assertFalse(Files.exists(DATA_ROOT.resolve(
                     "recipes/compat/tconstruct/melting/concentrate_" + material + ".json")),
                     "do not invent an uninstalled molten form for " + material);
@@ -796,7 +851,7 @@ final class RealisticOresResourceTest {
                 "lead", "fallout_wastelands_:lead_nugget", "silver", "occultism:silver_nugget",
                 "uranium", "alexscaves:uranium_shard", "zinc", "create:zinc_nugget");
         for (String material : List.of("copper", "tin", "zinc", "iron", "gold", "nickel", "lead",
-                "cadmium", "silver", "aluminum", "titanium", "cobalt", "osmium", "uranium", "thorium")) {
+                "cadmium", "silver", "aluminum", "titanium", "cobalt", "osmium", "uranium", "thorium", "molybdenum")) {
             Path melting = DATA_ROOT.resolve("recipes/compat/tconstruct/melting/concentrate_" + material + ".json");
             if (!Files.exists(melting)) continue;
             int expected = solidFuel.getOrDefault(material, 950);
@@ -853,6 +908,62 @@ final class RealisticOresResourceTest {
                 .get("chance").getAsDouble();
     }
 
+    @Test
+    void highlandSkarnSeparatesASelectiveMolybdenumFractionAndMeltsOneConcentrate() throws IOException {
+        String ns = "better_ore_geology:";
+        String tungsten = ns + "tungsten_concentrate";
+        assertFalse(Files.exists(DATA_ROOT.resolve("recipes/compat/tconstruct/melting/concentrate_tungsten.json")),
+                "tungsten pays for a solid carbide insert, not an unsupported molten form");
+        String molybdenum = ns + "molybdenum_concentrate";
+        Path sifting = DATA_ROOT.resolve("recipes/compat/createsifter/sifting/highland_skarn");
+        try (var paths = Files.list(sifting)) {
+            for (var path : paths.toList()) {
+                var recipe = read(path, JsonObject.class);
+                String name = path.getFileName().toString();
+                boolean wet = name.endsWith("_wet.json");
+                var ingredients = recipe.getAsJsonArray("ingredients");
+                assertEquals(ns + "crushed_highland_skarn", ingredients.get(0).getAsJsonObject().get("item").getAsString());
+                assertEquals("createsifter:" + name.substring(0, name.indexOf('_')) + "_mesh",
+                        ingredients.get(1).getAsJsonObject().get("item").getAsString());
+                assertEquals(wet, recipe.has("waterlogged") && recipe.get("waterlogged").getAsBoolean());
+                String expected = name.equals("andesite_wet.json") ? molybdenum : tungsten;
+                assertEquals(JsonParser.parseString("[{\"item\":\"" + expected + "\",\"count\":1}]"), recipe.get("results"));
+            }
+        }
+        var pressure = read(DATA_ROOT.resolve("recipes/compat/pneumaticcraft/separation/highland_skarn.json"), JsonObject.class);
+        assertEquals(ns + "rinsed_highland_skarn", pressure.getAsJsonArray("inputs").get(0).getAsJsonObject().get("item").getAsString());
+        assertEquals(JsonParser.parseString("[{\"item\":\"" + tungsten + "\",\"count\":4},"
+                + "{\"item\":\"" + molybdenum + "\",\"count\":1}]"), pressure.get("results"));
+        var melt = read(DATA_ROOT.resolve("recipes/compat/tconstruct/melting/concentrate_molybdenum.json"), JsonObject.class);
+        assertEquals(molybdenum, melt.getAsJsonObject("ingredient").get("item").getAsString());
+        assertEquals(JsonParser.parseString("{\"fluid\":\"better_ore_geology:molten_molybdenum\",\"amount\":40}"), melt.get("result"));
+        var fluidTag = read(RESOURCE_ROOT.resolve("data/forge/tags/fluids/molten_molybdenum.json"), JsonObject.class);
+        assertEquals(JsonParser.parseString("[\"better_ore_geology:molten_molybdenum\",\"better_ore_geology:flowing_molten_molybdenum\"]"),
+                fluidTag.get("values"));
+        for (String material : List.of("tungsten", "molybdenum")) {
+            Path sprite = ASSET_ROOT.resolve("textures/item/" + material + "_concentrate.png");
+            assertEquals(sha256(SKARN_ART_REVIEW.resolve("native").resolve(sprite.getFileName())), sha256(sprite));
+            for (String form : List.of("ingot", "nugget")) {
+                assertFalse(Files.exists(ASSET_ROOT.resolve("models/item/" + material + "_" + form + ".json")));
+            }
+        }
+    }
+
+    @Test
+    void retiredFamilyAndRockSaltAreAbsentFromPackagedResources() throws IOException {
+        try (var paths = Files.walk(RESOURCE_ROOT)) {
+            for (Path path : paths.filter(Files::isRegularFile).toList()) {
+                assertFalse(path.toString().contains("evaporite_beds"), path.toString());
+                assertFalse(path.toString().contains("rock_salt"), path.toString());
+                if (path.toString().endsWith(".json") || path.toString().endsWith(".json5")) {
+                    String content = Files.readString(path);
+                    assertFalse(content.contains("evaporite_beds"), path.toString());
+                    assertFalse(content.contains("rock_salt"), path.toString());
+                }
+            }
+        }
+    }
+
     private static void assertSurfaceSampleModelUsesMineralArt(
             Path modelPath, String sample, JsonArray palette, JsonArray pattern) throws IOException {
         JsonObject model = read(modelPath, JsonObject.class);
@@ -864,7 +975,12 @@ final class RealisticOresResourceTest {
         assertTrue(image != null, texturePath.toString());
         assertEquals(16, image.getWidth(), texturePath.toString());
         assertEquals(16, image.getHeight(), texturePath.toString());
-        assertEquals(sha256(Path.of("art/ore-material/supporting-review-01/textures/block/"+sample+".png")),sha256(texturePath));
+        String family = sample.substring("surface_sample_".length());
+        Path review = ART_REVIEWS.get(family);
+        Path approved = review != null
+                ? review.resolve("textures/block/" + sample + ".png")
+                : Path.of("art/ore-material/supporting-review-01/textures/block", sample + ".png");
+        assertEquals(sha256(approved), sha256(texturePath));
         assertFinalTexture(texturePath);
         for (var element : model.getAsJsonArray("elements")) {
             JsonArray from = element.getAsJsonObject().getAsJsonArray("from");

@@ -1,0 +1,39 @@
+{
+  "id": "ghostpitch",
+  "display_name": "Ghostpitch Deposit",
+  "variants": [
+    {
+      "host": "stone",
+      "block_id": "ghostpitch",
+      "texture_mode": "cube_sided",
+      "textures": {
+        "north": "better_ore_geology:block/body/ghostpitch/core_0",
+        "east": "better_ore_geology:block/body/ghostpitch/core_0",
+        "south": "better_ore_geology:block/body/ghostpitch/core_0",
+        "west": "better_ore_geology:block/body/ghostpitch/core_0",
+        "up": "better_ore_geology:block/body/ghostpitch/core_0",
+        "down": "better_ore_geology:block/body/ghostpitch/core_0"
+      },
+      "copy_properties_from": "minecraft:stone"
+    },
+    {
+      "host": "deepslate",
+      "block_id": "deepslate_ghostpitch",
+      "texture_mode": "cube_sided",
+      "textures": {
+        "north": "better_ore_geology:block/body/deepslate_ghostpitch/core_0",
+        "east": "better_ore_geology:block/body/deepslate_ghostpitch/core_0",
+        "south": "better_ore_geology:block/body/deepslate_ghostpitch/core_0",
+        "west": "better_ore_geology:block/body/deepslate_ghostpitch/core_0",
+        "up": "better_ore_geology:block/body/deepslate_ghostpitch/core_0_top",
+        "down": "better_ore_geology:block/body/deepslate_ghostpitch/core_0_top"
+      },
+      "copy_properties_from": "minecraft:deepslate"
+    }
+  ],
+  "tags": [
+    "minecraft:mineable/pickaxe",
+    "forge:ores",
+    "forge:ores/uranium"
+  ]
+}

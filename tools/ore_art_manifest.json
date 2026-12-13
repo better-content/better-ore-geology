@@ -49,34 +49,44 @@
       "#f5d878"
     ]
   },
-  "evaporite_beds": {
-    "morphology": "stacked_salt_gypsum_beds_and_crystalline_pockets",
+  "highland_skarn": {
+    "morphology": "interlocking_scheelite_wedges_and_foliated_molybdenite_in_calc_silicate_matrix",
     "palette": [
-      "#364a55",
-      "#4d7184",
-      "#5d9cbc",
-      "#6ccaf0",
-      "#d4f1fc"
+      "#31361a",
+      "#413f26",
+      "#5d6272",
+      "#999fb3",
+      "#d0b98b"
     ]
   },
-  "hotstone": {
-    "morphology": "asymmetric_breccia_pipe_with_radial_fissures",
+  "ghostpitch": {
+    "morphology": "steep_angular_pitchblende_fractures_with_green_glints",
     "palette": [
-      "#32171b",
-      "#6d222b",
-      "#b62f3f",
-      "#ff4055",
-      "#ff9ba5"
+      "#101016",
+      "#222439",
+      "#363b60",
+      "#535f8b",
+      "#8ac423"
+    ]
+  },
+  "embercrown": {
+    "morphology": "monazite_crystal_fans_in_sweeping_heavy_sand_bands",
+    "palette": [
+      "#271414",
+      "#4e2423",
+      "#932c1d",
+      "#c36b23",
+      "#ee9c30"
     ]
   },
   "black_shale": {
     "morphology": "tapered_fissility_oblique_cleavage_and_crenulated_carbon_wisps",
     "palette": [
-      "#17131c",
-      "#30243a",
-      "#503b65",
-      "#8e5bb7",
-      "#c8a9dd"
+      "#261625",
+      "#3c2037",
+      "#552d4f",
+      "#782a43",
+      "#832f4b"
     ]
   }
 }

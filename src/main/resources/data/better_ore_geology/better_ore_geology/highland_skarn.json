@@ -1,0 +1,39 @@
+{
+  "id": "highland_skarn",
+  "display_name": "Highland Skarn Deposit",
+  "variants": [
+    {
+      "host": "stone",
+      "block_id": "highland_skarn",
+      "texture_mode": "cube_sided",
+      "textures": {
+        "north": "better_ore_geology:block/body/highland_skarn/core_0",
+        "east": "better_ore_geology:block/body/highland_skarn/core_0",
+        "south": "better_ore_geology:block/body/highland_skarn/core_0",
+        "west": "better_ore_geology:block/body/highland_skarn/core_0",
+        "up": "better_ore_geology:block/body/highland_skarn/core_0",
+        "down": "better_ore_geology:block/body/highland_skarn/core_0"
+      },
+      "copy_properties_from": "minecraft:stone"
+    },
+    {
+      "host": "deepslate",
+      "block_id": "deepslate_highland_skarn",
+      "texture_mode": "cube_sided",
+      "textures": {
+        "north": "better_ore_geology:block/body/deepslate_highland_skarn/core_0",
+        "east": "better_ore_geology:block/body/deepslate_highland_skarn/core_0",
+        "south": "better_ore_geology:block/body/deepslate_highland_skarn/core_0",
+        "west": "better_ore_geology:block/body/deepslate_highland_skarn/core_0",
+        "up": "better_ore_geology:block/body/deepslate_highland_skarn/core_0_top",
+        "down": "better_ore_geology:block/body/deepslate_highland_skarn/core_0_top"
+      },
+      "copy_properties_from": "minecraft:deepslate"
+    }
+  ],
+  "tags": [
+    "minecraft:mineable/pickaxe",
+    "forge:ores",
+    "forge:ores/tungsten"
+  ]
+}

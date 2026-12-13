@@ -1,0 +1,169 @@
+{
+  "tool": "Built-in image_gen",
+  "references": [
+    {
+      "path": "black_shale.png",
+      "role": "Black Shale palette, layer edges, and pockets",
+      "sha256": "16d1545b112b75a1d6933af8adc5c99e555db860e2f10491c0db03996287ccc6",
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "input_order": 1
+    },
+    {
+      "path": "highland_skarn.png",
+      "role": "Skarn matrix, scheelite, and molybdenite palettes and forms",
+      "sha256": "e25ac42abb5435b2a4401951b87cd1f84c0f701dd19967d7defc50a3cc512bad",
+      "dimensions_px": [
+        1774,
+        887
+      ],
+      "input_order": 2
+    },
+    {
+      "path": "/home/dev/feature-labs/ore-material-art/prompt-archive/prompts/supporting/black_shale.txt",
+      "sha256": "f6e20c05391bb642f0841bb64a41c555df3a0390c8648ea8b1023d8ffb365d46",
+      "role": "Text reference for chunk and negative-space grammar, read when writing the generation prompts"
+    }
+  ],
+  "generations": [
+    {
+      "tool_parameters": {
+        "prompt": "Create one square pixel-art inventory review master for a voxel game. Use the two supplied NEW block masters as the actual material palette and pixel-cluster reference: input 1 black_shale.png, input 2 highland_skarn.png. Make new isolated item art from these materials. The reference sheets' sample fragments and full-bleed textures establish colors and mineral textures.\n\nUse an invisible exact 2×2 layout of equal square cells, split at the image midpoints. Center one independent chunky silhouette at each cell center (25% or 75% on each axis). Each silhouette spans about 75% of its cell width and stays fully inside its cell. Fill all negative space across the whole master with a single completely uniform opaque RGB(255,0,255) #FF00FF. Keep that key color outside the silhouettes. The original chunk grammar is substantial angular broken lumps with chipped thickness, readable fracture faces, and short broad low piles of distinct freed bits. Use hard square pixel clusters, crisp stair-stepped contours, a few flat value steps and broad legible facets. Match the low-resolution voxel-game pixel craft of the references, clean at native scale. Flat lighting, no cast shadows, gradient halos, ink outlines, isolated pinpixels, perspective cubes, dividers, borders, captions, lettering or labels.\n\nTop left: One large broken Black Shale ore chunk. A compact irregular mass of thickly stacked split slaty layers, with broad dark plum-grey and muted violet faces over near-black seams. Give each exposed split layer a broken dust-red edge like the black shale master. Add occasional small warm brown pockets embedded in the fracture. Keep the piece dark and chunky.\n\nTop right: One large broken Highland Skarn ore chunk. A chunky asymmetric piece of deep olive skarn matrix holding both prominent honey-ivory blocky scheelite and steel-grey stepped molybdenite. Distinguish the pale angular scheelite blocks from the cooler flattened, stair-stepped molybdenite blades as in the highland skarn master, with olive matrix visible around and between them.\n\nBottom left: Tungsten concentrate. A compact low pale honey heap formed from a few freed pale butter-ivory angular scheelite grains, with separate chunky facets and warm honey shade steps drawn from the highland skarn scheelite. Keep all grains within the one overall pile silhouette and show their individual edges.\n\nBottom right: Molybdenum concentrate. A compact low fan of several broad overlapping blue-grey metallic molybdenite pieces. Show short stacked, foliated flat blades with distinct stair-stepped edges, dark steel undersides, and restrained cool grey edge highlights from the highland skarn molybdenite. Make this fan clearly different in profile from the taller ore chunks and the angular tungsten heap.",
+        "num_last_images_to_include": 2,
+        "transparent_background": false
+      },
+      "source_png": "/home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f/exec-648a1b9b-c114-4c6b-be31-d710390c560f.png",
+      "output_hint": "Generated images are saved to /home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f as /home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f/exec-648a1b9b-c114-4c6b-be31-d710390c560f.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "output_directory_id": "01a26c52-495b-7c41-b02a-521ef6a31a8f",
+      "output_file_id": "exec-648a1b9b-c114-4c6b-be31-d710390c560f",
+      "native_dimensions_px": [
+        1254,
+        1254
+      ],
+      "sha256": "cf1e2cd7f5b240dace5e1e13e802249067144996e9f4e1b2c3a919874b27b158",
+      "source_file_modified_utc": "2026-12-12T22:15:13.748541+00:00"
+    },
+    {
+      "tool_parameters": {
+        "prompt": "Create one square pixel-art inventory review master for a voxel game. Use the two supplied NEW block masters as the actual material palette and pixel-cluster reference: input 1 black_shale.png, input 2 highland_skarn.png. Make new isolated item art from these materials. The reference sheets' sample fragments and full-bleed textures establish colors and mineral textures.\n\nUse an invisible exact 2×2 layout of equal square cells, split at the image midpoints. Center one independent chunky silhouette at each cell center (25% or 75% on each axis). Leave a clear 12.5% of the cell width empty on both the left and right sides of each silhouette. Each item fits inside the central 75% of its own cell width, including its widest protrusions. The resulting magenta gap between the left and right items is about one eighth of the full sheet width. The top and bottom items have similar widths, with the concentrates lower in profile. Fill all negative space across the whole master with a single completely uniform opaque RGB(255,0,255) #FF00FF. Keep that key color outside the silhouettes. The original chunk grammar is substantial angular broken lumps with chipped thickness, readable fracture faces, and short broad low piles of distinct freed bits. Use hard square pixel clusters, crisp stair-stepped contours, a few flat value steps and broad legible facets. Match the low-resolution voxel-game pixel craft of the references, clean at native scale. Flat lighting, no cast shadows, gradient halos, ink outlines, isolated pinpixels, perspective cubes, dividers, borders, captions, lettering or labels.\n\nTop left: One large broken Black Shale ore chunk. A compact irregular mass of thickly stacked split slaty layers, with broad dark plum-grey and muted violet faces over near-black seams. Give each exposed split layer a broken dust-red edge like the black shale master. Add occasional small warm brown pockets embedded in the fracture. Keep the piece dark and chunky.\n\nTop right: One large broken Highland Skarn ore chunk. A chunky asymmetric piece of deep olive skarn matrix holding both prominent honey-ivory blocky scheelite and steel-grey stepped molybdenite. Distinguish the pale angular scheelite blocks from the cooler flattened, stair-stepped molybdenite blades as in the highland skarn master, with olive matrix visible around and between them.\n\nBottom left: Tungsten concentrate. A compact low pale honey heap formed from a few freed pale butter-ivory angular scheelite grains, with separate chunky facets and warm honey shade steps drawn from the highland skarn scheelite. Keep all grains within the one overall pile silhouette and show their individual edges.\n\nBottom right: Molybdenum concentrate. A compact low fan of several broad overlapping blue-grey metallic molybdenite pieces. Show short stacked, foliated flat blades with distinct stair-stepped edges, dark steel undersides, and restrained cool grey edge highlights from the highland skarn molybdenite. Make this fan clearly different in profile from the taller ore chunks and the angular tungsten heap.",
+        "num_last_images_to_include": 2,
+        "transparent_background": false
+      },
+      "source_png": "/home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f/exec-a24cb6c9-a1b0-4b59-a3b0-ff08edbc4a1c.png",
+      "output_hint": "Generated images are saved to /home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f as /home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f/exec-a24cb6c9-a1b0-4b59-a3b0-ff08edbc4a1c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "output_directory_id": "01a26c52-495b-7c41-b02a-521ef6a31a8f",
+      "output_file_id": "exec-a24cb6c9-a1b0-4b59-a3b0-ff08edbc4a1c",
+      "native_dimensions_px": [
+        1254,
+        1254
+      ],
+      "sha256": "76af49fba34db8efcb816fcfa11d8bb9246ba7c10069994507a3dca3f3799be2",
+      "source_file_modified_utc": "2026-12-12T22:15:47.784079+00:00"
+    },
+    {
+      "tool_parameters": {
+        "prompt": "Create one square pixel-art inventory review master for a voxel game. Use the two supplied NEW block masters as the actual material palette and pixel-cluster reference: input 1 black_shale.png, input 2 highland_skarn.png. Make new isolated item art from these materials. The reference sheets' sample fragments and full-bleed textures establish colors and mineral textures.\n\nUse an invisible exact 2×2 layout of equal square cells, split at the image midpoints. Center one independent chunky silhouette at each cell center (25% or 75% on each axis). Show the items zoomed out. The silhouettes are fairly small with generous empty chroma-key space surrounding every item. Each silhouette should span only about 37.5% of the full image width (75% of its own cell). Keep the central vertical band from 44% to 56% of the full image width and the outer 6% of each side pure magenta from top to bottom. Leave comparable breathing room above and below every item, and make the two piles distinctly low. The blank background is visually dominant. Fill all negative space across the whole master with a single completely uniform opaque RGB(255,0,255) #FF00FF. Keep that key color outside the silhouettes. The original chunk grammar is substantial angular broken lumps with chipped thickness, readable fracture faces, and short broad low piles of distinct freed bits. Use hard square pixel clusters, crisp stair-stepped contours, a few flat value steps and broad legible facets. Match the low-resolution voxel-game pixel craft of the references, clean at native scale. Flat lighting, no cast shadows, gradient halos, ink outlines, isolated pinpixels, perspective cubes, dividers, borders, captions, lettering or labels.\n\nTop left: One large broken Black Shale ore chunk. A compact irregular mass of thickly stacked split slaty layers, with broad dark plum-grey and muted violet faces over near-black seams. Give each exposed split layer a broken dust-red edge like the black shale master. Add occasional small warm brown pockets embedded in the fracture. Keep the piece dark and chunky.\n\nTop right: One large broken Highland Skarn ore chunk. A chunky asymmetric piece of deep olive skarn matrix holding both prominent honey-ivory blocky scheelite and steel-grey stepped molybdenite. Distinguish the pale angular scheelite blocks from the cooler flattened, stair-stepped molybdenite blades as in the highland skarn master, with olive matrix visible around and between them.\n\nBottom left: Tungsten concentrate. A compact low pale honey heap formed from a few freed pale butter-ivory angular scheelite grains, with separate chunky facets and warm honey shade steps drawn from the highland skarn scheelite. Keep all grains within the one overall pile silhouette and show their individual edges.\n\nBottom right: Molybdenum concentrate. A compact low fan of several broad overlapping blue-grey metallic molybdenite pieces. Show short stacked, foliated flat blades with distinct stair-stepped edges, dark steel undersides, and restrained cool grey edge highlights from the highland skarn molybdenite. Make this fan clearly different in profile from the taller ore chunks and the angular tungsten heap.",
+        "referenced_image_paths": [
+          "/home/dev/feature-labs/ore-concepts-20261212/black_shale.png",
+          "/home/dev/feature-labs/ore-concepts-20261212/highland_skarn.png"
+        ],
+        "transparent_background": false
+      },
+      "source_png": "/home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f/exec-dce2ba1f-c06b-40a7-a685-180e9cc8e4a2.png",
+      "output_hint": "Generated images are saved to /home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f as /home/dev/.codex-local/generated_images/01a26c52-495b-7c41-b02a-521ef6a31a8f/exec-dce2ba1f-c06b-40a7-a685-180e9cc8e4a2.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "output_directory_id": "01a26c52-495b-7c41-b02a-521ef6a31a8f",
+      "output_file_id": "exec-dce2ba1f-c06b-40a7-a685-180e9cc8e4a2",
+      "native_dimensions_px": [
+        1254,
+        1254
+      ],
+      "sha256": "c6e7656a9b2c5f9e1751a2ab4c3bb20ca729d7ac2d3e23a88efde020971c12bb",
+      "source_file_modified_utc": "2026-12-12T22:16:28.931520+00:00"
+    }
+  ],
+  "selected_generation": "exec-dce2ba1f-c06b-40a7-a685-180e9cc8e4a2",
+  "post_processing": {
+    "background": "Set source pixels where min(R, B) - G >= 120 to opaque #FF00FF.",
+    "layout": "Centered each generated silhouette by translation on four 540 × 540 key-colored cells. Preserved every non-key source pixel and its RGB value. No resampling.",
+    "placements": [
+      {
+        "item": "Black Shale ore chunk",
+        "quadrant": "top left",
+        "source_bounds_xyxy_inclusive": [
+          124,
+          157,
+          538,
+          509
+        ],
+        "output_bounds_xyxy_inclusive": [
+          62,
+          93,
+          476,
+          445
+        ],
+        "cell_width_coverage_percent": 76.9
+      },
+      {
+        "item": "Highland Skarn ore chunk",
+        "quadrant": "top right",
+        "source_bounds_xyxy_inclusive": [
+          729,
+          144,
+          1131,
+          512
+        ],
+        "output_bounds_xyxy_inclusive": [
+          608,
+          85,
+          1010,
+          453
+        ],
+        "cell_width_coverage_percent": 74.6
+      },
+      {
+        "item": "Tungsten concentrate",
+        "quadrant": "bottom left",
+        "source_bounds_xyxy_inclusive": [
+          141,
+          829,
+          512,
+          1042
+        ],
+        "output_bounds_xyxy_inclusive": [
+          84,
+          703,
+          455,
+          916
+        ],
+        "cell_width_coverage_percent": 68.9
+      },
+      {
+        "item": "Molybdenum concentrate",
+        "quadrant": "bottom right",
+        "source_bounds_xyxy_inclusive": [
+          717,
+          849,
+          1145,
+          1030
+        ],
+        "output_bounds_xyxy_inclusive": [
+          595,
+          719,
+          1023,
+          900
+        ],
+        "cell_width_coverage_percent": 79.4
+      }
+    ]
+  },
+  "final_output": {
+    "path": "items.png",
+    "dimensions_px": [
+      1080,
+      1080
+    ],
+    "sha256": "218a55c3fcdc2195a008d8d3c0cc8385a4d4bb1ea768a8137ea0819852a4e436"
+  }
+}

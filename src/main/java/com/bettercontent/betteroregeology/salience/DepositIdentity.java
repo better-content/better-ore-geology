@@ -5,15 +5,16 @@ import net.minecraft.resources.ResourceLocation;
 import java.util.Arrays;
 import java.util.Optional;
 
-/** Eight deposit families retain distinct extraction/material episodes; each cues one of five aspects. */
+/** Nine deposit families retain distinct extraction episodes and familiarity keys. */
 public enum DepositIdentity {
-    HOTSTONE("hotstone", SalienceAspect.POWER, "IMPACT"),
+    GHOSTPITCH("ghostpitch", SalienceAspect.POWER, "GHOSTPITCH"),
+    EMBERCROWN("embercrown", SalienceAspect.POWER, "EMBERCROWN"),
     COPPER_BLOOM("copper_bloom", SalienceAspect.MOTION, "TEMPO"),
     TIN_QUARTZ("tin_quartz", SalienceAspect.POWER, "WORK"),
     BRASSROOT("brassroot", SalienceAspect.MOTION, "MOBILITY"),
     COAL_MEASURES("coal_measures", SalienceAspect.ENDURANCE, "ENDURANCE"),
     IRONSTONE("ironstone", SalienceAspect.ENDURANCE, "ROBUSTNESS"),
-    EVAPORITE_BEDS("evaporite_beds", SalienceAspect.RENEWAL, "RENEWAL"),
+    HIGHLAND_SKARN("highland_skarn", SalienceAspect.ENDURANCE, "HIGHLAND_SKARN"),
     BLACK_SHALE("black_shale", SalienceAspect.CONTROL, "CONTROL");
 
     private final String family;
@@ -28,7 +29,7 @@ public enum DepositIdentity {
 
     public String family() { return family; }
     public SalienceAspect aspect() { return aspect; }
-    /** Keep the existing per-deposit cooldown key in player data; this is not an aspect ID. */
+    /** Per-deposit cooldown key in player data; independent of the shared aspect. */
     public String familiarityKey() { return familiarityKey; }
 
     public static Optional<DepositIdentity> fromBlockId(ResourceLocation id) {

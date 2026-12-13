@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.Set;
 import javax.imageio.ImageIO;
 
-/** Reproduces the approved standalone-first deposit textures from transparent ImageGen masters. */
+/** Builds native ore art and validates or previews archived transparent ImageGen masters. */
 public final class GenerateDepositTextures {
     private static final int SIZE = 16;
-    private static final List<String> FAMILIES = List.of(
+    private static final List<String> ARCHIVED_FAMILIES = List.of(
             "coal_measures", "ironstone", "copper_bloom", "tin_quartz",
             "brassroot", "evaporite_beds", "hotstone", "black_shale");
     private static final List<String> FACES = List.of("north", "east", "south", "west", "up", "down");
@@ -43,68 +43,29 @@ public final class GenerateDepositTextures {
                             + " | --preview FAMILY VARIANT MASTER OUTPUT_DIRECTORY"
                             + " | --preview-exposure FAMILY ROLE VARIANT OUTPUT_DIRECTORY");
         }
-        reproduce(root, args[0].equals("--write"));
-        reproduceExposure(root, args[0].equals("--write"));
+        String python = System.getenv().getOrDefault("BOG_ART_PYTHON", "python3");
+        int result = new ProcessBuilder(python, "-B", "tools/ore_body_art.py", args[0])
+                .directory(root.toFile()).inheritIO().start().waitFor();
+        if (result != 0) System.exit(result);
     }
 
-    private static void reproduceExposure(Path root, boolean write) throws IOException {
-        Path assets = root.resolve("src/main/resources/assets/better_ore_geology");
-        Path output = assets.resolve("textures/block/exposure");
-        HostTextures hosts = hostTextures(root);
-        StringBuilder masks = new StringBuilder("{\n");
-        int written = 0;
-        for (int familyIndex = 0; familyIndex < FAMILIES.size(); familyIndex++) {
-            String family = FAMILIES.get(familyIndex);
-            masks.append("  \"").append(family).append("\": [\n");
-            for (int variant = 0; variant < 3; variant++) {
-                BufferedImage original = exposureOverlay(root, family, "original", variant);
-                masks.append("    \"").append(alphaMask(original)).append('"');
-                masks.append(variant == 2 ? "\n" : ",\n");
-            }
-            masks.append(familyIndex == FAMILIES.size() - 1 ? "  ]\n" : "  ],\n");
-            for (String role : ROLES) for (int variant = 0; variant < 3; variant++) {
-                BufferedImage overlay = exposureOverlay(root, family, role, variant);
-                Path overlayPath = output.resolve("overlays").resolve(family)
-                        .resolve(role + "_" + variant + ".png");
-                writeOrCheck(overlay, overlayPath, write);
-                written++;
-                for (String host : List.of("stone", "deepslate")) for (String face : FACES) {
-                    String prefix = host.equals("stone") ? "" : "deepslate_";
-                    Path path = output.resolve(prefix + family).resolve(role + "_" + variant + "_" + face + ".png");
-                    writeOrCheck(composite(hosts.forFace(host, face), overlay), path, write);
-                    written++;
-                }
-            }
-        }
-        masks.append("}\n");
-        Path maskPath = assets.resolve("exposure_masks.json");
-        if (write) Files.writeString(maskPath, masks.toString());
-        else if (!masks.toString().equals(Files.readString(maskPath))) {
-            throw new IOException("original exposure masks differ: " + maskPath);
-        }
-        System.out.println((write ? "wrote" : "verified") + " " + written
-                + " exposure PNGs and 24 original alpha masks from 96 approved masters");
-    }
-
-    private static void writeOrCheck(BufferedImage expected, Path path, boolean write) throws IOException {
-        if (write) {
-            Files.createDirectories(path.getParent());
-            if (!ImageIO.write(expected, "png", path.toFile())) throw new IOException("cannot write " + path);
-        } else assertEqual(expected, ImageIO.read(path.toFile()), path);
+    private static void writePreview(BufferedImage expected, Path path) throws IOException {
+        Files.createDirectories(path.getParent());
+        if (!ImageIO.write(expected, "png", path.toFile())) throw new IOException("cannot write " + path);
     }
 
     private static void previewExposure(Path root, String family, String role, int variant, Path output)
             throws IOException {
-        if (!FAMILIES.contains(family) || !ROLES.contains(role) || variant < 0 || variant > 2) {
+        if (!ARCHIVED_FAMILIES.contains(family) || !ROLES.contains(role) || variant < 0 || variant > 2) {
             throw new IOException("unknown exposure family, role, or variant");
         }
         BufferedImage overlay = exposureOverlay(root, family, role, variant);
         HostTextures hosts = hostTextures(root);
         Files.createDirectories(output);
-        writeOrCheck(overlay, output.resolve("overlay.png"), true);
+        writePreview(overlay, output.resolve("overlay.png"));
         for (String host : List.of("stone", "deepslate")) for (String face : FACES) {
-            writeOrCheck(composite(hosts.forFace(host, face), overlay),
-                    output.resolve(host + "_" + face + ".png"), true);
+            writePreview(composite(hosts.forFace(host, face), overlay),
+                    output.resolve(host + "_" + face + ".png"));
         }
         System.out.println("previewed " + family + " " + role + " " + variant + " with "
                 + visiblePixels(overlay) + "/256 materially visible pixels");
@@ -113,7 +74,7 @@ public final class GenerateDepositTextures {
     private static void validateExposureMasterSuite(Path root) throws IOException {
         int count = 0;
         Set<String> silhouettes = new HashSet<>();
-        for (String family : FAMILIES) for (String role : ROLES) for (int variant = 0; variant < 3; variant++) {
+        for (String family : ARCHIVED_FAMILIES) for (String role : ROLES) for (int variant = 0; variant < 3; variant++) {
             BufferedImage overlay = exposureOverlay(root, family, role, variant);
             if (!silhouettes.add(alphaMask(overlay))) {
                 throw new IOException("duplicate exposure silhouette: " + family + "/" + role + "/" + variant);
@@ -200,33 +161,10 @@ public final class GenerateDepositTextures {
         return mask.toString();
     }
 
-    private static void reproduce(Path root, boolean write) throws IOException {
-        Path output = root.resolve("src/main/resources/assets/better_ore_geology/textures/block");
-        HostTextures hosts = hostTextures(root);
-        int written = 0;
-        for (String family : FAMILIES) {
-            for (int variant = 0; variant < 3; variant++) {
-                BufferedImage overlay = reduce(validateMaster(master(root, family, variant)));
-                for (String host : List.of("stone", "deepslate")) {
-                    for (String face : FACES) {
-                        BufferedImage expected = composite(hosts.forFace(host, face), overlay);
-                        String prefix = host.equals("stone") ? "" : "deepslate_";
-                        Path path = output.resolve(prefix + family + "_" + variant + "_" + face + ".png");
-                        if (write) ImageIO.write(expected, "png", path.toFile());
-                        else assertEqual(expected, ImageIO.read(path.toFile()), path);
-                        written++;
-                    }
-                }
-            }
-        }
-        System.out.println((write ? "wrote" : "verified") + " " + written
-                + " standalone-first deposit faces from 24 approved alpha masters");
-    }
-
     private static void preview(
             Path root, String family, int variant, Path master, Path output
     ) throws IOException {
-        if (!FAMILIES.contains(family)) throw new IOException("unknown family " + family);
+        if (!ARCHIVED_FAMILIES.contains(family)) throw new IOException("unknown family " + family);
         if (variant < 0 || variant > 2) throw new IOException("variant must be 0, 1, or 2");
         BufferedImage overlay = reduce(validateMaster(master));
         HostTextures hosts = hostTextures(root);
@@ -245,7 +183,7 @@ public final class GenerateDepositTextures {
     private static void validateMasterSuite(Path root) throws IOException {
         int count = 0;
         List<String> fingerprints = new ArrayList<>();
-        for (String family : FAMILIES) for (int variant = 0; variant < 3; variant++) {
+        for (String family : ARCHIVED_FAMILIES) for (int variant = 0; variant < 3; variant++) {
             BufferedImage overlay = reduce(validateMaster(master(root, family, variant)));
             String fingerprint = fingerprint(overlay);
             if (fingerprints.contains(fingerprint)) {
@@ -372,16 +310,6 @@ public final class GenerateDepositTextures {
         return result.toString();
     }
 
-    private static void assertEqual(BufferedImage expected, BufferedImage actual, Path path) throws IOException {
-        if (actual == null || actual.getWidth() != SIZE || actual.getHeight() != SIZE) {
-            throw new IOException("invalid texture " + path);
-        }
-        for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++) {
-            if (expected.getRGB(x, y) != actual.getRGB(x, y)) {
-                throw new IOException("generated texture differs at " + x + "," + y + ": " + path);
-            }
-        }
-    }
 
     private record HostTextures(BufferedImage stone, BufferedImage deepslate, BufferedImage deepslateTop) {
         BufferedImage forFace(String host, String face) {

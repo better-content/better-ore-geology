@@ -20,10 +20,9 @@ public final class ModItems {
     private static final Map<String, RegistryObject<Item>> RINSED_ORE_ITEMS_BY_ID = new LinkedHashMap<>();
     private static final Map<String, RegistryObject<Item>> CONCENTRATE_ITEMS_BY_ID = new LinkedHashMap<>();
     private static final Map<String, RegistryObject<Item>> GEM_CHIP_ITEMS_BY_ID = new LinkedHashMap<>();
-    private static final Map<String, RegistryObject<Item>> IMMEDIATE_UTILITY_ITEMS_BY_ID = new LinkedHashMap<>();
     private static final String[] CONCENTRATES = {
             "iron", "nickel", "copper", "gold", "tin", "zinc", "lead", "cadmium", "silver",
-            "aluminum", "titanium", "cobalt", "osmium", "uranium", "thorium"
+            "aluminum", "titanium", "cobalt", "osmium", "uranium", "thorium", "tungsten", "molybdenum"
     };
     private static boolean initialized;
 
@@ -72,9 +71,6 @@ public final class ModItems {
                 String id = gem + "_chip";
                 GEM_CHIP_ITEMS_BY_ID.put(id, ITEMS.register(id, () -> new Item(new Item.Properties())));
             }
-            IMMEDIATE_UTILITY_ITEMS_BY_ID.put(
-                    "rock_salt",
-                    ITEMS.register("rock_salt", () -> new Item(new Item.Properties())));
         }
         ITEMS.register(modBus);
     }
@@ -95,10 +91,17 @@ public final class ModItems {
         return ORE_CHUNK_ITEMS_BY_ID.values().stream().map(RegistryObject::get).toList();
     }
 
+    // The standalone data pack still has the original processing chain. The pack's
+    // startup registry supplies these nuggets before creative/EMI indices are built.
+    public static boolean usesPackNuggets() {
+        return ForgeRegistries.ITEMS.containsKey(new net.minecraft.resources.ResourceLocation("kubejs", "tungsten_nugget"));
+    }
+
     public static Collection<Item> getAllProcessingItems() {
+        if (usesPackNuggets()) return GEM_CHIP_ITEMS_BY_ID.values().stream().map(RegistryObject::get).toList();
         return java.util.stream.Stream.of(
                         RINSED_ORE_ITEMS_BY_ID, CONCENTRATE_ITEMS_BY_ID,
-                        GEM_CHIP_ITEMS_BY_ID, IMMEDIATE_UTILITY_ITEMS_BY_ID)
+                        GEM_CHIP_ITEMS_BY_ID)
                 .flatMap(map -> map.values().stream())
                 .map(RegistryObject::get)
                 .toList();

@@ -2,6 +2,7 @@ package com.bettercontent.betteroregeology.client;
 
 import com.bettercontent.betteroregeology.RealisticOresMod;
 import com.bettercontent.betteroregeology.salience.SalienceAspect;
+import com.bettercontent.betteroregeology.registry.ModItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -33,6 +34,11 @@ public final class SalienceTooltips {
                         .withStyle(style -> style.withFont(DEFAULT_FONT).withColor(identity.aspect.color()))));
         event.getToolTip().add(Component.literal(identity.promise).withStyle(ChatFormatting.GRAY));
         if (Screen.hasShiftDown()) {
+            if (ModItems.usesPackNuggets()) {
+                event.getToolTip().add(Component.literal("Sifting: ").withStyle(ChatFormatting.WHITE)
+                        .append(Component.literal(identity.packProducts()).withStyle(ChatFormatting.GRAY)));
+                return;
+            }
             event.getToolTip().add(Component.literal("Immediate: ").withStyle(ChatFormatting.WHITE)
                     .append(Component.literal(identity.immediate).withStyle(ChatFormatting.GRAY)));
             event.getToolTip().add(Component.literal("Refines: ").withStyle(ChatFormatting.WHITE)
@@ -43,8 +49,10 @@ public final class SalienceTooltips {
     }
 
     enum Identity {
-        HOTSTONE(SalienceAspect.POWER, "hotstone", "Violent heat and heavy power.",
-                "warms, burns, and yields magma.", "fissile, structural, and abyssal metals."),
+        GHOSTPITCH(SalienceAspect.POWER, "ghostpitch", "Violent heat and heavy power.",
+                "hot to step on.", "uranium fuel."),
+        EMBERCROWN(SalienceAspect.POWER, "embercrown", "Violent heat and heavy power.",
+                "hot to step on and yields magma.", "thorium fuel and structural metals."),
         COPPER_BLOOM(SalienceAspect.MOTION, "copper_bloom", "Responsive metal for fast mechanisms.",
                 "copper.", "sulfur, iron, and traces of gold."),
         TIN_QUARTZ(SalienceAspect.POWER, "tin_quartz", "Toolmaking crystal rock for productive industry.",
@@ -55,10 +63,10 @@ public final class SalienceTooltips {
                 "combustible coal chunks.", "clean coal with traces of iron."),
         IRONSTONE(SalienceAspect.ENDURANCE, "ironstone", "Dense metal for durable tools and structures.",
                 "iron.", "nickel-bearing iron concentrate."),
-        EVAPORITE_BEDS(SalienceAspect.RENEWAL, "evaporite_beds", "Salt and fertile chemistry for sustaining life.",
-                "rock salt for food and preservation.", "sodium chloride and saltpeter."),
-        BLACK_SHALE(SalienceAspect.CONTROL, "black_shale", "Signal-bearing shale touched by soul matter.",
-                "redstone and crude soul material.", "copper, sulfur, iron, vanadium, and precious traces.");
+        HIGHLAND_SKARN(SalienceAspect.ENDURANCE, "highland_skarn", "High mountain ore for wear-resistant tooling and alloys.",
+                "tungsten concentrate from dry sifting.", "molybdenum concentrate from wet andesite sifting or pressure separation."),
+        BLACK_SHALE(SalienceAspect.CONTROL, "black_shale", "Carbon-rich shale carrying redstone and soul minerals.",
+                "redstone from dry sifting.", "soul sand and traces of copper, sulfur, iron, and gold.");
 
         final SalienceAspect aspect;
         final String family;
@@ -75,6 +83,20 @@ public final class SalienceTooltips {
         }
 
         String badge() { return Character.toString(0xE100 + aspect.badgeSlot()); }
+
+        String packProducts() {
+            return switch (this) {
+                case COAL_MEASURES -> "Coal + sulfur with wet Andesite.";
+                case IRONSTONE -> "Iron nugget + nickel nugget with dry Brass.";
+                case COPPER_BLOOM -> "Copper nugget + aluminum with dry Zinc or gold with wet Andesite.";
+                case TIN_QUARTZ -> "Tin nugget + quartz with wet Andesite. Wet Brass can also roll a diamond chip (5%).";
+                case BRASSROOT -> "Zinc nugget + lead with dry Zinc or silver with wet Andesite.";
+                case HIGHLAND_SKARN -> "Tungsten nugget + molybdenum nugget with wet Andesite.";
+                case GHOSTPITCH -> "Uranium nugget + lead nugget with wet Brass.";
+                case EMBERCROWN -> "Thorium nugget + cobalt nugget with wet Andesite.";
+                case BLACK_SHALE -> "Redstone + sand pile with wet Andesite. Haunt sand over soul fire for soul sand.";
+            };
+        }
 
         static Identity fromItemPath(String path) {
             return Arrays.stream(values()).filter(identity ->

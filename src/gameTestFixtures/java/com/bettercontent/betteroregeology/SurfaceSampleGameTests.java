@@ -3,6 +3,10 @@ package com.bettercontent.betteroregeology;
 import com.bettercontent.betteroregeology.api.event.DepositSurveyEvent;
 import com.bettercontent.betteroregeology.block.SurfaceSampleBlock;
 import com.bettercontent.betteroregeology.registry.ModBlocks;
+import com.bettercontent.betteroregeology.worldgen.DepositClass;
+import com.bettercontent.betteroregeology.worldgen.DepositMorphology;
+import com.bettercontent.betteroregeology.worldgen.DepositSampleContext;
+import com.bettercontent.betteroregeology.worldgen.HostedBodyPlacement;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +17,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -23,6 +29,8 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.UUID;
 
 @GameTestHolder("better_ore_geology")
@@ -31,6 +39,54 @@ public final class SurfaceSampleGameTests {
     public static final class Recorder {
         final ArrayList<DepositSurveyEvent> events = new ArrayList<>();
         @SubscribeEvent public void survey(DepositSurveyEvent event) { events.add(event); }
+    }
+
+    @GameTest(templateNamespace = "better_ore_geology", template = "sample", timeoutTicks = 40)
+    public static void highlandSkarnClipsTheActualBodyFloor(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var fixture = helper.absolutePos(new BlockPos(1, 0, 1));
+        var origin = new BlockPos(fixture.getX(), 121, fixture.getZ());
+        var morphology = DepositMorphology.STACKED_REPLACEMENT_LENSES;
+        long salt = 0;
+        List<BlockPos> offsets;
+        do {
+            offsets = morphology.sample(new DepositSampleContext(level.getSeed(), origin, salt++, 40, DepositClass.HOME));
+        } while (salt < 64 && offsets.stream().noneMatch(offset -> offset.getY() < 0));
+        helper.assertTrue(offsets.stream().anyMatch(offset -> offset.getY() < 0), "fixture must cross the placement floor");
+        long occurrenceSalt = salt - 1;
+        var stone = Blocks.STONE.defaultBlockState();
+        var skarn = ModBlocks.getBlock("highland_skarn", "stone").get();
+        var originals = new LinkedHashMap<BlockPos, BlockState>();
+        try {
+            for (var offset : offsets) {
+                var pos = origin.offset(offset);
+                originals.put(pos, level.getBlockState(pos));
+                level.setBlock(pos, stone, 2);
+            }
+            var home = new DepositSampleContext(level.getSeed(), origin, occurrenceSalt, 120, DepositClass.HOME);
+            var echo = new DepositSampleContext(level.getSeed(), origin, occurrenceSalt, 40, DepositClass.ECHO);
+            var below = new DepositSampleContext(level.getSeed(), origin.below(), occurrenceSalt, 40, DepositClass.HOME);
+            var wrongDimension = level.getServer().getLevel(Level.NETHER);
+            helper.assertTrue(wrongDimension != null, "fixture must have a non-Overworld dimension");
+            helper.assertTrue(HostedBodyPlacement.place(wrongDimension, home, morphology, "highland_skarn",
+                    (pos, rock) -> rock.is(Blocks.STONE)).candidates() == 0, "Skarn must reject the Nether");
+            helper.assertTrue(HostedBodyPlacement.place(level, echo, morphology, "highland_skarn",
+                    (pos, rock) -> rock.is(Blocks.STONE)).candidates() == 0, "Skarn must reject echo bodies");
+            helper.assertTrue(HostedBodyPlacement.place(level, below, morphology, "highland_skarn",
+                    (pos, rock) -> rock.is(Blocks.STONE)).candidates() == 0, "Skarn must reject centers at Y120");
+            var result = HostedBodyPlacement.place(level, home, morphology, "highland_skarn",
+                    (pos, rock) -> rock.is(Blocks.STONE));
+            helper.assertTrue(result.candidates() == 40, "Skarn budget must be capped before sampling");
+            helper.assertTrue(result.changed() == offsets.stream().filter(offset -> offset.getY() >= 0).count(),
+                    "all eligible blocks above the floor must change");
+            for (var pos : originals.keySet()) {
+                helper.assertTrue(level.getBlockState(pos).is(pos.getY() > 120 ? skarn : Blocks.STONE),
+                        "unexpected Skarn floor result at " + pos);
+            }
+            helper.succeed();
+        } finally {
+            originals.forEach((pos, state) -> level.setBlock(pos, state, 2));
+        }
     }
 
     @GameTest(templateNamespace = "better_ore_geology", template = "sample", timeoutTicks = 40)
@@ -43,8 +99,8 @@ public final class SurfaceSampleGameTests {
         MinecraftForge.EVENT_BUS.register(recorder);
         try {
             // Exercise each registered family, not just the first definition. The resource
-            // contract separately asserts that the definition set contains exactly eight families.
-            helper.assertTrue(ModBlocks.oreDefinitions().size() == 8, "native sample fixture expects eight registered families");
+            // contract separately asserts that the definition set contains exactly nine families.
+            helper.assertTrue(ModBlocks.oreDefinitions().size() == 9, "native sample fixture expects nine registered families");
             for (var definition : ModBlocks.oreDefinitions()) {
                 var sample = ModBlocks.surfaceSampleEntries().stream()
                         .filter(e -> e.getKey().equals(definition.surfaceSampleBlockId()))

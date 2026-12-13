@@ -117,6 +117,8 @@ def main() -> None:
             },
         })
         for profile in ("home", "echo"):
+            if profile not in definition:
+                continue
             feature = f"{family}_{profile}"
             placement = []
             count_key = f"{profile}_count"
@@ -149,6 +151,21 @@ def main() -> None:
                 "step": "underground_ores",
             })
     generate_optional_biome_boundaries()
+    write(DATA / "tags/worldgen/biome/embercrown_shores.json", {
+        "replace": False,
+        "values": [
+            "#minecraft:is_beach",
+            {"id": "#forge:is_beach", "required": False},
+            "minecraft:stony_shore",
+        ],
+    })
+    write(DATA / "tags/blocks/embercrown_sediments.json", {
+        "replace": False,
+        "values": [
+            "minecraft:sand", "minecraft:red_sand", "minecraft:gravel",
+            "minecraft:sandstone", "minecraft:red_sandstone",
+        ],
+    })
     write(OWNERSHIP, sorted(definitions))
 
 

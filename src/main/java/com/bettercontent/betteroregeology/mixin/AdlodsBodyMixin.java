@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Replace only the ore chain. ADLODS still owns occurrence, dimensions, height, indicators and accounting. */
+/** Replace the ore chain and return its actual write count for ADLODS accounting and indicators. */
 @Pseudo
 @Mixin(targets="com.endertech.minecraft.mods.adlods.deposit.Deposit",remap=false)
 public abstract class AdlodsBodyMixin {
@@ -18,10 +18,23 @@ public abstract class AdlodsBodyMixin {
                                     java.util.Random random, int depth, CallbackInfoReturnable<Integer> callback) {
         Deposit deposit=(Deposit)(Object)this;
         String family=null;
+        boolean mixed = false;
+        boolean ghostpitch = false;
         for(var block:deposit.getPlacements().getOreBlocks()) {
-            if(!(block instanceof GeologicalOreBlock ore) || (family!=null && !family.equals(ore.family()))) return;
-            family=ore.family();
+            if (!(block instanceof GeologicalOreBlock ore)) {
+                mixed = true;
+                continue;
+            }
+            if (ore.family().equals("embercrown")) {
+                callback.setReturnValue(0);
+                return;
+            }
+            ghostpitch |= ore.family().equals("ghostpitch");
+            mixed |= family != null && !family.equals(ore.family());
+            family = ore.family();
         }
+        if (mixed && ghostpitch) callback.setReturnValue(0);
+        if (mixed) return;
         if(family==null) return;
         var kind=switch(family){
             case "coal_measures" -> DepositMorphology.BROKEN_STRATIFORM_SEAM;
@@ -29,15 +42,15 @@ public abstract class AdlodsBodyMixin {
             case "copper_bloom" -> DepositMorphology.BRANCHING_STOCKWORK;
             case "tin_quartz" -> DepositMorphology.STEEP_QUARTZ_LODE;
             case "brassroot" -> DepositMorphology.DENDRITIC_FRACTURE_VEIN;
-            case "evaporite_beds" -> DepositMorphology.STACKED_EVAPORITE_BEDS;
-            case "hotstone" -> DepositMorphology.BRECCIA_PIPE_WITH_RADIAL_DIKES;
+            case "highland_skarn" -> DepositMorphology.STACKED_REPLACEMENT_LENSES;
+            case "ghostpitch" -> DepositMorphology.BRECCIA_PIPE_WITH_RADIAL_DIKES;
             case "black_shale" -> DepositMorphology.LAMINATED_SHALE_STRINGERS;
             default -> throw new IllegalStateException("No deposit morphology: "+family);
         };
         if(size<=0){callback.setReturnValue(0);return;}
         var context=new DepositSampleContext(level.getSeed(),start,random.nextLong(),Math.min(16384,size),
                 deposit.getName().endsWith("_echo")?DepositClass.ECHO:DepositClass.HOME);
-        var result=HostedBodyPlacement.place(level,start,kind.sample(context),family,(p,rock)->
+        var result=HostedBodyPlacement.place(level,context,kind,family,(p,rock)->
                 deposit.isValidPosition(level,p,origin,start,forced) && deposit.canBeReplaced(level,p,origin,start,forced) && !rock.isAir());
         callback.setReturnValue(result.changed());
     }

@@ -13,9 +13,11 @@ public enum DepositMorphology implements StringRepresentable {
     BRANCHING_STOCKWORK("branching_stockwork",96,"low mesh","inclined crossings","stacked crossings","steep stockwork"),
     STEEP_QUARTZ_LODE("steep_quartz_lode",96,"steep lode","twin lodes","splay","ladder corridor"),
     DENDRITIC_FRACTURE_VEIN("dendritic_fracture_vein",96,"joint fill","fracture feeders","branch fan","replacement tree"),
-    STACKED_EVAPORITE_BEDS("stacked_evaporite_beds",192,"paired beds","triple beds","offset beds","pinched bed"),
+    STACKED_REPLACEMENT_LENSES("stacked_replacement_lenses",192,"paired lenses","triple lenses","offset lenses","pinched lens"),
     BRECCIA_PIPE_WITH_RADIAL_DIKES("breccia_pipe_with_radial_dikes",48,"crackle pipe","leaning pipe","breccia pods","late fissures"),
-    LAMINATED_SHALE_STRINGERS("laminated_shale_stringers",192,"anastomosing films","steep cleavage","folded wisps","compaction drapes");
+    LAMINATED_SHALE_STRINGERS("laminated_shale_stringers",192,"anastomosing films","steep cleavage","folded wisps","compaction drapes"),
+    SHORELINE_STRAND_LENSES("shoreline_strand_lenses",96,
+            "paired strand lenses","offset swash lenses","broken strand","overlapping drapes");
     public static final Codec<DepositMorphology> CODEC=StringRepresentable.fromEnum(DepositMorphology::values);
     private final String name; private final int provinceScale; private final List<String> archetypes;
     DepositMorphology(String name,int scale,String... archetypes){this.name=name;provinceScale=scale;this.archetypes=List.of(archetypes);}

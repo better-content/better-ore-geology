@@ -89,23 +89,16 @@
     "echo_rarity": 2,
     "baseline_supply": 112
   },
-  "evaporite_beds": {
-    "morphology": "stacked_evaporite_beds",
+  "highland_skarn": {
+    "morphology": "stacked_replacement_lenses",
     "home": [
-      72,
-      176
+      121,
+      192
     ],
-    "echo": [
-      -32,
-      24
-    ],
-    "home_budget": 28,
+    "home_budget": 32,
     "home_spread": 8,
-    "echo_budget": 32,
-    "echo_spread": 8,
-    "home_count": 4,
-    "echo_rarity": 2,
-    "baseline_supply": 128
+    "home_rarity": 8,
+    "biomes": "#minecraft:is_mountain"
   },
   "black_shale": {
     "morphology": "laminated_shale_stringers",
@@ -125,23 +118,30 @@
     "echo_rarity": 2,
     "baseline_supply": 60
   },
-  "hotstone": {
-    "morphology": "breccia_pipe_with_radial_dikes",
+  "embercrown": {
+    "morphology": "shoreline_strand_lenses",
     "home": [
-      -128,
-      -72
+      52,
+      64
     ],
-    "echo": [
-      192,
-      448
-    ],
-    "home_budget": 28,
-    "home_spread": 8,
-    "echo_budget": 48,
-    "echo_spread": 12,
-    "home_count": 2,
-    "echo_rarity": 16,
-    "baseline_supply": 60
+    "home_budget": 16,
+    "home_spread": 4,
+    "home_rarity": 2,
+    "biomes": "#better_ore_geology:embercrown_shores",
+    "targets": [
+      {
+        "tag": "minecraft:stone_ore_replaceables",
+        "state": "better_ore_geology:embercrown"
+      },
+      {
+        "tag": "minecraft:deepslate_ore_replaceables",
+        "state": "better_ore_geology:deepslate_embercrown"
+      },
+      {
+        "tag": "better_ore_geology:embercrown_sediments",
+        "state": "better_ore_geology:embercrown"
+      }
+    ]
   },
   "twilight_gold": {
     "morphology": "lenticular_oolitic_bed",

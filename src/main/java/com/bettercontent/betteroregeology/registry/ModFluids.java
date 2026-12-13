@@ -29,6 +29,7 @@ public final class ModFluids {
 
     public static final MoltenForm TITANIUM = molten("titanium", 0xff8e969c, 950);
     public static final MoltenForm THORIUM = molten("thorium", 0xff8f9c68, 950);
+    public static final MoltenForm MOLYBDENUM = molten("molybdenum", 0xff778f9f, 950);
 
     private ModFluids() {
     }

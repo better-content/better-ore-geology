@@ -15,7 +15,7 @@ import zipfile
 VERSION = '1.20.1-47.4.13'
 LAUNCH_SCHEMA = 'better_ore_exposure_probe.launch.v1'
 FAMILIES = frozenset(('coal_measures', 'ironstone', 'copper_bloom', 'tin_quartz',
-                      'brassroot', 'evaporite_beds', 'hotstone', 'black_shale'))
+                      'brassroot', 'highland_skarn', 'ghostpitch', 'embercrown', 'black_shale'))
 SOUNDS_SHA1 = '40a4222b7ada165fa98cb9215129aeb8d9b6b379'
 SHADER_SHA256 = {
     'json': 'd4ea27980006208a198c7f181e25aab6d6abeea49518c8ddbd5fac2edc80d515',

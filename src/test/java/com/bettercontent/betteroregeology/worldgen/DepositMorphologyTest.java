@@ -1,6 +1,7 @@
 package com.bettercontent.betteroregeology.worldgen;
 
 import com.mojang.serialization.JsonOps;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -70,13 +72,35 @@ final class DepositMorphologyTest {
     @Test void familyShapesRetainTheirGeologicalAxes() {
         Set<BlockPos> coal = sample(DepositMorphology.BROKEN_STRATIFORM_SEAM, 0, 56);
         Set<BlockPos> tin = sample(DepositMorphology.STEEP_QUARTZ_LODE, 0, 30);
-        Set<BlockPos> hot = sample(DepositMorphology.BRECCIA_PIPE_WITH_RADIAL_DIKES, 0, 40);
+        Set<BlockPos> ghostpitch = sample(DepositMorphology.BRECCIA_PIPE_WITH_RADIAL_DIKES, 0, 40);
         Set<BlockPos> shale = sample(DepositMorphology.LAMINATED_SHALE_STRINGERS, 1, 30);
         assertTrue(horizontalSpan(coal) >= 2 * span(coal, 'y'), "coal should read as strata");
         assertTrue(span(tin, 'y') >= 8, "tin should climb as a steep lode");
-        assertTrue(span(hot, 'y') >= 8, "hotstone should retain a pipe axis");
+        assertTrue(span(ghostpitch, 'y') >= 8, "Ghostpitch should retain a pipe axis");
         assertTrue(span(shale, 'y') >= 8, "slaty shale should retain steep cleavage");
         assertNotEquals(coal, shale, "black shale must not duplicate a coal seam");
+    }
+
+    @Test void embercrownFormsThinSeparateStrandLensesAtItsNaturalBudget() {
+        var morphology = DepositMorphology.SHORELINE_STRAND_LENSES;
+        for (int type = 0; type < 4; type++) {
+            for (int budget : new int[]{12, 16, 18, 20}) {
+                Set<BlockPos> strands = sample(morphology, type, budget);
+                assertTrue(span(strands, 'y') <= 3 && horizontalSpan(strands) >= 2 * span(strands, 'y'),
+                        "Embercrown should remain shallow across all natural budgets");
+                Set<BlockPos> separate = new HashSet<>(strands);
+                separate.remove(BlockPos.ZERO);
+                var pending = new ArrayDeque<>(List.of(BlockPos.ZERO));
+                while (!pending.isEmpty()) {
+                    BlockPos cell = pending.remove();
+                    for (Direction direction : Direction.values()) {
+                        BlockPos neighbor = cell.relative(direction);
+                        if (separate.remove(neighbor)) pending.add(neighbor);
+                    }
+                }
+                assertTrue(!separate.isEmpty(), "Embercrown should retain a separate satellite lens at " + type + "/" + budget);
+            }
+        }
     }
 
     @Test void neighboringOccurrencesShareProvinceScaleStructuralStrike() {

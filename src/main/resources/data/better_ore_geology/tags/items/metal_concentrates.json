@@ -15,6 +15,8 @@
     "better_ore_geology:cobalt_concentrate",
     "better_ore_geology:osmium_concentrate",
     "better_ore_geology:uranium_concentrate",
-    "better_ore_geology:thorium_concentrate"
+    "better_ore_geology:thorium_concentrate",
+    "better_ore_geology:tungsten_concentrate",
+    "better_ore_geology:molybdenum_concentrate"
   ]
 }

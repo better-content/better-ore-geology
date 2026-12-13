@@ -1,0 +1,9 @@
+{
+  "filter": "ore:embercrown",
+  "tags": [
+    "minecraft:blocks/mineable/pickaxe",
+    "better_ore_geology:blocks/deposit_ore_blocks/embercrown",
+    "better_ore_geology:blocks/deposit_ore_blocks",
+    "better_ore_geology:blocks/radioactive_forms/thorium/hosted_ore_blocks"
+  ]
+}

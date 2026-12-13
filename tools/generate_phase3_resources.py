@@ -23,7 +23,7 @@ ASSETS = RES / "assets/better_ore_geology"
 DATA = RES / "data/better_ore_geology"
 FAMILIES = [
     "coal_measures", "ironstone", "copper_bloom", "tin_quartz", "brassroot",
-    "evaporite_beds", "hotstone", "black_shale",
+    "highland_skarn", "ghostpitch", "embercrown", "black_shale",
 ]
 
 MATERIALS = {
@@ -47,13 +47,12 @@ MATERIALS = {
     "emerald": ("gem", "minecraft:emerald", "better_ore_geology:emerald_chip", None),
     "amethyst": ("gem", "minecraft:amethyst_shard", "better_ore_geology:amethyst_chip", None),
     "uranium": ("metal", None, "alexscaves:uranium_shard", "forge:molten_uranium"),
-    "thorium": ("metal", None, None, "forge:molten_thorium"),
+    "thorium": ("metal", None, None, "better_ore_geology:molten_thorium"),
+    "tungsten": ("metal", None, None, None),
+    "molybdenum": ("metal", None, None, "better_ore_geology:molten_molybdenum"),
     "redstone": ("bulk", "minecraft:redstone", None, None),
     "lapis": ("bulk", "minecraft:lapis_lazuli", None, None),
     "soul_sand": ("bulk", "minecraft:soul_sand", None, None),
-    "rock_salt": ("bulk", "better_ore_geology:rock_salt", None, None),
-    "sodium_chloride": ("bulk", None, None, None),
-    "saltpeter": ("bulk", "bloodmagic:saltpeter", None, None),
     "vanadium": ("element", None, None, None),
 }
 
@@ -68,8 +67,12 @@ TECHNICAL_ASSAYS = {
     "copper_bloom": ("copper", [("sulfur", "major"), ("iron", "minor"), ("gold", "precious")]),
     "tin_quartz": ("tin", [("quartz", "major"), ("aluminum", "minor"), ("amethyst", "major"), ("lapis", "major"), ("emerald", "minor")]),
     "brassroot": ("zinc", [("lead", "minor"), ("cadmium", "trace"), ("silver", "precious")]),
-    "evaporite_beds": ("rock_salt", [("sodium_chloride", "major"), ("saltpeter", "minor")]),
-    "hotstone": ("uranium", [("thorium", "minor"), ("lead", "minor"), ("titanium", "major"), ("nickel", "minor"), ("cobalt", "trace"), ("iron", "minor"), ("osmium", "minor"), ("sulfur", "major")]),
+    "highland_skarn": ("tungsten", [("molybdenum", "minor")]),
+    "ghostpitch": ("uranium", []),
+    "embercrown": ("thorium", [
+        ("lead", "minor"), ("titanium", "major"), ("nickel", "minor"), ("cobalt", "trace"),
+        ("iron", "minor"), ("osmium", "minor"), ("sulfur", "major"),
+    ]),
     "black_shale": ("redstone", [("copper", "major"), ("iron", "minor"), ("soul_sand", "major"), ("sulfur", "minor"), ("vanadium", "trace"), ("gold", "precious")]),
 }
 
@@ -79,15 +82,18 @@ ARS_ESSENCES = {
     "copper_bloom": "ars_nouveau:manipulation_essence",
     "tin_quartz": "ars_nouveau:manipulation_essence",
     "brassroot": "ars_nouveau:air_essence",
-    "evaporite_beds": "ars_nouveau:water_essence",
-    "hotstone": "ars_nouveau:fire_essence",
+    "highland_skarn": "ars_nouveau:earth_essence",
+    "ghostpitch": "ars_nouveau:fire_essence",
+    "embercrown": "ars_nouveau:fire_essence",
     "black_shale": "ars_nouveau:abjuration_essence",
 }
 
 HEAT = {"copper": 500, "tin": 700, "zinc": 700}
 CONCENTRATE_MATERIALS = tuple(material for material, values in MATERIALS.items() if values[0] == "metal")
+OWNED_MOLTEN_MATERIALS = ("titanium", "thorium", "molybdenum")
+RADIOACTIVE_FAMILIES = {"ghostpitch": "uranium", "embercrown": "thorium"}
 # These chemical coproducts have no matching non-ChemLib item provider.
-RETIRED_COPRODUCTS = {"sodium_chloride", "vanadium"}
+RETIRED_COPRODUCTS = {"vanadium"}
 
 
 def canonical_output(material: str, units: int = 1, chance: float | None = None) -> dict:
@@ -275,7 +281,7 @@ def main() -> None:
 
     # Fluid rendering is provided by IClientFluidTypeExtensions, but Minecraft
     # still resolves a blockstate and particle model for each liquid level.
-    for material in ("titanium", "thorium"):
+    for material in OWNED_MOLTEN_MATERIALS:
         block = f"molten_{material}"
         write(ASSETS / f"blockstates/{block}.json", {
             "variants": {"": {"model": f"{NS}:block/{block}"}},
@@ -286,8 +292,7 @@ def main() -> None:
     for key in list(lang):
         if any(token in key for token in ("ore_chunk_", "small_ore_chunk_", "crushed_", "rinsed_", "_concentrate", "_grinding_ball", "_chip")):
             del lang[key]
-        elif key.startswith(f"block.{NS}.") and not any(
-                preserved in key for preserved in ("oil_seep", "molten_titanium", "molten_thorium")):
+        elif key.startswith(f"block.{NS}.") and key != f"block.{NS}.oil_seep":
             del lang[key]
 
     item_models = ASSETS / "models/item"
@@ -296,14 +301,13 @@ def main() -> None:
         for path in item_models.glob(pattern): path.unlink()
     # Curated chunk, small-chunk, crushed-feed, and concentrate sprites are reduced
     # from committed high-resolution masters and must never be replaced here.
-    for pattern in ("*_grinding_ball.png", "diamond_concentrate.png"):
-        for path in item_textures.glob(pattern): path.unlink()
 
     recipes = DATA / "recipes"
     for directory in (
             recipes / "crafting/small_chunks", recipes / "crafting/ore_reassembly",
             recipes / "crafting/immediate", recipes / "compat/create/crushing",
             recipes / "compat/create/milling/ore_chunks", recipes / "compat/create/separation",
+            recipes / "compat/kaleidoscope_cookery/millstone",
             recipes / "compat/create/grinding_balls", recipes / "compat/create/rinsing",
             recipes / "compat/createsifter/sifting",
             recipes / "compat/pneumaticcraft/separation", recipes / "compat/bloodmagic/separation",
@@ -354,8 +358,7 @@ def main() -> None:
                 (rinsed, "rinsed", "Rinsed")):
             texture = crushed if suffix == "rinsed" else item
             write(item_models / f"{item}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{texture}"}})
-            if suffix != "rinsed":
-                require_curated_item_texture(item_textures, item)
+            require_curated_item_texture(item_textures, texture)
             material = definition['display_name'].removesuffix(' Deposit')
             lang[f"item.{NS}.{item}"] = f"{label} {material}"
         sample = f"surface_sample_{family}"
@@ -399,9 +402,14 @@ def main() -> None:
             write(recipes / f"compat/create/crushing/{block}.json", {"type": "create:crushing", "conditions": [{"type": "forge:mod_loaded", "modid": "create"}], "ingredients": [{"type": "forge:nbt", "item": f"{NS}:{block}"}], "processingTime": 250, "results": [{"item": f"{NS}:{chunk}"}, {"item": host}]})
             write(recipes / f"crafting/ore_reassembly/{block}.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{NS}:{chunk}"}, {"item": host}], "result": {"item": f"{NS}:{block}"}})
         write(DATA / f"tags/blocks/deposit_ore_blocks/{family}.json", {"replace": False, "values": hosted})
+        ev_tags = ["minecraft:blocks/mineable/pickaxe", f"{NS}:blocks/deposit_ore_blocks/{family}",
+                   f"{NS}:blocks/deposit_ore_blocks"]
+        if family in RADIOACTIVE_FAMILIES:
+            element = RADIOACTIVE_FAMILIES[family]
+            ev_tags.append(f"{NS}:blocks/radioactive_forms/{element}/hosted_ore_blocks")
         write(ev_modifiers / f"{family}.json5", {
             "filter": f"ore:{family}",
-            "tags": ["minecraft:blocks/mineable/pickaxe", f"better_ore_geology:blocks/deposit_ore_blocks/{family}", "better_ore_geology:blocks/deposit_ore_blocks"],
+            "tags": ev_tags,
         })
 
         primary, coproducts = TECHNICAL_ASSAYS[family]
@@ -441,6 +449,13 @@ def main() -> None:
             }
         if family == "black_shale":
             processing["routes"]["waterlogged_zinc"]["grades"]["trace"] = .025
+        if family == "highland_skarn":
+            for mesh in ("zinc", "brass"):
+                processing["routes"][f"waterlogged_{mesh}"]["grades"] = {}
+            processing["routes"]["waterlogged_andesite"] = {
+                "input_count": 1, "output": canonical_output("molybdenum"),
+            }
+            processing["routes"]["tech"]["coproducts"][0]["guaranteed_count"] = 1
         write(processing_dir / f"{family}.json", processing)
 
         write(recipes / f"compat/create/rinsing/{family}.json", {
@@ -459,12 +474,14 @@ def main() -> None:
             write(family_sifting / f"{mesh}_dry.json",
                   sifting_recipe(feed_id, mesh, [canonical_output(primary)], False))
             wet_results = [canonical_output(primary)]
-            if mesh == "zinc":
+            if family == "highland_skarn" and mesh == "andesite":
+                wet_results = [processing["routes"]["waterlogged_andesite"]["output"]]
+            elif family != "highland_skarn" and mesh == "zinc":
                 wet_results += [canonical_output(material, chance=GRADE[grade] / 8)
                                 for material, grade in coproducts
                                 if material not in RETIRED_COPRODUCTS
                                 and (grade in ("major", "minor") or family == "black_shale" and grade == "trace")]
-            elif mesh == "brass":
+            elif family != "highland_skarn" and mesh == "brass":
                 wet_results += [canonical_output(material, chance=GRADE[grade] / 4)
                                 for material, grade in coproducts if material not in RETIRED_COPRODUCTS]
             write(family_sifting / f"{mesh}_wet.json",
@@ -563,6 +580,12 @@ def main() -> None:
             temperature = HEAT.get(primary, 950)
             condition = [{"type": "forge:mod_loaded", "modid": "tconstruct"}]
             write(recipes / f"compat/tconstruct/melting/{family}_chunk.json", {"type": "tconstruct:melting", "conditions": condition, "ingredient": {"item": f"{NS}:{chunk}"}, "result": fluid_result, "temperature": temperature, "time": 120})
+            if family in ("brassroot", "copper_bloom", "ghostpitch", "embercrown", "ironstone", "tin_quartz"):
+                write(recipes / f"compat/tconstruct/melting/{family}_small_chunk.json", {
+                    "type": "tconstruct:melting", "conditions": condition,
+                    "ingredient": {"item": f"{NS}:{small}"}, "result": {**fluid_result, "amount": 4},
+                    "temperature": temperature, "time": 14,
+                })
 
     write(DATA / "loot_tables/blocks/oil_seep.json", {
         "type": "minecraft:block",
@@ -609,8 +632,7 @@ def main() -> None:
             temperature = HEAT.get(material, 950)
             write(recipes / f"compat/tconstruct/melting/concentrate_{material}.json", {"type": "tconstruct:melting", "conditions": [{"type": "forge:mod_loaded", "modid": "tconstruct"}], "ingredient": {"item": f"{NS}:{item}"}, "result": result, "temperature": temperature, "time": 120})
 
-    # Retain titanium/thorium melting and fluid tags, but there is no registered
-    # castable ingot or nugget for either material without ChemLib.
+    # Owned molten reagents intentionally have no castable ingot or nugget.
 
     for index, (gem, output) in enumerate((("diamond", "minecraft:diamond"), ("emerald", "minecraft:emerald"), ("amethyst", "minecraft:amethyst_shard"))):
         item = f"{gem}_chip"
@@ -619,34 +641,18 @@ def main() -> None:
         lang[f"item.{NS}.{item}"] = f"{gem.title()} Chip"
         write(recipes / f"crafting/gem_chips/{gem}_assemble.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{NS}:{item}"}] * 9, "result": {"item": output}})
 
-    # Rock salt remains the canonical bulk item; separation, not crafting, exposes it.
-    write(item_models / "rock_salt.json", {
-        "parent": "minecraft:item/generated",
-        "textures": {"layer0": f"{NS}:item/rock_salt_concentrate"},
-    })
-    lang[f"item.{NS}.rock_salt"] = "Rock Salt"
-    write(item_models / "rock_salt.json", {
-        "parent": "minecraft:item/generated",
-        "textures": {"layer0": f"{NS}:item/rock_salt_concentrate"},
-    })
-    lang[f"item.{NS}.rock_salt"] = "Rock Salt"
-    write(recipes / "crafting/immediate/hotstone_magma.json", {
+    write(recipes / "crafting/immediate/embercrown_magma.json", {
         "type": "minecraft:crafting_shaped",
         "pattern": ["HH", "HH"],
-        "key": {"H": {"item": f"{NS}:ore_chunk_hotstone"}},
+        "key": {"H": {"item": f"{NS}:ore_chunk_embercrown"}},
         "result": {"item": "minecraft:magma_block"},
     })
-    for namespace, path in (("forge", "salt"), ("forge", "salts"), ("c", "salts"), ("c", "foods/salt")):
-        write(RES / f"data/{namespace}/tags/items/{path}.json", {
-            "replace": False,
-            "values": [f"{NS}:rock_salt"],
-        })
     write(RES / "data/minecraft/tags/blocks/soul_fire_base_blocks.json", {
         "replace": False,
         "values": [f"{NS}:black_shale", f"{NS}:deepslate_black_shale"],
     })
 
-    for index, material in enumerate(("titanium", "thorium")):
+    for material in OWNED_MOLTEN_MATERIALS:
         bucket = f"molten_{material}_bucket"
         write(item_models / f"{bucket}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{bucket}"}})
         require_curated_item_texture(item_textures, bucket)
@@ -669,7 +675,7 @@ def main() -> None:
     if all_hosted_item_tag.exists(): all_hosted_item_tag.unlink()
 
     # Cross-mod radiation rules consume these stable categories without knowing block layouts.
-    for element, family in (("uranium", "hotstone"), ("thorium", "hotstone")):
+    for family, element in RADIOACTIVE_FAMILIES.items():
         write(DATA / f"tags/items/radioactive_forms/{element}/small_chunks.json", {"replace": False, "values": [f"{NS}:small_ore_chunk_{family}"]})
         write(DATA / f"tags/items/radioactive_forms/{element}/full_chunks.json", {"replace": False, "values": [f"{NS}:ore_chunk_{family}"]})
         write(DATA / f"tags/items/radioactive_forms/{element}/crushed_feed.json", {"replace": False, "values": [f"{NS}:crushed_{family}"]})

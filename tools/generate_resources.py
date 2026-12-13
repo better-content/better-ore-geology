@@ -445,7 +445,7 @@ def generate_surface_sample_texture(path: Path, palette: list[str], pattern: lis
     write_rgba_png(path, [[colors[int(index)] for index in row] for row in pattern])
 
 
-def generate_surface_samples(*, art_only: bool = False) -> None:
+def generate_surface_samples(*, art_only: bool = False, model_families: tuple[str, ...] = ()) -> None:
     ore_dir = RESOURCES / "data" / "better_ore_geology" / "better_ore_geology"
     blockstate_dir = RESOURCES / "assets" / "better_ore_geology" / "blockstates"
     block_model_dir = RESOURCES / "assets" / "better_ore_geology" / "models" / "block"
@@ -460,8 +460,12 @@ def generate_surface_samples(*, art_only: bool = False) -> None:
     for definition_path in sorted(ore_dir.glob("*.json")):
         definition = json.loads(definition_path.read_text(encoding="utf-8"))
         family = definition["id"]
+        if model_families and family not in model_families:
+            continue
         sample_id = f"surface_sample_{family}"
-        shutil.copyfile(selected / f'{sample_id}.png', block_texture_dir / f'{sample_id}.png')
+        # These reviewed tiles are emitted alongside the other ore art by ore_body_art.py.
+        if not model_families and family not in ("black_shale", "highland_skarn", "ghostpitch", "embercrown"):
+            shutil.copyfile(selected / f'{sample_id}.png', block_texture_dir / f'{sample_id}.png')
         definitions.append((
             sample_id, definition["display_name"].removesuffix(" Deposit"), f"better_ore_geology:block/{sample_id}",
         ))
@@ -475,29 +479,27 @@ def generate_surface_samples(*, art_only: bool = False) -> None:
                 write_json(model_path, model)
         return
 
-    definitions.append(("oil_seep", "Oil Seep", f"better_ore_geology:block/{OIL_SHALE_TEXTURE}"))
-    shutil.copyfile(selected / f'{OIL_SHALE_TEXTURE}.png', block_texture_dir / f'{OIL_SHALE_TEXTURE}.png')
+    if model_families:
+        missing = set(model_families) - {sample.removeprefix("surface_sample_") for sample, _, _ in definitions}
+        if missing:
+            raise ValueError(f"unknown surface sample families: {sorted(missing)}")
+    else:
+        definitions.append(("oil_seep", "Oil Seep", f"better_ore_geology:block/{OIL_SHALE_TEXTURE}"))
+        shutil.copyfile(selected / f'{OIL_SHALE_TEXTURE}.png', block_texture_dir / f'{OIL_SHALE_TEXTURE}.png')
 
-    for path in blockstate_dir.glob("crushed_*.json"):
-        path.unlink()
-    for path in loot_dir.glob("crushed_*.json"):
-        path.unlink()
-    for path in block_model_dir.glob("crushed_*_[0-4].json"):
-        path.unlink()
-    for path in block_model_dir.glob("surface_sample_[0-4].json"):
-        path.unlink()
-    for path in blockstate_dir.glob("surface_sample_*.json"):
-        path.unlink()
-    for path in loot_dir.glob("surface_sample_*.json"):
-        path.unlink()
-    for path in block_model_dir.glob("surface_sample_*_[0-4].json"):
-        path.unlink()
-    for path in item_model_dir.glob("surface_sample_*.json"):
-        path.unlink()
+        for directory, patterns in (
+            (blockstate_dir, ("crushed_*.json", "surface_sample_*.json")),
+            (loot_dir, ("crushed_*.json", "surface_sample_*.json")),
+            (block_model_dir, ("crushed_*_[0-4].json", "surface_sample_[0-4].json", "surface_sample_*_[0-4].json")),
+            (item_model_dir, ("surface_sample_*.json",)),
+        ):
+            for pattern in patterns:
+                for path in directory.glob(pattern):
+                    path.unlink()
 
-    for key in list(lang):
-        if key.startswith("block.better_ore_geology.crushed_") or key.startswith("block.better_ore_geology.surface_sample_"):
-            del lang[key]
+        for key in list(lang):
+            if key.startswith(("block.better_ore_geology.crushed_", "block.better_ore_geology.surface_sample_")):
+                del lang[key]
 
     geometry_signatures = set()
     for block_id, display_name, texture in definitions:
@@ -570,7 +572,7 @@ def generate_surface_samples(*, art_only: bool = False) -> None:
             raise RuntimeError(f"surface sample geometry is not unique: {block_id}")
         geometry_signatures.add(signature)
 
-    write_json(lang_path, lang)
+    write_json(lang_path, dict(sorted(lang.items())))
 
 
 def main() -> None:
@@ -802,11 +804,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--surface-samples-only", action="store_true")
+    mode.add_argument("--surface-sample-models-only", nargs="+", metavar="FAMILY")
     mode.add_argument("--surface-sample-art-only", action="store_true")
     mode.add_argument("--ore-chunks-only", action="store_true")
     arguments = parser.parse_args()
     if arguments.surface_samples_only or arguments.surface_sample_art_only:
         generate_surface_samples(art_only=arguments.surface_sample_art_only)
+    elif arguments.surface_sample_models_only:
+        generate_surface_samples(model_families=tuple(arguments.surface_sample_models_only))
     elif arguments.ore_chunks_only:
         generate_ore_chunks()
     else:

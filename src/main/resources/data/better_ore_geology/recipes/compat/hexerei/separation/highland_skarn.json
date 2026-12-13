@@ -1,0 +1,47 @@
+{
+  "type": "hexerei:mixingcauldron",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "hexerei"
+    }
+  ],
+  "liquid": {
+    "fluid": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "better_ore_geology:crushed_highland_skarn"
+    },
+    {
+      "item": "better_ore_geology:crushed_highland_skarn"
+    },
+    {
+      "item": "better_ore_geology:crushed_highland_skarn"
+    },
+    {
+      "item": "better_ore_geology:crushed_highland_skarn"
+    },
+    {
+      "item": "hexerei:selenite_shard"
+    },
+    {
+      "item": "hexerei:selenite_shard"
+    },
+    {
+      "item": "hexerei:selenite_shard"
+    },
+    {
+      "item": "hexerei:selenite_shard"
+    }
+  ],
+  "output": {
+    "item": "better_ore_geology:tungsten_concentrate",
+    "count": 4
+  },
+  "liquidOutput": {
+    "fluid": "minecraft:water"
+  },
+  "fluidLevelsConsumed": 250,
+  "heatRequirement": "heated"
+}

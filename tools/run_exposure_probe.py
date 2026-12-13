@@ -19,7 +19,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT / 'run-exposure'
 FAMILIES = ('coal_measures', 'ironstone', 'copper_bloom', 'tin_quartz', 'brassroot',
-            'evaporite_beds', 'hotstone', 'black_shale')
+            'highland_skarn', 'ghostpitch', 'embercrown', 'black_shale')
 FAMILY = 'copper_bloom'
 
 

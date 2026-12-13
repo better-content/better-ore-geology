@@ -1,6 +1,6 @@
 package com.bettercontent.betteroregeology.salience;
 
-/** Five cue identities shared by eight distinct geological deposits. Badge slots reuse the existing strip. */
+/** Five cue identities shared by nine distinct geological deposits. Badge slots reuse the existing strip. */
 public enum SalienceAspect {
     POWER(0, "✦", 0xFF4055, "impact"),
     MOTION(3, "➜", 0xE0B01F, "mobility"),

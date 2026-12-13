@@ -13,7 +13,7 @@ final class DirectRawMetalRouteTest {
                 DirectRawMetalRoute.outputId("minecraft:raw_iron"));
         assertEquals("better_ore_geology:small_ore_chunk_copper_bloom",
                 DirectRawMetalRoute.outputId("minecraft:raw_copper"));
-        assertEquals("better_ore_geology:gold_concentrate",
+        assertEquals("minecraft:gold_nugget",
                 DirectRawMetalRoute.outputId("minecraft:raw_gold"));
         assertEquals("minecraft:iron_block", DirectRawMetalRoute.outputId("minecraft:raw_iron_block"));
         assertEquals("minecraft:copper_block", DirectRawMetalRoute.outputId("minecraft:raw_copper_block"));
