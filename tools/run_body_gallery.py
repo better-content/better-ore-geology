@@ -64,10 +64,6 @@ def boot(round):
                     send(f'forceload add {x-16} {z-16} {x+15} {z+15}');
                     # fill occurs on the server thread, after the forceload tickets go full.
                     time.sleep(.5)
-                    if family in {'ghostpitch','embercrown'}:
-                        surface='plains' if family=='ghostpitch' else 'stony_shore'
-                        send(f'fill {x-16} 480 {z-16} {x+15} 480 {z+15} minecraft:stone');wait('Successfully filled',25)
-                        send(f'fillbiome {x-16} 480 {z-16} {x+15} 480 {z+15} minecraft:{surface}');wait('Biome',25)
                     hosts={'ghostpitch':[(-16,'andesite'),(0,'deepslate')],
                            'embercrown':[(-16,'sandstone'),(0,'stone')]}.get(family,[(-16,'andesite'),(0,'stone')])
                     for dx,rock in hosts:

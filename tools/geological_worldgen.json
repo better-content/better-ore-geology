@@ -127,7 +127,6 @@
     "home_budget": 16,
     "home_spread": 4,
     "home_rarity": 2,
-    "biomes": "#better_ore_geology:embercrown_shores",
     "targets": [
       {
         "tag": "minecraft:stone_ore_replaceables",

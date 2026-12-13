@@ -1,6 +1,6 @@
 """Read a stopped four-mod test world's Forge registry and actual block-state arrays.
 Usage: python check_subwild_chunks.py PATH/TO/world (requires nbtlib, numpy).
-Counts below Y=48 plus Embercrown's shore sections. Exposure counts exclude section boundary faces.
+Counts below Y=48 plus Embercrown's shallow sections. Exposure counts exclude section boundary faces.
 """
 from collections import Counter
 from pathlib import Path

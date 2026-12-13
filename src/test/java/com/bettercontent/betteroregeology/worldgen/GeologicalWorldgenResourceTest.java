@@ -98,11 +98,8 @@ final class GeologicalWorldgenResourceTest {
         var modifier = read(DATA.resolve("forge/biome_modifier/add_embercrown_home.json"));
         assertEquals("better_ore_geology:embercrown_home", modifier.get("features").getAsString());
         assertEquals("underground_ores", modifier.get("step").getAsString());
-        var shores = read(DATA.resolve("tags/worldgen/biome/embercrown_shores.json")).getAsJsonArray("values");
-        assertEquals("#minecraft:is_beach", shores.get(0).getAsString());
-        assertEquals("#forge:is_beach", shores.get(1).getAsJsonObject().get("id").getAsString());
-        assertFalse(shores.get(1).getAsJsonObject().get("required").getAsBoolean());
-        assertEquals("minecraft:stony_shore", shores.get(2).getAsString());
+        assertEquals("#minecraft:is_overworld", modifier.get("biomes").getAsString());
+        assertFalse(Files.exists(DATA.resolve("tags/worldgen/biome/embercrown_shores.json")));
     }
 
     @Test void highlandSkarnHasExactlyOneRareBoundedMountainProfile() throws IOException {
@@ -144,8 +141,6 @@ final class GeologicalWorldgenResourceTest {
                     assertEquals("#better_ore_geology:fallout_wasteland", biomes);
                 } else if (name.equals("add_highland_skarn_home.json")) {
                     assertEquals("#minecraft:is_mountain", biomes);
-                } else if (name.equals("add_embercrown_home.json")) {
-                    assertEquals("#better_ore_geology:embercrown_shores", biomes);
                 } else if (name.equals("add_twilight_gold_home.json")
                         || name.equals("add_twilight_gold_echo.json")
                         || name.equals("add_tin_quartz_twilight.json")

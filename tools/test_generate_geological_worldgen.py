@@ -30,6 +30,7 @@ class GeologicalWorldgenGeneratorTest(unittest.TestCase):
             retired = (
                 configured / "hotstone.json", placed / "hotstone_home.json", placed / "hotstone_echo.json",
                 modifiers / "add_hotstone_home.json", modifiers / "add_hotstone_echo.json",
+                data / "tags/worldgen/biome/embercrown_shores.json",
             )
             for path in retired:
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,8 +49,9 @@ class GeologicalWorldgenGeneratorTest(unittest.TestCase):
                              {path for directory in (configured, placed, modifiers)
                               for path in directory.glob("*embercrown*.json")})
             self.assertFalse(any(data.rglob("*ghostpitch*.json")))
-            for path in (data / "tags/worldgen/biome/embercrown_shores.json",
-                         data / "tags/blocks/embercrown_sediments.json"):
+            modifier = modifiers / "add_embercrown_home.json"
+            self.assertEqual("#minecraft:is_overworld", json.loads(modifier.read_text())["biomes"])
+            for path in (modifier, data / "tags/blocks/embercrown_sediments.json"):
                 self.assertEqual(path.read_bytes(), (GENERATOR.DATA / path.relative_to(data)).read_bytes())
 
     def test_optional_biome_boundary_regeneration_preserves_selectors_and_membership(self):

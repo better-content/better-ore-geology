@@ -65,10 +65,6 @@ final class OptionalDataContractTest {
                     assertTrue(value.isJsonObject(), path + ": missing optional flag on " + id);
                     assertFalse(value.getAsJsonObject().get("required").getAsBoolean(), path + ": required " + id);
                     optionalDomains.add(domain);
-                } else if (path.equals(DATA.resolve("tags/worldgen/biome/embercrown_shores.json"))
-                        && id.equals("#forge:is_beach")) {
-                    assertFalse(value.getAsJsonObject().get("required").getAsBoolean(),
-                            "the supplemental Forge shoreline tag may be absent");
                 } else {
                     assertTrue(value.isJsonPrimitive() || !value.getAsJsonObject().has("required")
                             || value.getAsJsonObject().get("required").getAsBoolean(),

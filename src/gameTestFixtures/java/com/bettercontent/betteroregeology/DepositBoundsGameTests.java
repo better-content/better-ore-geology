@@ -37,12 +37,8 @@ public final class DepositBoundsGameTests {
     private static final DepositMorphology PIPE = DepositMorphology.BRECCIA_PIPE_WITH_RADIAL_DIKES;
 
     @GameTest(templateNamespace = "better_ore_geology", template = "sample", timeoutTicks = 40)
-    public static void ghostpitchClipsAtInclusiveCeilingAndUsesInlandSurface(GameTestHelper helper) {
-        var region = region(helper.getLevel(), Biomes.OCEAN, x -> switch (x) {
-            case -1 -> Biomes.BEACH;
-            case 1 -> Biomes.RIVER;
-            default -> Biomes.PLAINS;
-        });
+    public static void ghostpitchCrossesBiomeBoundariesAndClipsAtInclusiveCeiling(GameTestHelper helper) {
+        var region = region(helper.getLevel(), Biomes.PLAINS, x -> x == 0 ? Biomes.OCEAN : Biomes.RIVER);
         var origin = new BlockPos(15, -72, 8);
         var context = context(region, origin, 1200);
         var deepslate = Blocks.DEEPSLATE.defaultBlockState();
@@ -52,32 +48,33 @@ public final class DepositBoundsGameTests {
         helper.assertTrue(cells.stream().anyMatch(pos -> pos.getY() == -64 && pos.getX() < 16)
                         && cells.stream().anyMatch(pos -> pos.getY() > -64 && pos.getX() < 16)
                         && cells.stream().anyMatch(pos -> pos.getY() <= -64 && pos.getX() >= 16),
-                "Ghostpitch fixture must cross both the ceiling and the coast");
+                "Ghostpitch fixture must cross both the ceiling and the ocean/river boundary");
         seed(region, cells, deepslate);
-        for (var rejected : List.of(origin.above(), origin.below(49), origin.offset(16, 0, 0),
-                origin.offset(-16, 0, 0), origin.offset(64, 0, 0))) {
+        for (var rejected : List.of(origin.above(), origin.below(49), origin.offset(64, 0, 0))) {
             helper.assertTrue(place(region, context(region, rejected, 1200), "ghostpitch").candidates() == 0,
                     "Ghostpitch must reject invalid centers " + rejected);
         }
-        var ocean = region(helper.getLevel(), Biomes.PLAINS, x -> Biomes.OCEAN);
-        helper.assertTrue(place(ocean, context, "ghostpitch").candidates() == 0, "Ocean surface must reject Ghostpitch");
+        var beach = region(helper.getLevel(), Biomes.OCEAN, x -> Biomes.BEACH);
+        seed(beach, cells, deepslate);
+        helper.assertTrue(place(beach, context, "ghostpitch").changed() > 0,
+                "Beach surface must allow Ghostpitch");
         var echo = new DepositSampleContext(context.worldSeed(), origin, 0, 1200, DepositClass.ECHO);
         helper.assertTrue(place(region, echo, "ghostpitch").candidates() == 0, "Ghostpitch must reject echo bodies");
 
         var result = place(region, context, "ghostpitch");
-        long expected = cells.stream().filter(pos -> pos.getY() <= -64 && pos.getX() < 16).count();
+        long expected = cells.stream().filter(pos -> pos.getY() <= -64).count();
         helper.assertTrue(result.changed() == expected, "Ghostpitch must return exactly the number of actual writes");
         for (var pos : cells) {
-            helper.assertTrue(region.getBlockState(pos).is(pos.getY() <= -64 && pos.getX() < 16 ? ore : Blocks.DEEPSLATE),
+            helper.assertTrue(region.getBlockState(pos).is(pos.getY() <= -64 ? ore : Blocks.DEEPSLATE),
                     "unexpected Ghostpitch boundary result at " + pos);
         }
         helper.succeed();
     }
 
     @GameTest(templateNamespace = "better_ore_geology", template = "sample", timeoutTicks = 40)
-    public static void embercrownUsesShoreSedimentsAndClipsItsBody(GameTestHelper helper) {
+    public static void embercrownUsesInlandSedimentsAndClipsItsBody(GameTestHelper helper) {
         var level = helper.getLevel();
-        var region = region(level, Biomes.PLAINS, x -> x == 0 ? Biomes.STONY_SHORE : Biomes.PLAINS);
+        var region = region(level, Biomes.PLAINS, x -> x == 0 ? Biomes.PLAINS : Biomes.STONY_SHORE);
         var ore = ModBlocks.getBlock("embercrown", "stone").get();
         var gravel = Blocks.GRAVEL.defaultBlockState();
         // Use a tall test body to cross both boundaries around the shallow strand's center band.
@@ -85,14 +82,14 @@ public final class DepositBoundsGameTests {
             var origin = new BlockPos(15, centerY, 8);
             var context = context(region, origin, 600);
             var cells = PIPE.sample(context).stream().map(origin::offset).toList();
-            helper.assertTrue(cells.stream().anyMatch(pos -> pos.getX() >= 16)
+            helper.assertTrue(cells.stream().anyMatch(pos -> pos.getX() >= 16 && embercrownCell(pos))
                             && cells.stream().anyMatch(pos -> pos.getX() < 16 && (pos.getY() < 48 || pos.getY() > 68))
                             && cells.stream().anyMatch(pos -> pos.getX() < 16 && pos.getY() == (centerY == 52 ? 48 : 68)),
                     "Embercrown fixture must cross both shore and altitude boundaries");
             seed(region, cells, gravel);
             var result = place(region, context, "embercrown");
             long expected = cells.stream().filter(DepositBoundsGameTests::embercrownCell).count();
-            helper.assertTrue(result.changed() == expected, "Embercrown must clip the actual body to shore and altitude");
+            helper.assertTrue(result.changed() == expected, "Embercrown must clip to altitude, not the shore");
             for (var pos : cells) {
                 helper.assertTrue(region.getBlockState(pos).is(embercrownCell(pos) ? ore : Blocks.GRAVEL),
                         "unexpected Embercrown boundary result at " + pos);
@@ -108,9 +105,9 @@ public final class DepositBoundsGameTests {
         seed(region, sample, Blocks.SAND.defaultBlockState());
         var generator = level.getChunkSource().getGenerator();
         helper.assertTrue(configured.place(region, generator, RandomSource.create(823), origin),
-                "Embercrown configured feature must place on sand at a stony-shore center");
+                "Embercrown configured feature must place on sand in plains");
         helper.assertTrue(region.getBlockState(origin).is(ore), "Sand must yield the canonical Embercrown ore");
-        for (var rejected : List.of(new BlockPos(8, 51, 8), new BlockPos(8, 65, 8), new BlockPos(24, 58, 8))) {
+        for (var rejected : List.of(new BlockPos(8, 51, 8), new BlockPos(8, 65, 8), new BlockPos(64, 58, 8))) {
             helper.assertTrue(!configured.place(region, generator, RandomSource.create(823), rejected),
                     "Embercrown configured feature must reject invalid center " + rejected);
         }
@@ -123,7 +120,7 @@ public final class DepositBoundsGameTests {
     }
 
     private static boolean embercrownCell(BlockPos pos) {
-        return pos.getX() < 16 && pos.getY() >= 48 && pos.getY() <= 68;
+        return pos.getY() >= 48 && pos.getY() <= 68;
     }
 
     private static DepositSampleContext context(WorldGenRegion region, BlockPos origin, int budget) {

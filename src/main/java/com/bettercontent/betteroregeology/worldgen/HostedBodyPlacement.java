@@ -5,7 +5,6 @@ import com.bettercontent.betteroregeology.compat.ExcavatedVariantSupport;
 import com.bettercontent.betteroregeology.registry.ModBlocks;
 import com.bettercontent.betteroregeology.visual.ExposureState;
 import com.bettercontent.betteroregeology.visual.ExposureField;
-import it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiPredicate;
@@ -39,16 +38,11 @@ public final class HostedBodyPlacement {
             case "embercrown" -> DepositPlacementBounds.EMBERCROWN;
             default -> null;
         };
-        Long2BooleanOpenHashMap columns = null;
-        if (bounds != null) {
-            if (!bounds.allowsCenter(level, context)
-                    || (level instanceof WorldGenRegion region
-                        && (region.getCenter().getChessboardDistance(new ChunkPos(origin)) > 1
-                            || !level.ensureCanWrite(origin)))) {
-                return new Result(0, 0, 0, 0);
-            }
-            columns = new Long2BooleanOpenHashMap();
-            if (!bounds.allowsColumn(level, origin, columns)) return new Result(0, 0, 0, 0);
+        if (bounds != null && (!bounds.allowsCenter(level, context)
+                || (level instanceof WorldGenRegion region
+                    && (region.getCenter().getChessboardDistance(new ChunkPos(origin)) > 1
+                        || !level.ensureCanWrite(origin))))) {
+            return new Result(0, 0, 0, 0);
         }
         if (skarn && (context.depositClass() != DepositClass.HOME || origin.getY() < SKARN_MIN_Y
                 || !level.getLevel().dimension().equals(Level.OVERWORLD))) {
@@ -81,7 +75,6 @@ public final class HostedBodyPlacement {
             if (skarn && p.getY() < SKARN_MIN_Y) continue;
             if (bounds != null && !bounds.allowsBlockY(p.getY())) continue;
             if (level.isOutsideBuildHeight(p) || !level.ensureCanWrite(p)) { unavailable++; continue; }
-            if (bounds != null && !bounds.allowsColumn(level, p, columns)) continue;
             BlockState rock=level.getBlockState(p);
             if (!eligible.test(p,rock)) continue;
             BlockState hosted;

@@ -49,7 +49,7 @@ for mca in sorted((world/'region').glob('r.*.mca')):
                         if f not in clues or dist(pos,spawn)<dist(clues[f],spawn):clues[f]=pos
                         continue
                     near=min(reports[f],key=lambda r:dist(pos,r[0]),default=None);d=dist(pos,near[0]) if near else 10**12
-                    if f=='embercrown':kind='shore_scatter';rank=(dist(pos,spawn),);extra={}
+                    if f=='embercrown':kind='shallow_scatter';rank=(dist(pos,spawn),);extra={}
                     elif d<=25:kind='near_adlods_center';rank=(dist(pos,spawn),d);extra={'adlods_center':near[0],'reported_size':near[1]}
                     elif f=='ghostpitch':
                         kind='adlods_body';rank=(dist(pos,spawn),d)

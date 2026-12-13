@@ -151,14 +151,7 @@ def main() -> None:
                 "step": "underground_ores",
             })
     generate_optional_biome_boundaries()
-    write(DATA / "tags/worldgen/biome/embercrown_shores.json", {
-        "replace": False,
-        "values": [
-            "#minecraft:is_beach",
-            {"id": "#forge:is_beach", "required": False},
-            "minecraft:stony_shore",
-        ],
-    })
+    (DATA / "tags/worldgen/biome/embercrown_shores.json").unlink(missing_ok=True)
     write(DATA / "tags/blocks/embercrown_sediments.json", {
         "replace": False,
         "values": [
