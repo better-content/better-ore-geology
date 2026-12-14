@@ -102,6 +102,7 @@ public final class SalienceTooltips {
             return Arrays.stream(values()).filter(identity ->
                     path.equals(identity.family)
                             || path.equals("deepslate_" + identity.family)
+                            || path.equals("core_" + identity.family)
                             || path.equals("ore_chunk_" + identity.family)
                             || path.equals("small_ore_chunk_" + identity.family)
                             || path.equals("crushed_" + identity.family)).findFirst().orElse(null);

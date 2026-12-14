@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /** Shared property identity also installed on our optional Excavated Variants blocks. */
 public final class ExposureState {
-    /** Slots 0..2 are margins, 3..5 cores. One stable selection per placed block. */
-    public static final IntegerProperty STYLE = IntegerProperty.create("ore_face", 0, 5);
+    /** Cosmetic only. The block and item IDs carry both role and substrate. */
+    public static final IntegerProperty STYLE = IntegerProperty.create("ore_face", 0, 2);
     private ExposureState() {}
 
     public static String family(Block block) {
@@ -19,7 +19,6 @@ public final class ExposureState {
     }
 
     public static int placedStyle(String family, BlockPos pos) {
-        // A block item represents a core; Silk Touch margins carry an explicit BlockStateTag.
-        return ExposureField.slot(family,pos,true);
+        return ExposureField.slot(family, pos);
     }
 }

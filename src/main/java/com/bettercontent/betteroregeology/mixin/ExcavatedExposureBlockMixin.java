@@ -25,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 // Reviewed upstream source: ExcavatedVariants c9b3ac5c61b1defaf7485b91828dc954c4a0dfe0 (3.0.9).
 @Pseudo
 @Mixin(targets = "dev.lukebemish.excavatedvariants.impl.ModifiedOreBlock", remap = false)
-public abstract class ExcavatedExposureBlockMixin implements com.bettercontent.betteroregeology.compat.ExcavatedBlockMarker {
+public abstract class ExcavatedExposureBlockMixin {
     @Shadow(remap = false) private static Property<?>[] staticProps;
     @Shadow(remap = false) protected Block target;
     @Shadow(remap = false) protected Block stoneTarget;
@@ -52,7 +52,7 @@ public abstract class ExcavatedExposureBlockMixin implements com.bettercontent.b
         }
     }
 
-    // EV normally delegates loot with the native ore's *default* state, losing the core distinction.
+    // Delegate to the native margin but release the actual host and preserve the EV ID on Silk Touch.
     @Inject(method={"getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/storage/loot/LootParams$Builder;)Ljava/util/List;",
             "m_49635_(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/storage/loot/LootParams$Builder;)Ljava/util/List;"},
             at=@At("HEAD"),cancellable=true,require=1,remap=false)

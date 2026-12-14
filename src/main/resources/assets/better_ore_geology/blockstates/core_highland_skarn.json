@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "ore_face=0": {
+      "model": "better_ore_geology:block/core_highland_skarn_0"
+    },
+    "ore_face=1": {
+      "model": "better_ore_geology:block/core_highland_skarn_1"
+    },
+    "ore_face=2": {
+      "model": "better_ore_geology:block/core_highland_skarn_2"
+    }
+  }
+}

@@ -95,9 +95,11 @@ public final class HostedBodyPlacement {
             footprint.put(p,hosted);
         }
         int changed=0;
+        BlockState core = ModBlocks.core(family).defaultBlockState();
         for (var e:footprint.entrySet()) {
-            var p=e.getKey(); int slot=ExposureField.slot(family,p,OreBody.interior(footprint.keySet(),p));
-            if(level.setBlock(p,e.getValue().setValue(ExposureState.STYLE,slot),2)) changed++;
+            var p = e.getKey();
+            BlockState ore = OreBody.interior(footprint.keySet(), p) ? core : e.getValue();
+            if (level.setBlock(p, ore.setValue(ExposureState.STYLE, ExposureField.slot(family, p)), 2)) changed++;
         }
         return new Result(offsets.size(),unavailable,footprint.size(),changed);
     }

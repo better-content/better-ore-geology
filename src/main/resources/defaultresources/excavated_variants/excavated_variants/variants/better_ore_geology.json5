@@ -13,7 +13,7 @@
         "better_ore_geology:deepslate_coal_measures"
       ],
       "lang": {
-        "en_us": "Coal Measures"
+        "en_us": "Coal Measures Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
@@ -31,7 +31,7 @@
         "better_ore_geology:deepslate_ironstone"
       ],
       "lang": {
-        "en_us": "Ironstone"
+        "en_us": "Ironstone Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
@@ -49,7 +49,7 @@
         "better_ore_geology:deepslate_copper_bloom"
       ],
       "lang": {
-        "en_us": "Copper Bloom"
+        "en_us": "Copper Bloom Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
@@ -67,7 +67,7 @@
         "better_ore_geology:deepslate_tin_quartz"
       ],
       "lang": {
-        "en_us": "Tin Quartz"
+        "en_us": "Tin Quartz Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining", "geological_wasteland"
@@ -85,7 +85,7 @@
         "better_ore_geology:deepslate_brassroot"
       ],
       "lang": {
-        "en_us": "Brassroot"
+        "en_us": "Brassroot Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"
@@ -103,7 +103,7 @@
         "better_ore_geology:deepslate_highland_skarn"
       ],
       "lang": {
-        "en_us": "Highland Skarn"
+        "en_us": "Highland Skarn Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"
@@ -121,7 +121,7 @@
         "better_ore_geology:deepslate_ghostpitch"
       ],
       "lang": {
-        "en_us": "Ghostpitch"
+        "en_us": "Ghostpitch Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"
@@ -139,7 +139,7 @@
         "better_ore_geology:deepslate_embercrown"
       ],
       "lang": {
-        "en_us": "Embercrown"
+        "en_us": "Embercrown Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"
@@ -157,7 +157,7 @@
         "better_ore_geology:deepslate_black_shale"
       ],
       "lang": {
-        "en_us": "Black Shale"
+        "en_us": "Black Shale Margin"
       },
       "types": [
         "stone", "better_ore_geology_subwild_lining"

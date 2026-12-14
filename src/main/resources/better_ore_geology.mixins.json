@@ -7,12 +7,14 @@
     "SeaTerrorRawGoldRewardMixin",
     "UnearthedRawOreDropMixin",
     "ExcavatedExposureBlockMixin",
-    "HostedCoreToolMixin",
+    "HyleMarginMixin",
     "AdlodsBodyMixin",
     "OreReplacementExposureMixin"
   ],
   "client": [
-    "ExcavatedExposureModelMixin"
+    "ExcavatedExposureModelMixin",
+    "BetterGrassSlopeInvoker",
+    "BetterGrassConnectionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

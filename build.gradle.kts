@@ -119,15 +119,17 @@ sourceSets.main {
 dependencies {
     minecraft("net.minecraftforge:forge:$minecraftVersion-$forgeVersion")
     annotationProcessor("org.spongepowered:mixin:0.8.5:processor")
-    compileOnly("curse.maven:large-ore-deposits-318833:8554373")
-    compileOnly("curse.maven:forgeendertech-244844:9309713")
+    // Only the optional client config API; the pack supplies BetterGrassify 1.4.4.
+    compileOnly("curse.maven:bettergrassify-1026394:6071597")
+    compileOnly("curse.maven:large-ore-deposits-318833:9919365")
+    compileOnly("curse.maven:forgeendertech-244844:9919349")
     compileOnly(fg.deobf("curse.maven:emi-580555:8081375"))
     compileOnly(fg.deobf("curse.maven:excavated-variants-577411:5166315"))
     compileOnly(fg.deobf("curse.maven:dynamic-asset-generator-577096:5008421"))
     add(exposureHarness.implementationConfigurationName, fg.deobf("curse.maven:excavated-variants-577411:5166315"))
     add(exposureHarness.implementationConfigurationName, fg.deobf("curse.maven:dynamic-asset-generator-577096:5008421"))
     add(exposureHarness.runtimeOnlyConfigurationName, fg.deobf("curse.maven:unearthed-406825:7742307"))
-    add(exposureHarness.runtimeOnlyConfigurationName, fg.deobf("curse.maven:hyle-609850:7736352"))
+    add(exposureHarness.implementationConfigurationName, fg.deobf("curse.maven:hyle-609850:7736352"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testImplementation("com.google.code.gson:gson:2.10.1")
 }
@@ -268,6 +270,12 @@ val verifyExposureResources by tasks.registering(Exec::class) {
     commandLine("python3", "-B", "tools/generate_exposure_models.py", "--check")
 }
 
+val verifySurfaceHosts by tasks.registering(Exec::class) {
+    group = "verification"
+    description = "Reject drift in surface host registrations and the ADLODS eligibility tag."
+    commandLine("python3", "-B", "tools/generate_subwild_hosts.py", "--check")
+}
+
 val verifyWorldgenGenerator by tasks.registering(Exec::class) {
     group = "verification"
     description = "Tests worldgen output ownership and optional-biome selector equivalence."
@@ -313,7 +321,7 @@ tasks.register("verifyFull") {
     dependsOn(verifyItemTextures)
     dependsOn(verifyBlockMasters)
     dependsOn(verifyBlockTextures)
-    dependsOn(verifyExposureMasters, verifyExposureResources, verifyOptionalData, verifyExposureDiagnostics, verifyWorldgenGenerator)
+    dependsOn(verifyExposureMasters, verifyExposureResources, verifyOptionalData, verifyExposureDiagnostics, verifyWorldgenGenerator, verifySurfaceHosts)
 }
 
 jacoco {

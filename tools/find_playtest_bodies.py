@@ -42,7 +42,8 @@ for mca in sorted((world/'region').glob('r.*.mca')):
             bits=max(4,(len(pal)-1).bit_length());per=64//bits;values=((np.asarray(bs['data'],dtype=np.int64)[axis//per]>>((axis%per)*bits))&((1<<bits)-1)) if len(pal)>1 else np.zeros(4096)
             for j,f,slot,b in ids:
                 hits=np.flatnonzero(values==j)
-                if slot>=0:counts[f]['core' if slot>=3 else 'margin']+=len(hits)
+                core = b == 'better_ore_geology:core_' + f
+                if slot>=0:counts[f]['core' if core else 'margin']+=len(hits)
                 for idx in hits[::max(1,len(hits)//4)]:
                     idx=int(idx);pos=(cx+idx%16,int(sec['Y'])*16+idx//256,cz+(idx//16)%16)
                     if slot<0:
@@ -56,6 +57,6 @@ for mca in sorted((world/'region').glob('r.*.mca')):
                         extra={'nearest_adlods_center':near[0]} if near else {}
                     elif d>48**2:kind='away_from_adlods';rank=(dist(pos,spawn),);extra={}
                     else:continue
-                    key=f,kind;rank=(slot<3,*rank)
+                    key=f,kind;rank=(not core,*rank)
                     if key not in best or rank<best[key][0]:best[key]=(rank,{'pos':pos,'block':b,'slot':slot,**extra})
 print(json.dumps({'seed':int(level['WorldGenSettings']['seed']),'spawn':spawn,'full_chunks_with_ore':chunks,'families':{f:{'observed':dict(counts[f]),'surface_sample':clues.get(f),'registered_ev_pairs':pairs[f],'adlods_records':len(reports[f]),**{k:r for (fam,k),(_,r) in best.items() if fam==f}} for f in families}},indent=2))

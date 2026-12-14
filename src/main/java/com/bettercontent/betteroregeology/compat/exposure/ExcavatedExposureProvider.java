@@ -18,12 +18,12 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Loaded by EV's client listener discovery only when that optional mod is installed. */
 @ExcavatedVariantsListener
 public final class ExcavatedExposureProvider implements ResourceProvider {
-    private static final List<String> ROLES = List.of("margin", "core");
 
     @Override
     public int priority() {
@@ -34,16 +34,17 @@ public final class ExcavatedExposureProvider implements ResourceProvider {
     @Override
     public void provideStoneTextures(List<ResourceLocation> stones, BiConsumer<ResourceLocation,
             List<dev.lukebemish.excavatedvariants.api.client.ModelData>> consumer) {
-        var podzol = new ResourceLocation("minecraft", "podzol");
-        if (!stones.contains(podzol)) return;
-        // EV drops the snowy predicate when collecting host models. Keep only the
-        // uncovered host, for every ore, without changing vanilla podzol's blockstate.
-        try {
-            var model = dev.lukebemish.excavatedvariants.impl.client.ParsedModel.getFromLocation(
-                    new ResourceLocation("minecraft", "block/podzol"));
-            consumer.accept(podzol, List.of(model.makeStoneModel()));
-        } catch (java.io.IOException ex) {
-            com.mojang.logging.LogUtils.getLogger().warn("Cannot read podzol model; keeping default EV host", ex);
+        // EV discards snowy predicates. Never randomly mix snow into uncovered soil.
+        for (var stone : stones) {
+            if (!stone.equals(Blocks.PODZOL.builtInRegistryHolder().key().location())
+                    && !ExcavatedExposureModels.grassy(stone.getNamespace() + "_" + stone.getPath())) continue;
+            try {
+                var model = dev.lukebemish.excavatedvariants.impl.client.ParsedModel.getFromLocation(
+                        new ResourceLocation(stone.getNamespace(), "block/" + stone.getPath()));
+                consumer.accept(stone, List.of(model.makeStoneModel()));
+            } catch (java.io.IOException ex) {
+                com.mojang.logging.LogUtils.getLogger().warn("Cannot read uncovered host {}", stone, ex);
+            }
         }
     }
 
@@ -70,13 +71,11 @@ public final class ExcavatedExposureProvider implements ResourceProvider {
             Block block = ForgeRegistries.BLOCKS.getValue(ore);
             String family = block == null ? null : ExposureState.family(block);
             if (family == null) continue;
-            List<TexFaceProvider> faces = new ArrayList<>(6);
-            for (String role : ROLES) {
-                for (int variant = 0; variant < 3; variant++) {
-                    ResourceLocation overlay = new ResourceLocation("better_ore_geology",
-                            "block/body/overlays/" + family + "/" + role + "_" + variant);
-                    faces.add(new ExposureFaces(family, overlay));
-                }
+            List<TexFaceProvider> faces = new ArrayList<>(3);
+            for (int variant = 0; variant < 3; variant++) {
+                ResourceLocation overlay = new ResourceLocation("better_ore_geology",
+                        "block/body/overlays/" + family + "/margin_" + variant);
+                faces.add(new ExposureFaces(family, overlay));
             }
             consumer.accept(ore, List.copyOf(faces));
         }

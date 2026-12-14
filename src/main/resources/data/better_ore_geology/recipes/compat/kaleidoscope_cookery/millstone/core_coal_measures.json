@@ -1,0 +1,16 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "better_ore_geology:core_coal_measures"
+  },
+  "result": {
+    "item": "better_ore_geology:ore_chunk_coal_measures",
+    "count": 3
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

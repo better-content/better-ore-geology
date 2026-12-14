@@ -7,12 +7,12 @@
       "block_id": "embercrown",
       "texture_mode": "cube_sided",
       "textures": {
-        "north": "better_ore_geology:block/body/embercrown/core_0",
-        "east": "better_ore_geology:block/body/embercrown/core_0",
-        "south": "better_ore_geology:block/body/embercrown/core_0",
-        "west": "better_ore_geology:block/body/embercrown/core_0",
-        "up": "better_ore_geology:block/body/embercrown/core_0",
-        "down": "better_ore_geology:block/body/embercrown/core_0"
+        "north": "better_ore_geology:block/body/embercrown/margin_0",
+        "east": "better_ore_geology:block/body/embercrown/margin_0",
+        "south": "better_ore_geology:block/body/embercrown/margin_0",
+        "west": "better_ore_geology:block/body/embercrown/margin_0",
+        "up": "better_ore_geology:block/body/embercrown/margin_0",
+        "down": "better_ore_geology:block/body/embercrown/margin_0"
       },
       "copy_properties_from": "minecraft:stone"
     },
@@ -21,12 +21,12 @@
       "block_id": "deepslate_embercrown",
       "texture_mode": "cube_sided",
       "textures": {
-        "north": "better_ore_geology:block/body/deepslate_embercrown/core_0",
-        "east": "better_ore_geology:block/body/deepslate_embercrown/core_0",
-        "south": "better_ore_geology:block/body/deepslate_embercrown/core_0",
-        "west": "better_ore_geology:block/body/deepslate_embercrown/core_0",
-        "up": "better_ore_geology:block/body/deepslate_embercrown/core_0_top",
-        "down": "better_ore_geology:block/body/deepslate_embercrown/core_0_top"
+        "north": "better_ore_geology:block/body/deepslate_embercrown/margin_0",
+        "east": "better_ore_geology:block/body/deepslate_embercrown/margin_0",
+        "south": "better_ore_geology:block/body/deepslate_embercrown/margin_0",
+        "west": "better_ore_geology:block/body/deepslate_embercrown/margin_0",
+        "up": "better_ore_geology:block/body/deepslate_embercrown/margin_0_top",
+        "down": "better_ore_geology:block/body/deepslate_embercrown/margin_0_top"
       },
       "copy_properties_from": "minecraft:deepslate"
     }

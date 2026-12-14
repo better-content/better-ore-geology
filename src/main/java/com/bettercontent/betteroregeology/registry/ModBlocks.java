@@ -43,6 +43,8 @@ public final class ModBlocks {
                     BLOCKS_BY_ID.put(variant.blockId(), block);
                     BLOCKS_BY_ORE_AND_HOST.put(key(definition.id(), variant.host()), block);
                 }
+                String coreId = "core_" + definition.id();
+                BLOCKS_BY_ID.put(coreId, BLOCKS.register(coreId, () -> newDepositBlock(definition.id(), null)));
                 String sampleId = definition.surfaceSampleBlockId();
                 ResourceLocation collectedItemId = ResourceLocation.fromNamespaceAndPath(
                         RealisticOresMod.MOD_ID,
@@ -71,6 +73,10 @@ public final class ModBlocks {
         return block;
     }
 
+    public static Block core(String family) {
+        return BLOCKS_BY_ID.get("core_" + family).get();
+    }
+
     public static Collection<Map.Entry<String, RegistryObject<Block>>> blockEntries() {
         return BLOCKS_BY_ID.entrySet();
     }
@@ -89,10 +95,11 @@ public final class ModBlocks {
     }
 
     private static Block newDepositBlock(String family, String copyPropertiesFrom) {
-        BlockBehaviour.Properties properties = copyProperties(copyPropertiesFrom);
+        Block host = copyPropertiesFrom == null ? null : substrate(copyPropertiesFrom);
+        var properties = BlockBehaviour.Properties.copy(host == null ? Blocks.STONE : host);
         return switch (family) {
-            case "ghostpitch", "embercrown" -> new HeatedOreBlock(family, properties);
-            default -> new GeologicalOreBlock(family, properties);
+            case "ghostpitch", "embercrown" -> new HeatedOreBlock(family, host, properties);
+            default -> new GeologicalOreBlock(family, host, properties);
         };
     }
 
@@ -100,7 +107,7 @@ public final class ModBlocks {
         return oreId + ":" + host;
     }
 
-    private static BlockBehaviour.Properties copyProperties(String blockId) {
+    private static Block substrate(String blockId) {
         ResourceLocation resourceLocation = ResourceLocation.tryParse(blockId);
         if (resourceLocation == null) {
             throw new IllegalArgumentException("Invalid copy_properties_from block id: " + blockId);
@@ -110,6 +117,6 @@ public final class ModBlocks {
         if (source == null || source == Blocks.AIR) {
             throw new IllegalArgumentException("Unknown source block " + blockId);
         }
-        return BlockBehaviour.Properties.copy(source);
+        return source;
     }
 }

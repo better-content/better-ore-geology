@@ -13,11 +13,14 @@ final class ExposureFieldTest {
             Set<Integer> slots=new HashSet<>();
             for(int x=-128;x<128;x++){
                 BlockPos p=new BlockPos(x,-7,31-x);
-                int m=ExposureField.slot(f,p,false), c=ExposureField.slot(f,p,true);
-                assertTrue(m>=0&&m<3);assertEquals(m+3,c);assertEquals(c,ExposureState.placedStyle(f,p));
-                assertEquals(m,ExposureField.slot(f,new BlockPos(x,-7,31-x),false));slots.add(m);slots.add(c);
+                int slot = ExposureField.slot(f,p);
+                assertTrue(slot >= 0 && slot < 3);
+                assertEquals(slot, ExposureState.placedStyle(f,p));
+                assertEquals(slot, ExposureField.slot(f,new BlockPos(x,-7,31-x)));
+                slots.add(slot);
             }
-            assertEquals(Set.of(0,1,2,3,4,5),slots);
+            assertEquals(Set.of(0,1,2), slots);
+            assertEquals(slots, Set.copyOf(ExposureState.STYLE.getPossibleValues()));
         }
     }
     @Test void bordersNeverDetermineRole(){
@@ -25,10 +28,10 @@ final class ExposureFieldTest {
             var p=new BlockPos(border,1,border);Set<BlockPos> footprint=new HashSet<>();footprint.add(p);
             for(Direction d:Direction.values())footprint.add(p.relative(d));
             assertTrue(OreBody.interior(footprint,p));
-            int persisted=ExposureField.slot(f,p,true);
+            int persisted=ExposureField.slot(f,p);
             for(Direction d:Direction.values()){
                 footprint.remove(p.relative(d));assertFalse(OreBody.interior(footprint,p));
-                assertEquals(ExposureField.slot(f,p,false)+3,persisted);
+                assertEquals(ExposureField.slot(f,p),persisted);
                 footprint.add(p.relative(d));
             }
         }

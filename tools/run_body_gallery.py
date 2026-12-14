@@ -31,11 +31,12 @@ skarn=out/'config/adlods/Deposits/highland_skarn.cfg'
 if not skarn.exists():
     template=skarn.with_name('brassroot.cfg').read_text()
     skarn.write_text(template.replace('brassroot','highland_skarn'))
-# Only the disposable fixture's altitude and dimension gates are normalized. Keep size, indicators and ore IDs.
+# Enable disabled command targets only in this disposable fixture; normalize altitude and
+# dimension gates. Keep size, indicators and ore IDs. This is not natural scheduling.
 for family in families:
     if family in {'ghostpitch','embercrown'}:continue
     name=names.get(family,family)
-    cfg=out/f'config/adlods/Deposits/{name}.cfg';s=cfg.read_text();s=re.sub(r'(Altitude\s*\{)[^}]*}',r'\1\n        I:min=0\n        I:max=255\n    }',s);s=re.sub(r'(Dimensions\s*\{.*?S:whiteList <).*?>',r'\1\n            minecraft:overworld\n         >',s,flags=re.S);cfg.write_text(s)
+    cfg=out/f'config/adlods/Deposits/{name}.cfg';s=cfg.read_text();s=re.sub(r'(Altitude\s*\{)[^}]*}',r'\1\n        I:min=0\n        I:max=255\n    }',s);s=re.sub(r'(Dimensions\s*\{.*?S:whiteList <).*?>',r'\1\n            minecraft:overworld\n         >',s,flags=re.S);cfg.write_text(s.replace('B:enabled=false', 'B:enabled=true'))
 locations=[]
 def boot(round):
     proc=subprocess.Popen(['java','-Xms512M','-Xmx3G','-XX:ActiveProcessorCount=4','@'+args.args,'nogui'],cwd=out,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True);lines=queue.Queue()

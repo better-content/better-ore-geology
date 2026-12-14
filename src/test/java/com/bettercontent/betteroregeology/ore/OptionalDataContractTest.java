@@ -141,7 +141,7 @@ final class OptionalDataContractTest {
                         tag.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).toList());
             }
             JsonObject hosted = read(DATA.resolve("tags/blocks/radioactive_forms/" + element + "/hosted_ore_blocks.json"));
-            assertEquals(Set.of(ns + family, ns + "deepslate_" + family),
+            assertEquals(Set.of(ns + family, ns + "deepslate_" + family, ns + "core_" + family),
                     new HashSet<>(hosted.getAsJsonArray("values").asList().stream().map(JsonElement::getAsString).toList()));
             JsonObject definition = read(DATA.resolve("processing_definitions/" + family + ".json"));
             assertEquals(element, definition.getAsJsonObject("primary").get("material").getAsString());

@@ -1,0 +1,457 @@
+{
+  "coal_measures_0": {
+    "original_source": "prompt-archive/prompts/first-pairs/coal_measures.txt",
+    "original_prompt": "originals/coal_measures_0.txt",
+    "request": "prompts/coal_measures_0.txt",
+    "request_sha256": "a844999dd27e32744f7692afa712d07723986f7f835f660509611cbadf427651",
+    "codex_inputs": {},
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "c6851947-a8ca-44b9-a2d4-ce7f1e70af77",
+    "output_id": "exec-0cff46f2-c0e1-4d59-a49c-691cfe57deb5",
+    "master": "masters/coal_measures_0.png",
+    "master_sha256": "845025b875a2ded6fa923bdd13120dee8c7152d7c02fe2ece222a2b1f3d0f74f",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Create one original high-resolution square full-bleed game material texture for geological art review. No frame, separator, gutter, captions or lettering. Flat orthographic, evenly lit, dry, chunky hand-painted Minecraft-compatible pixel material. This square will be sampled down to 16×16 with nearest-neighbor sampling. Build chunky, intentional, readable shapes with irregular spacing and let details run off the edges. Avoid needlepoint specks, isometric shapes, objects, samples on tables, shadows, icons, beveled tile borders, photographic noise, gradients, and depth of field. Show mineral identity at grain scale. No vein, branch, lens, tile-spanning layer, symbol or large central motif.\nA solid continuous wall of ore material, full coverage by mineral texture. No magenta, gaps, loose pile, or center object. Use a restrained palette and believable material values.\n\nMaterial specification: Matte charcoal chips with occasional silvery fracture faces. The solid material is dull crumbly carbon made of squat torn irregular pieces, deep cool charcoal with steel-grey value steps. Avoid shiny black crystal and uniform grayscale noise. Preserve a subtle anthracite sheen.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "ironstone_0": {
+    "original_source": "prompt-archive/prompts/iron-copper-revision/ironstone.txt",
+    "original_prompt": "originals/ironstone_0.txt",
+    "request": "prompts/ironstone_0.txt",
+    "request_sha256": "8a0d7dfe6f7827bf31401a619d6e974512c918d619de8426bf9e67dda24229b7",
+    "codex_inputs": {},
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "c4489d39-5fa8-413a-80a7-6faa9dd7698d",
+    "output_id": "exec-fa764547-b743-4fc0-9372-0b6156604622",
+    "master": "masters/ironstone_0.png",
+    "master_sha256": "ff2864e51a48cda07544b281fcfea1cb974be8d15df99a8f59d4e015d34da296",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Produce one high-resolution square, full-bleed voxel game material texture. No separator line, labels, border, or padding. The artwork is one front-on, orthographic flat texture face in diffuse light, with dry, chunky hand-painted pixel forms. Forms and value steps must read at 16×16 per square with center-point nearest-neighbor sampling.\nfully opaque wall-to-wall material that extends to all edges. No magenta. Make the mineral identifiable from its angular facets and value structure at the grain scale. No isometric cube, icon or item silhouette, bricks, central emblem, photographic noise, vein lines, chrome reflections, or glossy gradients.\n\nPalette and material: magnetite-rich fresh ironstone, a dense predominantly steel-black mineral. Use iron-grey angular facets, intermittent cool gunmetal and silvery flat cleavage highlights, and charcoal occlusions. Give the silvery facets readable light-grey value steps at 16×16 while keeping the overall material dark. No rusty brown wash, orange, purple, polished steel plates, or glittery flecks.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "copper_bloom_0": {
+    "original_source": "prompt-archive/prompts/iron-copper-revision/copper_bloom.txt",
+    "original_prompt": "originals/copper_bloom_0.txt",
+    "request": "prompts/copper_bloom_0.txt",
+    "request_sha256": "126fff45153f5b80d6aa33f1322d8526bceaf8d136c07e52dad168d58d7f161a",
+    "codex_inputs": {},
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "f803c86f-d98e-4d34-94fa-4b7cb93bbb9d",
+    "output_id": "exec-007a3738-790b-4e96-b668-0fcd96852672",
+    "master": "masters/copper_bloom_0.png",
+    "master_sha256": "8b07e4a4a69ea1252b9695d649e53625ca61363d94b8b04b7b6a081536aa4a44",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Produce one high-resolution square, full-bleed voxel game material texture. No separator line, labels, border, or padding. The artwork is one front-on, orthographic flat texture face in diffuse light, with dry, chunky hand-painted pixel forms. Forms and value steps must read at 16×16 per square with center-point nearest-neighbor sampling.\nfully opaque wall-to-wall material that extends to all edges. No magenta. Make the mineral identifiable from its angular facets and value structure at the grain scale. No isometric cube, icon or item silhouette, bricks, central emblem, photographic noise, vein lines, chrome reflections, or glossy gradients.\n\nPalette and material: freshly exposed native copper, warm reddish metallic copper with soft salmon-orange fracture highlights and dark burnished penny shadows. Build coherent, interlocking hammered-looking native metallic facets that remain clear at 16×16; keep the surface continuous, without individual rust-red pebbles, refined ingots, or visible green patina.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "tin_quartz_0": {
+    "original_source": "prompt-archive/prompts/first-pairs/tin_quartz.txt",
+    "original_prompt": "originals/tin_quartz_0.txt",
+    "request": "prompts/tin_quartz_0.txt",
+    "request_sha256": "65a33bc534ef1c444f9c103eeeb6929e31859e8a17780e2983996b37ef1500fe",
+    "codex_inputs": {},
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "bae9fee3-80f8-41d6-aa12-d661eb2fd285",
+    "output_id": "exec-e5fdc711-9fc3-45b3-b2fa-e8705f222c1e",
+    "master": "masters/tin_quartz_0.png",
+    "master_sha256": "7d71a7e748c855bd667215d615bbd582475f43382abd0694db49ee09f7fc6212",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Create one original high-resolution square full-bleed game material texture for geological art review. No frame, separator, gutter, captions or lettering. Flat orthographic, evenly lit, dry, chunky hand-painted Minecraft-compatible pixel material. This square will be sampled down to 16×16 with nearest-neighbor sampling. Build chunky, intentional, readable shapes with irregular spacing and let details run off the edges. Avoid needlepoint specks, isometric shapes, objects, samples on tables, shadows, icons, beveled tile borders, photographic noise, gradients, and depth of field. Show mineral identity at grain scale. No vein, branch, lens, tile-spanning layer, symbol or large central motif.\nA solid continuous wall of ore material, full coverage by mineral texture. No magenta, gaps, loose pile, or center object. Use a restrained palette and believable material values.\n\nMaterial specification: Angular or elongated milky warm-white and grey quartz chips with a few very dark cassiterite inclusions. The solid is interlocking angular quartz and dark grains. Avoid cubes and freestanding crystal points.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "brassroot_0": {
+    "original_source": "prompt-archive/prompts/first-pairs/brassroot.txt",
+    "original_prompt": "originals/brassroot_0.txt",
+    "request": "prompts/brassroot_0.txt",
+    "request_sha256": "1022d2e37703d698bcd3a0b2b54959f97ed07a382020160b6e88e9b26e49c67a",
+    "codex_inputs": {},
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "c2efebd0-f1d6-471a-9cdb-4b5ae410df36",
+    "output_id": "exec-b8d614c4-1c31-4701-b93a-0f1817643b58",
+    "master": "masters/brassroot_0.png",
+    "master_sha256": "d7c01d85d7bc4b7ad1df911ecdb971d5c888835a8179c7e4168190f271c44ad5",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Create one original high-resolution square full-bleed game material texture for geological art review. No frame, separator, gutter, captions or lettering. Flat orthographic, evenly lit, dry, chunky hand-painted Minecraft-compatible pixel material. This square will be sampled down to 16×16 with nearest-neighbor sampling. Build chunky, intentional, readable shapes with irregular spacing and let details run off the edges. Avoid needlepoint specks, isometric shapes, objects, samples on tables, shadows, icons, beveled tile borders, photographic noise, gradients, and depth of field. Show mineral identity at grain scale. No vein, branch, lens, tile-spanning layer, symbol or large central motif.\nA solid continuous wall of ore material, full coverage by mineral texture. No magenta, gaps, loose pile, or center object. Use a restrained palette and believable material values.\n\nMineral specification: Dense cool zinc-gray metallic grains with steel-blue midtones, sharp pale silver glints and deep cool blue-slate occlusions. Use the final zinc-gray coloration, not the historical brass-yellow of the grain reference. No gold, copper reds, pink, botanical patterns or root motifs.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "highland_skarn_0": {
+    "original_source": "review-07/imagegen_provenance.json#highland_skarn.png/tool_parameters/prompt",
+    "original_prompt": "originals/highland_skarn_0.txt",
+    "request": "prompts/highland_skarn_0.txt",
+    "request_sha256": "a3cbe2d30758570f2b89c8b3b378d660897fc15e56959516b16bf0fcbadcedc6",
+    "codex_inputs": {
+      "refs/review-02-black_shale.png": "990fec2b9a6d783f02a17954fe35ede9ceba02c2f952824ff3110dba91f2b146",
+      "refs/review-02-evaporite_beds.png": "506f81aef508e90c2353463c5667182743ca547e022fdf2de0e0b330535d9080"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-black_shale.png",
+        "sha256": "990fec2b9a6d783f02a17954fe35ede9ceba02c2f952824ff3110dba91f2b146"
+      },
+      {
+        "path": "refs/review-02-evaporite_beds.png",
+        "sha256": "506f81aef508e90c2353463c5667182743ca547e022fdf2de0e0b330535d9080"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "6b21cb02-8987-467e-b7ef-0fc5ba40496a",
+    "output_id": "exec-6e3b7f2d-7384-4975-ae08-ff5c6aaaf771",
+    "master": "masters/highland_skarn_0.png",
+    "master_sha256": "691acf6323924269be777c2a638cf6ce6ae9a45659ac8c919bc63be56255a9be",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Use case: stylized-concept\nGenerate one original production texture master for Highland Skarn. Attached archival Black Shale and Evaporite mineral faces are style references only. Borrow their chunky hand-painted facets, stepped flakes, blocky cleavage and grain scale. Invent new silhouettes and placements. One square, full-bleed panel. Flat front-on orthographic material, evenly lit, rough hand-painted voxel-game texture with flat, hard-edged stepped facets. Must remain legible sampled to 16 × 16 using nearest neighbor.\n\n100% continuous skarn face filled to every edge. Show compact pale honey-ivory scheelite with blunt, square, blocky wedge faces and a restrained straw-colored shadow step, interlocked with noticeably darker steel-blue and silvery molybdenite laid in short, flaky leaves with broad stepped graphite highlights. Deep olive-green calc-silicate matrix binds the two constituents all across the face. Use broad, definitely distinct shapes and values: chunky square or wedge silhouettes against short flat metallic leaves, with deep olive between them. Mineral faces are flat, rough and non-emissive, with contrast legible. The texture reads as one intergrown geological material at grain scale. Keep the scheelite muted honey-ivory and the molybdenite graphite and cool steel so the result cannot read as gold, ice, white evaporite salt, or pointed Tin Quartz crystal clusters.\n\nShow only the edge-to-edge material. No text, typography, watermark, presentation surround, 3D cubes, ore icons, tooled parts, sparkles, photo noise, microtexture, glossy gradients, cast shadows, symbols, veins, or a dominant central motif.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "ghostpitch_0": {
+    "original_source": "review-08/ghostpitch-prompt.txt",
+    "original_prompt": "originals/ghostpitch_0.txt",
+    "request": "prompts/ghostpitch_0.txt",
+    "request_sha256": "dd624aab4b864c58876f7b0f05d1f39ceb90245a26f198fea12d5238bd640616",
+    "codex_inputs": {
+      "refs/review-07-black_shale.png": "a81a1191b22a078c6636a8589d40805622d7f3542cddde7cf2f6e41387abc48e",
+      "refs/review-07-highland_skarn.png": "5ec2a3c571d5005ac72fd80a6ef87ccc7c7cba2a6ff4e8d5092b893aa47b737d"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "40fe77cb-cf1f-4fb7-8ad1-defd5b375ac2",
+    "output_id": "exec-2d5bde39-5670-47f7-9214-242a91d5fb3a",
+    "master": "masters/ghostpitch_0.png",
+    "master_sha256": "a36086d0a235c30b413b20d4e0b556e6298aee0cd602d1e12b21ab5ca09de17f",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Create a single full-resolution square Minecraft mineral texture master. The attached approved Black Shale and Highland Skarn are style references. One full-bleed, continuous 100% mineral texture, filled all the way to every edge, absolutely no chroma key and no stone host. NO border, gutter, text, lighting gradient or framing. Orthographic flat material, hand-placed hard-edged macro pixel shapes and chunky facets like the references. All important features are several percent of the square wide so they survive direct point sampling to 16x16. No anti-aliasing or microtexture. GHOSTPITCH: a richly glossy nearly black pitchblende. Broad chunky interlocking black and blue-charcoal fracture plates, driven by steep broken angular splits and abrupt changes of direction. Gloss reads as broad cold smoky slate specular facets. A few sharply contrasting, chunky acid chartreuse-green glints are isolated on cleaved facet corners and within short jagged cracks. Keep each bright green accent broken up by dark planes so it never reads like a cable, grid, trace, neon wire, or river. Distinct dark sharp mineral from a distance; no rounded bubbles or crystals in any unrelated color.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "embercrown_0": {
+    "original_source": "review-08/embercrown-prompt.txt",
+    "original_prompt": "originals/embercrown_0.txt",
+    "request": "prompts/embercrown_0.txt",
+    "request_sha256": "12063b6da906d49cd85a57ea9fe5f679ab3f70de0719a8147e32be917c9777a3",
+    "codex_inputs": {
+      "refs/review-07-black_shale.png": "a81a1191b22a078c6636a8589d40805622d7f3542cddde7cf2f6e41387abc48e",
+      "refs/review-07-highland_skarn.png": "5ec2a3c571d5005ac72fd80a6ef87ccc7c7cba2a6ff4e8d5092b893aa47b737d"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "d805fc0e-1358-4569-b262-dd0bcd7ee5f8",
+    "output_id": "exec-c9e0f1cd-6ff6-4e1a-a26d-ae6b4a27d503",
+    "master": "masters/embercrown_0.png",
+    "master_sha256": "8c75e79aae1a78bad1367df2b9bf1291cdb443a49af7dabfa9f161e2371d6cc7",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Create a single full-resolution square Minecraft mineral texture master. The attached approved Black Shale and Highland Skarn are style references. One full-bleed, continuous 100% mineral texture, filled all the way to every edge, absolutely no chroma key and no stone host. NO border, gutter, text, lighting gradient or framing. Orthographic flat material, hand-placed hard-edged macro pixel shapes and chunky facets like the references. All important features are several percent of the square wide so they survive direct point sampling to 16x16. No anti-aliasing or microtexture. EMBERCROWN: dark heavy-sand matrix in broad sweeping curving sedimentary bands, interleaved with weighty warm burnt-rust-red monazite crystal fans. The fans are groups of 3 to 5 broad chunky radiating prismatic blades with crooked stepped silhouettes, brick red bases, ochre flanks and strongly readable amber-gold tips. Make the warm red fans the dominant texture and black-brown swaths the rhythm. Naturally varied asymmetric fans follow the sweeping sediment bands, no flame symbol, no lava, no horizontal gold seams, no cool green. Strong warm mineral silhouette and large hard facets catch the eye at sixteen pixels.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "black_shale_0": {
+    "original_source": "review-07/imagegen_provenance.json#black_shale.png/tool_parameters/prompt",
+    "original_prompt": "originals/black_shale_0.txt",
+    "request": "prompts/black_shale_0.txt",
+    "request_sha256": "44cbe34c439cb4d779dc1d33b84946033ba9cad02dc94088309554f6fe57063c",
+    "codex_inputs": {
+      "refs/review-02-black_shale.png": "990fec2b9a6d783f02a17954fe35ede9ceba02c2f952824ff3110dba91f2b146",
+      "refs/review-02-evaporite_beds.png": "506f81aef508e90c2353463c5667182743ca547e022fdf2de0e0b330535d9080"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-black_shale.png",
+        "sha256": "990fec2b9a6d783f02a17954fe35ede9ceba02c2f952824ff3110dba91f2b146"
+      },
+      {
+        "path": "refs/review-02-evaporite_beds.png",
+        "sha256": "506f81aef508e90c2353463c5667182743ca547e022fdf2de0e0b330535d9080"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "86af6b99-439a-4d6c-9b3d-0121286ec2e8",
+    "output_id": "exec-e20bd082-536b-408f-94ad-4ac782b5eb36",
+    "master": "masters/black_shale_0.png",
+    "master_sha256": "c120f2e6176dd9f81acc322c9fa54bd6fdb01a3320ecc1ff2ecc75e47677e008",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "Use case: stylized-concept\nGenerate one original production texture master for Black Shale. Attached archival Black Shale and Evaporite mineral faces are style references only. Borrow their chunky hand-painted facets, stepped flakes, blocky cleavage and grain scale. Invent new silhouettes and placements. One square, full-bleed panel. Flat front-on orthographic material, evenly lit, rough hand-painted voxel-game texture with flat, hard-edged stepped facets. Must remain legible sampled to 16 × 16 using nearest neighbor.\n\none continuous, 100% black shale face running through all edges, with tightly overlapping short flat leaves and repeated short local fractures. No key, blank gaps, or host rock. Use deep matte aubergine and near-black charcoal at several legible values, preserving a muted violet Control cue in the cleavage planes. Paint incidental, short, broken, dusty cinnabar-red cleft edges only where layers visibly split. A few trapped warm soul-sand ochre pockets sit between separating leaves. Violet, red and ochre are subdued pigment values with no emission. Keep broad legible planes and contrast, with the dark leaves clearly dominant. This should immediately look like visibly split sedimentary shale.\n\nShow only the edge-to-edge material. No text, typography, watermark, presentation surround, cubes, 3D objects, ore icons, tooled parts, sparkles, photoreal microtexture, gradients, directional shadows, large symbols, tile-spanning veins, glowing lines, lava, or gemstones.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "coal_measures_1": {
+    "original_source": "prompt-archive/prompts/triplets/v2-coal_measures.txt",
+    "original_prompt": "originals/coal_measures_1.txt",
+    "request": "prompts/coal_measures_1.txt",
+    "request_sha256": "336cc343f7058ab96748f907cd0772275323c0aeb388ed211fe75542a01b76db",
+    "codex_inputs": {
+      "refs/review-02-coal_measures.png": "5b7d09c250ac383fb7cc64149b5babe1432688cb12c1f5ac21d818d215c7c75f"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-coal_measures.png",
+        "sha256": "5b7d09c250ac383fb7cc64149b5babe1432688cb12c1f5ac21d818d215c7c75f"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "cfc20bc4-e63c-4f94-b1b3-d3397bc10384",
+    "output_id": "exec-ace15fe6-176a-41ea-a868-4310c9e5e357",
+    "master": "masters/coal_measures_1.png",
+    "master_sha256": "5360e0a9ff5d1f3d4b01536cbe600b17bf6146a735a0dd4f7aed15bf83a18d8c",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Dull deep charcoal/carbon with occasional steel-grey chipped facets in the solid. Low saturation; squat torn pieces of matte crumbly carbon with only occasional silvery fracture steps.\n\nVariation direction: Give the larger facets and cleavage faces new positions. Use varied compact silhouettes and offset the groups in relation to the approved reference. Preserve a subtle anthracite sheen.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "ironstone_1": {
+    "original_source": "prompt-archive/prompts/triplets/v2-ironstone.txt",
+    "original_prompt": "originals/ironstone_1.txt",
+    "request": "prompts/ironstone_1.txt",
+    "request_sha256": "ddf960e390e9093042ddda1d865c5879ff580b60840d038aaf81635fa6dd2d01",
+    "codex_inputs": {
+      "refs/review-02-ironstone.png": "c73e21acc5e7d335454a20faaef348601db958cd1fdccfa255abc8673ca6923a"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "aa731053-5b70-4666-8db3-75c119abde63",
+    "output_id": "exec-158f83b4-5861-4a68-a018-f23e0865929f",
+    "master": "masters/ironstone_1.png",
+    "master_sha256": "baf0104b17adae528804bb1a29b42bced05b250cbf3d9ae2db4ecd8fd7c46bf4",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: much darker cool steel-black magnetite with iron-grey angular facets and occasional flat silvery cleavage planes. No rusty tint in the core.\n\nVariation direction: Give the larger facets and cleavage faces new positions. Use varied compact silhouettes and offset the groups in relation to the approved reference.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "copper_bloom_1": {
+    "original_source": "prompt-archive/prompts/triplets/v2-copper_bloom.txt",
+    "original_prompt": "originals/copper_bloom_1.txt",
+    "request": "prompts/copper_bloom_1.txt",
+    "request_sha256": "74a684f1ce48945b0009bed3011952148ea7a500a3de71a98b4d1ff2ceb78206",
+    "codex_inputs": {
+      "refs/review-02-copper_bloom.png": "93bf60843dee82617386f7262b088ecf4e03356445626ce72760ee29e5f36efd"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-copper_bloom.png",
+        "sha256": "93bf60843dee82617386f7262b088ecf4e03356445626ce72760ee29e5f36efd"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "f4b239cb-f5c6-4514-a1ba-dab49adfe052",
+    "output_id": "exec-41758209-c44e-4a01-8f27-bcbddbc5ecae",
+    "master": "masters/copper_bloom_1.png",
+    "master_sha256": "fb4816b6f6a910729c24e1c32967569fed30d410de7d03fb9f3067b5cb7b1bed",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Freshly exposed, warm reddish metallic native copper with salmon-copper fracture facets and burnished penny shadows. No green wash in the solid, no rust pebbles.\n\nVariation direction: Give the larger facets and cleavage faces new positions. Use varied compact silhouettes and offset the groups in relation to the approved reference.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "tin_quartz_1": {
+    "original_source": "prompt-archive/prompts/triplets/v2-tin_quartz.txt",
+    "original_prompt": "originals/tin_quartz_1.txt",
+    "request": "prompts/tin_quartz_1.txt",
+    "request_sha256": "9d8fd31b67dd436876f4985e84be8265ed1eb5a2e2d093aff98a2dbcf21e161c",
+    "codex_inputs": {
+      "refs/review-02-tin_quartz.png": "f76cdbd078a7ad6957caf4059c58d28b6baceda9de07ea562e3150785a3cf819"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "08277bd7-e4ac-4a2b-8357-92a48dac24cb",
+    "output_id": "exec-68cb53a7-54bb-423c-9da9-ecfd7e6fa083",
+    "master": "masters/tin_quartz_1.png",
+    "master_sha256": "c3aed039d9595d5bbe2b2247332aa5e3c9e106a4a3f61d63e5fb4351a97e5830",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Angular and occasionally elongated milky ivory and warm grey quartz with a few very dark cassiterite grains. Include interlocking angular quartz in the core. Avoid blocky ice-like salt.\n\nVariation direction: Give the larger facets and cleavage faces new positions. Use varied compact silhouettes and offset the groups in relation to the approved reference.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "brassroot_1": {
+    "original_source": "prompt-archive/prompts/triplets/v2-brassroot.txt",
+    "original_prompt": "originals/brassroot_1.txt",
+    "request": "prompts/brassroot_1.txt",
+    "request_sha256": "aa29072fbc03116a450c50e2240e2622e935f0c037fea4d5a53d99963bf430ba",
+    "codex_inputs": {
+      "refs/review-02-brassroot.png": "4dd6e5f5f15f526f837f05d4e12ac2ac85f27d1d4203326eb99df0e152460a62"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-brassroot.png",
+        "sha256": "4dd6e5f5f15f526f837f05d4e12ac2ac85f27d1d4203326eb99df0e152460a62"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "988a18fe-1149-4a53-8629-f9c9eba82b3d",
+    "output_id": "exec-980b0c4a-3a0c-4d33-99df-f3da0d0be38b",
+    "master": "masters/brassroot_1.png",
+    "master_sha256": "2f79e800f869be4679809b83dba0910ede5cfba0713fa03bbb4c97c1fb244542",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Dense cool zinc-gray metallic grains with steel-blue midtones, sharp pale silver glints and deep cool blue-slate occlusions. Use the final zinc-gray coloration, not the historical brass-yellow of the grain reference. No gold, copper reds, pink, botanical patterns or root motifs.\n\nVariation direction: Give the larger facets and cleavage faces new positions. Use varied compact silhouettes and offset the groups in relation to the approved reference.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "coal_measures_2": {
+    "original_source": "prompt-archive/prompts/triplets/v3-coal_measures.txt",
+    "original_prompt": "originals/coal_measures_2.txt",
+    "request": "prompts/coal_measures_2.txt",
+    "request_sha256": "eaf21846f28bed9bc1f678dc775bc48ccd5c4cb0a3407ea6a4fd49d4d2e0c2b7",
+    "codex_inputs": {
+      "refs/review-02-coal_measures.png": "5b7d09c250ac383fb7cc64149b5babe1432688cb12c1f5ac21d818d215c7c75f"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-coal_measures.png",
+        "sha256": "5b7d09c250ac383fb7cc64149b5babe1432688cb12c1f5ac21d818d215c7c75f"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "a6a209c5-bcff-436a-8774-1b0e070b12b9",
+    "output_id": "exec-2aed5e7c-de68-4fd2-9722-4625b7c2de2c",
+    "master": "masters/coal_measures_2.png",
+    "master_sha256": "731305198abaa50bb8a4c6d5241098c92fbcb384d1b9075e5fced5c1efefc730",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Dull deep charcoal/carbon with occasional steel-grey chipped facets in the solid. Low saturation; squat torn pieces of matte crumbly carbon with only occasional silvery fracture steps.\n\nVariation direction: Draw a fresh independent scattering with different small-group spacing and chip orientations from the approved reference. Vary which facet groups get clipped by the edges while maintaining abundance. Preserve a subtle anthracite sheen.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "ironstone_2": {
+    "original_source": "prompt-archive/prompts/triplets/v3-ironstone.txt",
+    "original_prompt": "originals/ironstone_2.txt",
+    "request": "prompts/ironstone_2.txt",
+    "request_sha256": "f89287ffb21ccfb4e81ebf3e935c78f23ac3bb4e1006176b7c6b13477d24e860",
+    "codex_inputs": {
+      "refs/review-02-ironstone.png": "c73e21acc5e7d335454a20faaef348601db958cd1fdccfa255abc8673ca6923a"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [
+      {
+        "path": "refs/review-02-ironstone.png",
+        "sha256": "c73e21acc5e7d335454a20faaef348601db958cd1fdccfa255abc8673ca6923a"
+      }
+    ],
+    "transparent_background": false,
+    "generation_id": "f6331301-dafb-460d-be9d-b0877591df84",
+    "output_id": "exec-c0358b82-ffdf-4042-9459-e190182f2bcc",
+    "master": "masters/ironstone_2.png",
+    "master_sha256": "17f2407f283e0f9595c6657c9987191082798644cb09a8b68b3f69a9a00df131",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: much darker cool steel-black magnetite with iron-grey angular facets and occasional flat silvery cleavage planes. No rusty tint in the core.\n\nVariation direction: Draw a fresh independent scattering with different small-group spacing and chip orientations from the approved reference. Vary which facet groups get clipped by the edges while maintaining abundance.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "copper_bloom_2": {
+    "original_source": "prompt-archive/prompts/triplets/v3-copper_bloom.txt",
+    "original_prompt": "originals/copper_bloom_2.txt",
+    "request": "prompts/copper_bloom_2.txt",
+    "request_sha256": "d72ebb46eed33c260d4877def43b8b8f56583842b2931d20133d1450fa2604d1",
+    "codex_inputs": {
+      "refs/review-02-copper_bloom.png": "93bf60843dee82617386f7262b088ecf4e03356445626ce72760ee29e5f36efd"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "f6dbd350-635a-4166-ae6e-2e180f257a5d",
+    "output_id": "exec-b8cd3348-e95c-4b83-a363-f669fa9ab41c",
+    "master": "masters/copper_bloom_2.png",
+    "master_sha256": "ba2dfbe317c24c703aa755a5fb95a810abc994946cb07cfafac01fc7c5d4e8a0",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Freshly exposed, warm reddish metallic native copper with salmon-copper fracture facets and burnished penny shadows. No green wash in the solid, no rust pebbles.\n\nVariation direction: Draw a fresh independent scattering with different small-group spacing and chip orientations from the approved reference. Vary which facet groups get clipped by the edges while maintaining abundance.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "tin_quartz_2": {
+    "original_source": "prompt-archive/prompts/triplets/v3-tin_quartz.txt",
+    "original_prompt": "originals/tin_quartz_2.txt",
+    "request": "prompts/tin_quartz_2.txt",
+    "request_sha256": "23bcf795bac93eff220294c111d98a19533187102147ee4a65e78b42d60fb6e9",
+    "codex_inputs": {
+      "refs/review-02-tin_quartz.png": "f76cdbd078a7ad6957caf4059c58d28b6baceda9de07ea562e3150785a3cf819"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "902f49b7-cef7-48f1-ae7d-2a6e73d2aab7",
+    "output_id": "exec-bf80bf17-40d2-47c9-9a9c-fcf6a8a0ef04",
+    "master": "masters/tin_quartz_2.png",
+    "master_sha256": "f266bf605b62f1144edfbc217f3141db09f1193f4ce0245dda390a8f05b96e61",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Angular and occasionally elongated milky ivory and warm grey quartz with a few very dark cassiterite grains. Include interlocking angular quartz in the core. Avoid blocky ice-like salt.\n\nVariation direction: Draw a fresh independent scattering with different small-group spacing and chip orientations from the approved reference. Vary which facet groups get clipped by the edges while maintaining abundance.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  },
+  "brassroot_2": {
+    "original_source": "prompt-archive/prompts/triplets/v3-brassroot.txt",
+    "original_prompt": "originals/brassroot_2.txt",
+    "request": "prompts/brassroot_2.txt",
+    "request_sha256": "72fd7a5337b86a2b0c2c8e08cb2bc78b18a4697954f5df2d1b7280a69f250b37",
+    "codex_inputs": {
+      "refs/review-02-brassroot.png": "4dd6e5f5f15f526f837f05d4e12ac2ac85f27d1d4203326eb99df0e152460a62"
+    },
+    "tool": "image_gen",
+    "imagegen_explicit_inputs": [],
+    "transparent_background": false,
+    "generation_id": "6f8c86ab-a323-4cdb-bbfc-d58c11dc34f9",
+    "output_id": "exec-41f05f8f-bfdc-48da-8220-cb8ea4dfdde3",
+    "master": "masters/brassroot_2.png",
+    "master_sha256": "c2cdef5901d01a8642c9c123fbaec82bb0091c8163e381d69d79210265ce8a15",
+    "size": [
+      1254,
+      1254
+    ],
+    "matches_revised_prompt": true,
+    "revised_prompt": "The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.\n100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.\n\nMineral specification: Dense cool zinc-gray metallic grains with steel-blue midtones, sharp pale silver glints and deep cool blue-slate occlusions. Use the final zinc-gray coloration, not the historical brass-yellow of the grain reference. No gold, copper reds, pink, botanical patterns or root motifs.\n\nVariation direction: Draw a fresh independent scattering with different small-group spacing and chip orientations from the approved reference. Vary which facet groups get clipped by the edges while maintaining abundance.\n\nSingle 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner."
+  }
+}

@@ -11,9 +11,9 @@ final class ExcavatedExposureContractTest {
     @Test
     void everyAlternativeRetainsItsHostGroupAndTextureOrdinal() {
         for (int host = 0; host < 3; host++) {
-            for (int current = 0; current < 6; current++) {
+            for (int current = 0; current < 3; current++) {
                 String stem = "excavated_variants:block/granite_ironstone_";
-                String location = stem + (host * 6 + current);
+                String location = stem + (host * 3 + current);
                 JsonObject source = JsonParser.parseString("""
                         {"textures":{},"elements":[{"faces":{"north":{"texture":"#side"}}}],
                          "ambientocclusion":false,"display":{"gui":{"rotation":[1,2,3]}}}
@@ -27,11 +27,11 @@ final class ExcavatedExposureContractTest {
                 assertEquals(source.get("display"), result.get("display"));
                 assertEquals(source.get("ambientocclusion"), result.get("ambientocclusion"));
                 assertEquals(2, source.getAsJsonObject("textures").size(), "Input model must remain untouched");
-                assertEquals(14, result.getAsJsonObject("textures").size());
-                for (int slot = 0; slot < 6; slot++) {
-                    assertEquals(stem + (host * 6 + slot) + "_1",
+                assertEquals(8, result.getAsJsonObject("textures").size());
+                for (int slot = 0; slot < 3; slot++) {
+                    assertEquals(stem + (host * 3 + slot) + "_1",
                             result.getAsJsonObject("textures").get("slot" + slot + "_side").getAsString());
-                    assertEquals(stem + (host * 6 + slot) + "_2",
+                    assertEquals(stem + (host * 3 + slot) + "_2",
                             result.getAsJsonObject("textures").get("slot" + slot + "_top").getAsString());
                 }
             }
@@ -56,7 +56,7 @@ final class ExcavatedExposureContractTest {
         JsonObject textures = ExcavatedExposureModels.decorate(model,
                 "excavated_variants:block/granite_ironstone_0", "ironstone")
                 .getAsJsonObject().getAsJsonObject("textures");
-        for (int slot = 0; slot < 6; slot++) {
+        for (int slot = 0; slot < 3; slot++) {
             assertEquals("#slot" + slot + "_side", textures.get("slot" + slot + "_particle").getAsString());
             assertEquals("minecraft:block/stone", textures.get("slot" + slot + "_untouched").getAsString());
         }
@@ -73,9 +73,29 @@ final class ExcavatedExposureContractTest {
         var out=ExcavatedExposureModels.decorate(model, location, "ironstone").getAsJsonObject();
         assertEquals("minecraft:cutout",out.get("render_type").getAsString());
         assertEquals(model.get("parent"),out.get("parent"));
-        for(int i=0;i<6;i++) {
+        for(int i=0;i<3;i++) {
             assertEquals("block/andesite",out.getAsJsonObject("textures").get("slot"+i+"_base").getAsString());
             assertEquals(location.substring(0,location.length()-1)+i+"_1",out.getAsJsonObject("textures").get("slot"+i+"_mask").getAsString());
+        }
+    }
+
+    @Test
+    void grassyHostsRetainUntintedMineralLayerAndUncoveredHostTextures() {
+        for (String host : new String[]{"minecraft_grass_block", "unearthed_grey_limestone_grassy_regolith"}) {
+            String location = "excavated_variants:block/" + host + "_tin_quartz_2";
+            JsonObject out = ExcavatedExposureModels.decorate(JsonParser.parseString(
+                    "{\"textures\":{\"all\":\"minecraft:block/stone\"}}"), location, "tin_quartz").getAsJsonObject();
+            assertEquals("better_ore_geology:block/grassy_margin", out.get("parent").getAsString());
+            assertEquals("minecraft:cutout", out.get("render_type").getAsString());
+            JsonObject textures = out.getAsJsonObject("textures");
+            for (int i = 0; i < 3; i++) {
+                String key = "slot" + i + "_";
+                assertEquals(host.startsWith("minecraft") ? "minecraft:block/dirt" : "unearthed:block/grey_limestone_regolith",
+                        textures.get(key + "bottom").getAsString());
+                assertEquals("minecraft:block/grass_block_top", textures.get(key + "top").getAsString());
+                assertEquals("better_ore_geology:block/body/overlays/tin_quartz/margin_" + i,
+                        textures.get(key + "mineral").getAsString());
+            }
         }
     }
 

@@ -85,6 +85,12 @@ final class RealisticOresResourceTest {
         for (var entry : providedOres) {
             JsonObject ore = entry.getAsJsonObject();
             String family = ore.get("id").getAsString();
+            String margin = ore.getAsJsonObject("lang").get("en_us").getAsString();
+            assertTrue(margin.endsWith(" Margin"), family);
+            var lang = read(ASSET_ROOT.resolve("lang/en_us.json"), JsonObject.class);
+            assertEquals("Stone " + margin, lang.get("block.better_ore_geology." + family).getAsString());
+            assertEquals("Deepslate " + margin, lang.get("block.better_ore_geology.deepslate_" + family).getAsString());
+            assertEquals(margin.replace(" Margin", " Core"), lang.get("block.better_ore_geology.core_" + family).getAsString());
             assertEquals(List.of("stone", "deepslate"), ore.getAsJsonArray("stone").asList().stream()
                     .map(value -> value.getAsString()).toList(), family);
             assertEquals(Set.of("better_ore_geology:" + family, "better_ore_geology:deepslate_" + family),
@@ -145,13 +151,13 @@ final class RealisticOresResourceTest {
                     assertEquals(OreDefinition.TextureMode.CUBE_SIDED, oreVariant.textureMode(), path.toString());
                     String blockId = oreVariant.blockId();
                     JsonObject states = read(ASSET_ROOT.resolve("blockstates/" + blockId + ".json"), JsonObject.class).getAsJsonObject("variants");
-                    assertEquals(6, states.size());
-                    assertEquals("better_ore_geology:block/" + blockId + "_core_0",read(ASSET_ROOT.resolve("models/item/"+blockId+".json"),JsonObject.class).get("parent").getAsString());
+                    assertEquals(3, states.size());
+                    assertEquals("better_ore_geology:block/" + blockId + "_margin_0",read(ASSET_ROOT.resolve("models/item/"+blockId+".json"),JsonObject.class).get("parent").getAsString());
                     assertFalse(Files.exists(ASSET_ROOT.resolve("models/block/" + blockId + ".json")), blockId);
 
                     Set<String> variantHashes = new HashSet<>();
-                    for (int slot=0;slot<6;slot++) {
-                        String name=(slot<3?"margin":"core")+"_"+slot%3;
+                    for (int slot=0;slot<3;slot++) {
+                        String name="margin_" + slot;
                         String model=states.getAsJsonObject("ore_face="+slot).get("model").getAsString();
                         assertEquals("better_ore_geology:block/"+blockId+"_"+name,model);
                         Path modelPath=ASSET_ROOT.resolve("models/block/"+blockId+"_"+name+".json");
@@ -170,25 +176,81 @@ final class RealisticOresResourceTest {
                         String host = oreVariant.host();
                         String hashKey = host + "_" + name;
                         JsonObject familyHashes = canonical.getAsJsonObject(family);
-                        assertEquals(18, familyHashes.size(), family);
+                        assertEquals(12, familyHashes.size(), family);
                         assertEquals(familyHashes.get(hashKey).getAsString(), hashes.get("south"), modelPath.toString());
                         if (host.equals("deepslate")) {
                             assertEquals(familyHashes.get(hashKey + "_top").getAsString(), hashes.get("up"), modelPath.toString());
                         }
                         Path review = ART_REVIEWS.get(family);
                         if (review != null && slot % 3 == 0) {
-                            String role = slot < 3 ? "margin" : "core";
-                            assertEquals(sha256(review.resolve("native/" + family + "_" + host + "_" + role + ".png")),
+                            assertEquals(sha256(review.resolve("native/" + family + "_" + host + "_margin.png")),
                                     hashes.get("south"), modelPath.toString());
                         } else if (review == null && host.equals("stone")) {
                             String approved = "review-06/v" + (1 + slot % 3) + "/16x16/" + family
-                                    + "_" + (slot < 3 ? "margin" : "solid") + ".png";
+                                    + "_margin.png";
                             assertEquals(selected.getAsJsonObject(approved).get("sha256").getAsString(), hashes.get("south"));
                         }
                     }
                 }
             }
         }
+    }
+
+    @Test
+    void pureCoresHaveDistinctModelsUniformLootAndOnlyFixedChunkOutputs() throws IOException {
+        var hashes = new HashSet<String>();
+        var canonical = read(Path.of("src/test/resources/canonical_ore_texture_hashes.json"), JsonObject.class);
+        for (String family : SALIENT_FAMILIES) {
+            String id = "core_" + family;
+            String block = "better_ore_geology:" + id;
+            String chunk = "better_ore_geology:ore_chunk_" + family;
+            var states = read(ASSET_ROOT.resolve("blockstates/" + id + ".json"), JsonObject.class).getAsJsonObject("variants");
+            assertEquals(3, states.size());
+            assertEquals("better_ore_geology:block/" + id + "_0", read(ASSET_ROOT.resolve("models/item/" + id + ".json"),
+                    JsonObject.class).get("parent").getAsString());
+            for (int i = 0; i < 3; i++) {
+                String model = id + "_" + i;
+                assertEquals("better_ore_geology:block/" + model, states.getAsJsonObject("ore_face=" + i).get("model").getAsString());
+                var textures = read(ASSET_ROOT.resolve("models/block/" + model + ".json"), JsonObject.class).getAsJsonObject("textures");
+                String path = "block/body/" + id + "/core_" + i;
+                for (String face : List.of("top", "bottom", "side")) assertEquals("better_ore_geology:" + path, textures.get(face).getAsString());
+                Path png = ASSET_ROOT.resolve("textures/" + path + ".png");
+                assertFinalTexture(png);
+                assertTrue(hashes.add(sha256(png)));
+                assertEquals(sha256(Path.of("art/ore-material/review-09/native", family, "core_" + i + ".png")), sha256(png));
+                assertEquals(canonical.getAsJsonObject(family).get("core_" + i).getAsString(), sha256(png));
+            }
+            var loot = read(DATA_ROOT.resolve("loot_tables/blocks/" + id + ".json"), JsonObject.class);
+            assertFalse(loot.toString().matches(".*(fortune|apply_bonus|ore_face|copy_state).*"));
+            var choices = loot.getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries").get(0)
+                    .getAsJsonObject().getAsJsonArray("children");
+            assertEquals(2, choices.size());
+            assertEquals(block, choices.get(0).getAsJsonObject().get("name").getAsString());
+            assertTrue(choices.get(0).toString().contains("minecraft:silk_touch"));
+            var normal = choices.get(1).getAsJsonObject();
+            assertEquals(chunk, normal.get("name").getAsString());
+            var count = normal.getAsJsonArray("functions").get(0).getAsJsonObject().getAsJsonObject("count");
+            assertEquals("minecraft:uniform", count.get("type").getAsString());
+            assertEquals(2, count.get("min").getAsInt());
+            assertEquals(4, count.get("max").getAsInt());
+            for (boolean wheels : List.of(true, false)) {
+                String machine = wheels ? "create/crushing" : "kaleidoscope_cookery/millstone";
+                var recipe = read(DATA_ROOT.resolve("recipes/compat/" + machine + "/" + id + ".json"), JsonObject.class);
+                assertEquals(machine.replace('/', ':'), recipe.get("type").getAsString());
+                if (wheels) {
+                    assertEquals(1, recipe.getAsJsonArray("ingredients").size());
+                    assertEquals(1, recipe.getAsJsonArray("results").size());
+                }
+                var input = wheels ? recipe.getAsJsonArray("ingredients").get(0).getAsJsonObject() : recipe.getAsJsonObject("ingredient");
+                var output = wheels ? recipe.getAsJsonArray("results").get(0).getAsJsonObject() : recipe.getAsJsonObject("result");
+                assertEquals(block, input.get("item").getAsString());
+                assertEquals(Set.of("item", "count"), output.keySet());
+                assertEquals(chunk, output.get("item").getAsString());
+                assertEquals(3, output.get("count").getAsInt());
+            }
+            assertFalse(Files.exists(DATA_ROOT.resolve("recipes/crafting/ore_reassembly/" + id + ".json")));
+        }
+        assertEquals(27, hashes.size());
     }
 
     private static void assertCanonicalDefinitionTextures(
@@ -644,7 +706,8 @@ final class RealisticOresResourceTest {
     ) {
         Set<String> expectedBlocks = definition.variants().stream()
                 .map(variant -> "better_ore_geology:" + variant.blockId())
-                .collect(Collectors.toUnmodifiableSet());
+                .collect(Collectors.toSet());
+        expectedBlocks.add("better_ore_geology:core_" + familyTag);
         Path path = resources.resolve("data/better_ore_geology/tags/blocks/deposit_ore_blocks/"
                 + familyTag + ".json");
         JsonObject tag = read(path, JsonObject.class);

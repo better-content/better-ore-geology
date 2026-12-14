@@ -62,8 +62,10 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
             // mask). Keep the host's original draw order and map each layer's own textures;
             // do not discard the mask, substitute stone, or treat it as a second ore role.
             for (BlockElement layer : elements) {
+                boolean grassSkirt = layer.faces.keySet().equals(EnumSet.of(Direction.NORTH, Direction.SOUTH,
+                        Direction.EAST, Direction.WEST)) && layer.faces.values().stream().allMatch(f -> f.tintIndex == 0);
                 if (!layer.from.equals(new org.joml.Vector3f(0, 0, 0)) || !layer.to.equals(new org.joml.Vector3f(16, 16, 16))
-                        || layer.rotation != null || layer.faces.size() != 6)
+                        || layer.rotation != null || (layer.faces.size() != 6 && !grassSkirt))
                     throw new JsonParseException("Exposure requires six full-cube faces per host layer");
             }
             BlockElement host = elements.get(0);
@@ -79,8 +81,9 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
             synchronized (INSTANCE) {
                 BakedModel existing = INSTANCE.baked.get(key);
                 if (existing != null) return existing;
-                BakedModel[] variants = new BakedModel[6];
-                for (int slot = 0; slot < 6; slot++) {
+                BakedModel[] variants = new BakedModel[3];
+                BakedModel[] turf = slotNames.containsAll(List.of("mineral", "overlay", "top")) ? new BakedModel[3] : null;
+                for (int slot = 0; slot < variants.length; slot++) {
                     List<BlockElement> copies = new ArrayList<>();
                     for (BlockElement element : elements) {
                         Map<Direction, BlockElementFace> faces = new EnumMap<>(Direction.class);
@@ -93,11 +96,24 @@ public final class ExposureGeometryLoader implements IGeometryLoader<ExposureGeo
                         copies.add(new BlockElement(element.from, element.to, faces, element.rotation, element.shade, element.getFaceData()));
                     }
                     variants[slot] = new ElementsModel(copies).bake(context, baker, sprites, state, overrides, location);
+                    if (turf != null) {
+                        // grassy_margin: replace the base and skirt with one tinted side, then draw the original mineral.
+                        BlockElement skirt = copies.get(1);
+                        Map<Direction, BlockElementFace> faces = new EnumMap<>(Direction.class);
+                        skirt.faces.forEach((dir, face) -> faces.put(dir, new BlockElementFace(face.cullForDirection,
+                                face.tintIndex, hostTop(copies), face.uv, face.getFaceData())));
+                        var grass = new BlockElement(skirt.from, skirt.to, faces, skirt.rotation, skirt.shade, skirt.getFaceData());
+                        turf[slot] = new ElementsModel(List.of(grass, copies.get(2))).bake(context, baker, sprites, state, overrides, location);
+                    }
                 }
-                BakedModel result = new ExposureBakedModel(variants);
+                BakedModel result = new ExposureBakedModel(variants, turf);
                 INSTANCE.baked.put(key, result);
                 return result;
             }
+        }
+
+        private static String hostTop(List<BlockElement> layers) {
+            return layers.get(0).faces.get(Direction.UP).texture;
         }
 
         private static String slotName(BlockModel base, String texture, Set<String> slots) {

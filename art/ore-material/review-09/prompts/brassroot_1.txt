@@ -1,0 +1,8 @@
+The attached image is the approved V1 mineral reference. Generate one entirely new sibling pixel material in the same family. Match the reference's color palette, lighting, grain scale, and degree of chunky pixel detail closely. Produce new individual silhouettes and different placements and facet transitions, with the same material identity. Do not mirror, rotate, translate, or directly reproduce the approved reference. One edge-to-edge square, no gutter, frame, or lettering. Front-on orthographic flat surface with dry chunky hand-painted pixel forms readable when nearest-neighbor sampled at 16×16. No host stone, isometric cubes, item silhouettes, directional shadows, glossy gradients, photo noise, spheres, symbolic motifs, veins, branches, or tile-spanning strata.
+100% solid, wall-to-wall mineral on one flat face with layered grain-level color and short local fractures consistent with the reference. No magenta, empty space, separations, piles, or border shading.
+
+Mineral specification: Dense cool zinc-gray metallic grains with steel-blue midtones, sharp pale silver glints and deep cool blue-slate occlusions. Use the final zinc-gray coloration, not the historical brass-yellow of the grain reference. No gold, copper reds, pink, botanical patterns or root motifs.
+
+Variation direction: Give the larger facets and cleavage faces new positions. Use varied compact silhouettes and offset the groups in relation to the approved reference.
+
+Single 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner.

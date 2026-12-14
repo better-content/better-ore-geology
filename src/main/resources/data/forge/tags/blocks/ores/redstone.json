@@ -1,7 +1,8 @@
 {
   "replace": false,
   "values": [
-    "better_ore_geology:deepslate_black_shale",
-    "better_ore_geology:black_shale"
+    "better_ore_geology:black_shale",
+    "better_ore_geology:core_black_shale",
+    "better_ore_geology:deepslate_black_shale"
   ]
 }

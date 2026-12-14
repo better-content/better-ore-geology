@@ -1,0 +1,346 @@
+{
+  "mod_id": "unearthed",
+  "provided_stones": [
+    {
+      "id": "unearthed_beige_limestone_regolith",
+      "block_id": "unearthed:beige_limestone_regolith",
+      "lang": {
+        "en_us": "Beige Limestone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_beige_limestone_grassy_regolith",
+      "block_id": "unearthed:beige_limestone_grassy_regolith",
+      "lang": {
+        "en_us": "Beige Limestone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_conglomerate_regolith",
+      "block_id": "unearthed:conglomerate_regolith",
+      "lang": {
+        "en_us": "Conglomerate Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_conglomerate_grassy_regolith",
+      "block_id": "unearthed:conglomerate_grassy_regolith",
+      "lang": {
+        "en_us": "Conglomerate Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_dolomite_regolith",
+      "block_id": "unearthed:dolomite_regolith",
+      "lang": {
+        "en_us": "Dolomite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_dolomite_grassy_regolith",
+      "block_id": "unearthed:dolomite_grassy_regolith",
+      "lang": {
+        "en_us": "Dolomite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_gabbro_regolith",
+      "block_id": "unearthed:gabbro_regolith",
+      "lang": {
+        "en_us": "Gabbro Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_gabbro_grassy_regolith",
+      "block_id": "unearthed:gabbro_grassy_regolith",
+      "lang": {
+        "en_us": "Gabbro Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_granodiorite_regolith",
+      "block_id": "unearthed:granodiorite_regolith",
+      "lang": {
+        "en_us": "Granodiorite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_granodiorite_grassy_regolith",
+      "block_id": "unearthed:granodiorite_grassy_regolith",
+      "lang": {
+        "en_us": "Granodiorite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_grey_limestone_regolith",
+      "block_id": "unearthed:grey_limestone_regolith",
+      "lang": {
+        "en_us": "Grey Limestone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_grey_limestone_grassy_regolith",
+      "block_id": "unearthed:grey_limestone_grassy_regolith",
+      "lang": {
+        "en_us": "Grey Limestone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_kimberlite_regolith",
+      "block_id": "unearthed:kimberlite_regolith",
+      "lang": {
+        "en_us": "Kimberlite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_kimberlite_grassy_regolith",
+      "block_id": "unearthed:kimberlite_grassy_regolith",
+      "lang": {
+        "en_us": "Kimberlite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_limestone_regolith",
+      "block_id": "unearthed:limestone_regolith",
+      "lang": {
+        "en_us": "Limestone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_limestone_grassy_regolith",
+      "block_id": "unearthed:limestone_grassy_regolith",
+      "lang": {
+        "en_us": "Limestone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_mudstone_regolith",
+      "block_id": "unearthed:mudstone_regolith",
+      "lang": {
+        "en_us": "Mudstone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_mudstone_grassy_regolith",
+      "block_id": "unearthed:mudstone_grassy_regolith",
+      "lang": {
+        "en_us": "Mudstone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_phyllite_regolith",
+      "block_id": "unearthed:phyllite_regolith",
+      "lang": {
+        "en_us": "Phyllite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_phyllite_grassy_regolith",
+      "block_id": "unearthed:phyllite_grassy_regolith",
+      "lang": {
+        "en_us": "Phyllite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_quartzite_regolith",
+      "block_id": "unearthed:quartzite_regolith",
+      "lang": {
+        "en_us": "Quartzite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_quartzite_grassy_regolith",
+      "block_id": "unearthed:quartzite_grassy_regolith",
+      "lang": {
+        "en_us": "Quartzite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_rhyolite_regolith",
+      "block_id": "unearthed:rhyolite_regolith",
+      "lang": {
+        "en_us": "Rhyolite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_rhyolite_grassy_regolith",
+      "block_id": "unearthed:rhyolite_grassy_regolith",
+      "lang": {
+        "en_us": "Rhyolite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_sandstone_regolith",
+      "block_id": "unearthed:sandstone_regolith",
+      "lang": {
+        "en_us": "Sandstone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_sandstone_grassy_regolith",
+      "block_id": "unearthed:sandstone_grassy_regolith",
+      "lang": {
+        "en_us": "Sandstone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_siltstone_regolith",
+      "block_id": "unearthed:siltstone_regolith",
+      "lang": {
+        "en_us": "Siltstone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_siltstone_grassy_regolith",
+      "block_id": "unearthed:siltstone_grassy_regolith",
+      "lang": {
+        "en_us": "Siltstone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_slate_regolith",
+      "block_id": "unearthed:slate_regolith",
+      "lang": {
+        "en_us": "Slate Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_slate_grassy_regolith",
+      "block_id": "unearthed:slate_grassy_regolith",
+      "lang": {
+        "en_us": "Slate Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_stone_regolith",
+      "block_id": "unearthed:stone_regolith",
+      "lang": {
+        "en_us": "Stone Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_stone_grassy_regolith",
+      "block_id": "unearthed:stone_grassy_regolith",
+      "lang": {
+        "en_us": "Stone Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_white_granite_regolith",
+      "block_id": "unearthed:white_granite_regolith",
+      "lang": {
+        "en_us": "White Granite Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    },
+    {
+      "id": "unearthed_white_granite_grassy_regolith",
+      "block_id": "unearthed:white_granite_grassy_regolith",
+      "lang": {
+        "en_us": "White Granite Grassy Regolith"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    }
+  ],
+  "provided_ores": []
+}

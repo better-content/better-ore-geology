@@ -64,8 +64,11 @@ public final class DepositBoundsGameTests {
         var result = place(region, context, "ghostpitch");
         long expected = cells.stream().filter(pos -> pos.getY() <= -64).count();
         helper.assertTrue(result.changed() == expected, "Ghostpitch must return exactly the number of actual writes");
+        var eligible = cells.stream().filter(p -> p.getY() <= -64).collect(java.util.stream.Collectors.toSet());
         for (var pos : cells) {
-            helper.assertTrue(region.getBlockState(pos).is(pos.getY() <= -64 ? ore : Blocks.DEEPSLATE),
+            var target = com.bettercontent.betteroregeology.worldgen.OreBody.interior(eligible, pos)
+                    ? ModBlocks.core("ghostpitch") : ore;
+            helper.assertTrue(region.getBlockState(pos).is(pos.getY() <= -64 ? target : Blocks.DEEPSLATE),
                     "unexpected Ghostpitch boundary result at " + pos);
         }
         helper.succeed();
@@ -90,8 +93,11 @@ public final class DepositBoundsGameTests {
             var result = place(region, context, "embercrown");
             long expected = cells.stream().filter(DepositBoundsGameTests::embercrownCell).count();
             helper.assertTrue(result.changed() == expected, "Embercrown must clip to altitude, not the shore");
+            var eligible = cells.stream().filter(DepositBoundsGameTests::embercrownCell).collect(java.util.stream.Collectors.toSet());
             for (var pos : cells) {
-                helper.assertTrue(region.getBlockState(pos).is(embercrownCell(pos) ? ore : Blocks.GRAVEL),
+                var target = com.bettercontent.betteroregeology.worldgen.OreBody.interior(eligible, pos)
+                        ? ModBlocks.core("embercrown") : ore;
+                helper.assertTrue(region.getBlockState(pos).is(embercrownCell(pos) ? target : Blocks.GRAVEL),
                         "unexpected Embercrown boundary result at " + pos);
             }
         }
@@ -106,7 +112,12 @@ public final class DepositBoundsGameTests {
         var generator = level.getChunkSource().getGenerator();
         helper.assertTrue(configured.place(region, generator, RandomSource.create(823), origin),
                 "Embercrown configured feature must place on sand in plains");
-        helper.assertTrue(region.getBlockState(origin).is(ore), "Sand must yield the canonical Embercrown ore");
+        boolean interior = java.util.Arrays.stream(net.minecraft.core.Direction.values()).allMatch(d -> {
+            var neighbor = region.getBlockState(origin.relative(d));
+            return neighbor.is(ore) || neighbor.is(ModBlocks.core("embercrown"));
+        });
+        helper.assertTrue(region.getBlockState(origin).is(interior ? ModBlocks.core("embercrown") : ore),
+                "Sand must yield the canonical Embercrown role");
         for (var rejected : List.of(new BlockPos(8, 51, 8), new BlockPos(8, 65, 8), new BlockPos(64, 58, 8))) {
             helper.assertTrue(!configured.place(region, generator, RandomSource.create(823), rejected),
                     "Embercrown configured feature must reject invalid center " + rejected);

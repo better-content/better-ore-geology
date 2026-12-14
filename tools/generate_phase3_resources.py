@@ -386,22 +386,34 @@ def main() -> None:
             "type": "kaleidoscope_cookery:millstone", "ingredient": {"item": f"{NS}:{chunk}"},
             "result": {"item": f"{NS}:{crushed}"},
         })
+        from generate_exposure_models import loot
+        core = f"core_{family}"
+        lang[f"block.{NS}.{core}"] = f"{family_name} Core"
+        write(DATA / f"loot_tables/blocks/{core}.json", loot(family, core))
+        core_result = {"item": f"{NS}:{chunk}", "count": 3}
+        write(early_mill / f"{core}.json", {
+            "type": "kaleidoscope_cookery:millstone", "ingredient": {"item": f"{NS}:{core}"},
+            "result": core_result,
+        })
+        write(recipes / f"compat/create/crushing/{core}.json", {
+            "type": "create:crushing", "ingredients": [{"item": f"{NS}:{core}"}],
+            "processingTime": 250, "results": [core_result],
+        })
         hosted = []
         for variant in definition["variants"]:
             block, host = variant["block_id"], variant["copy_properties_from"]
             lang[f"block.{NS}.{block}"] = (
-                f"Deepslate {family_name}" if variant["host"] == "deepslate" else family_name)
+                f"{variant['host'].title()} {family_name} Margin")
             hosted.append(f"{NS}:{block}")
             write(early_mill / f"{block}.json", {
                 "type": "kaleidoscope_cookery:millstone",
                 "ingredient": {"type": "forge:nbt", "item": f"{NS}:{block}"},
                 "results": [{"item": f"{NS}:{chunk}"}, {"item": host}],
             })
-            silk = {"condition": "minecraft:match_tool", "predicate": {"enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
-            write(DATA / f"loot_tables/blocks/{block}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [{"type": "minecraft:item", "name": f"{NS}:{block}", "conditions": [silk]}, {"type": "minecraft:item", "name": f"{NS}:{chunk}"}]}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+            write(DATA / f"loot_tables/blocks/{block}.json", loot(family, block))
             write(recipes / f"compat/create/crushing/{block}.json", {"type": "create:crushing", "conditions": [{"type": "forge:mod_loaded", "modid": "create"}], "ingredients": [{"type": "forge:nbt", "item": f"{NS}:{block}"}], "processingTime": 250, "results": [{"item": f"{NS}:{chunk}"}, {"item": host}]})
             write(recipes / f"crafting/ore_reassembly/{block}.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{NS}:{chunk}"}, {"item": host}], "result": {"item": f"{NS}:{block}"}})
-        write(DATA / f"tags/blocks/deposit_ore_blocks/{family}.json", {"replace": False, "values": hosted})
+        write(DATA / f"tags/blocks/deposit_ore_blocks/{family}.json", {"replace": False, "values": [*hosted, f"{NS}:{core}"]})
         ev_tags = ["minecraft:blocks/mineable/pickaxe", f"{NS}:blocks/deposit_ore_blocks/{family}",
                    f"{NS}:blocks/deposit_ore_blocks"]
         if family in RADIOACTIVE_FAMILIES:
@@ -686,7 +698,7 @@ def main() -> None:
         final_forms = ["alexscaves:uranium_shard"] if element == "uranium" else []
         write(DATA / f"tags/items/radioactive_forms/{element}/final_forms.json", {"replace": False, "values": final_forms})
         blocks = [f"{NS}:{variant['block_id']}" for variant in by_family[family]["variants"]]
-        write(DATA / f"tags/blocks/radioactive_forms/{element}/hosted_ore_blocks.json", {"replace": False, "values": blocks})
+        write(DATA / f"tags/blocks/radioactive_forms/{element}/hosted_ore_blocks.json", {"replace": False, "values": [*blocks, f"{NS}:core_{family}"]})
 
     write(lang_path, dict(sorted(lang.items())))
     guard_optional_data()

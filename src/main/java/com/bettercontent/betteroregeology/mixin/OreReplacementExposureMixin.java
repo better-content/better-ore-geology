@@ -1,6 +1,7 @@
 package com.bettercontent.betteroregeology.mixin;
 
-import com.bettercontent.betteroregeology.block.GeologicalOreBlock;
+import com.bettercontent.betteroregeology.compat.ExcavatedVariantSupport;
+import net.minecraftforge.registries.ForgeRegistries;
 import com.bettercontent.betteroregeology.visual.ExposureState;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -10,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Group;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-/** EV chooses the host. Its replacement inherits properties from the neighboring rock,
- * so carry our mining role from the ore being replaced, not from that rock. */
+/** Do not let EV's neighbor guess undo the actual terrain and Hyle host decisions.
+ * SubWild's late cave lining is the exception: it decorates exposed rock, not ore. */
 @Pseudo
 @Mixin(targets = "dev.lukebemish.excavatedvariants.impl.worldgen.OreReplacer", remap = false)
 public abstract class OreReplacementExposureMixin {
@@ -33,7 +34,11 @@ public abstract class OreReplacementExposureMixin {
     private static BlockState betterOre$write(LevelChunkSection section, int x, int y, int z, BlockState hosted, boolean lock) {
         if (hosted.hasProperty(ExposureState.STYLE)) {
             BlockState ore = section.getBlockState(x, y, z);
-            if (ore.getBlock() instanceof GeologicalOreBlock) {
+            if (ore.hasProperty(ExposureState.STYLE)) {
+                var variant = ExcavatedVariantSupport.identifyBlock(hosted.getBlock());
+                if (variant == null || !ForgeRegistries.BLOCKS.getKey(variant.substrate()).getNamespace().equals("subwild")) {
+                    return ore;
+                }
                 hosted = hosted.setValue(ExposureState.STYLE, ore.getValue(ExposureState.STYLE));
             }
         }

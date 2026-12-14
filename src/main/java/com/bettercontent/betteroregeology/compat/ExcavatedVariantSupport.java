@@ -3,6 +3,7 @@ package com.bettercontent.betteroregeology.compat;
 import com.bettercontent.betteroregeology.RealisticOresMod;
 import com.bettercontent.betteroregeology.registry.ModBlocks;
 import dev.lukebemish.excavatedvariants.impl.ModifiedOreBlock;
+import dev.lukebemish.excavatedvariants.impl.recipe.OreConversionRecipe;
 import java.util.Set;
 import java.util.Map;
 import java.util.LinkedHashMap;
@@ -20,6 +21,16 @@ public final class ExcavatedVariantSupport {
     private static volatile Map<String, Variant> variantsByCycle;
 
     private ExcavatedVariantSupport() {
+    }
+
+    /** EV 3.0.9's one-slot conversion competes with separation and silently trades
+     * any host for stone. Exclude our margins only, before the first recipe lookup. */
+    public static void reserveMarginRecipes() {
+        if (!ModList.get().isLoaded("excavated_variants")) return;
+        OreConversionRecipe.oreMap.values().removeIf(target -> target.getNamespace().equals(RealisticOresMod.MOD_ID));
+        if (OreConversionRecipe.itemMap != null) {
+            OreConversionRecipe.itemMap.keySet().removeIf(item -> identify(item) != null);
+        }
     }
 
     public static @Nullable Variant identify(Item item) {

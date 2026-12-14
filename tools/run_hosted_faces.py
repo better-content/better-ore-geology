@@ -37,8 +37,10 @@ env = dict(os.environ, **launch['environment'], LIBGL_ALWAYS_SOFTWARE='1', ALSOF
 with (out/'client.log').open('w') as log:
     subprocess.run(['xvfb-run','-a',*cmd], cwd=out, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
 report = (out/'report.txt').read_text()
-# Nine families, six style slots, six directions per host.
-faces_per_host = 9 * 6 * 6
-if not report.startswith(f'PASS: {faces_per_host * (5 if a.subwild else 4)} baked faces') or f'Layered SubWild faces checked: {faces_per_host * (11 if a.subwild else 0)}.' not in report:
+# Nine families, three cosmetic arrangements, six faces; one additional host-free core set.
+faces_per_host = 9 * 3 * 6
+if (not report.startswith(f'PASS: {faces_per_host * (6 if a.subwild else 5)} baked faces')
+        or f'Layered SubWild faces checked: {faces_per_host * (11 if a.subwild else 0)}.' not in report
+        or 'Surface pairs: 315.' not in report):
     raise SystemExit('Incomplete pixel report: '+report)
 print(report.strip())

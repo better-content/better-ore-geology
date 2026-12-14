@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "side": "better_ore_geology:block/body/ironstone/core_2",
-    "bottom": "better_ore_geology:block/body/ironstone/core_2",
-    "top": "better_ore_geology:block/body/ironstone/core_2"
-  }
-}

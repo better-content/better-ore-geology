@@ -132,7 +132,11 @@ public final class ExposureClientProbe {
                 if (id == null || !state.hasProperty(ExposureState.STYLE)
                         || !FAMILY.equals(ExposureState.family(state.getBlock()))
                         || state.getValue(ExposureState.STYLE)
-                        != (y-100)%6) return false;
+                        != (y-100)%3) return false;
+                if ((y-100)%6 >= 3) {
+                    if (!id.toString().equals("better_ore_geology:core_" + FAMILY)) return false;
+                    continue;
+                }
                 if (panel == 0 && !id.toString().equals("better_ore_geology:" + FAMILY)) return false;
                 if (panel == 1 && !id.toString().equals("better_ore_geology:deepslate_" + FAMILY)) return false;
                 if (panel == 2) {
@@ -177,6 +181,9 @@ public final class ExposureClientProbe {
                 if (!state.hasProperty(ExposureState.STYLE)) throw new IllegalStateException("missing STYLE at " + pos);
                 if (!FAMILY.equals(ExposureState.family(state.getBlock())))
                     throw new IllegalStateException("wrong family at " + pos + ": " + state.getBlock());
+                var hit = new net.minecraft.world.phys.BlockHitResult(pos.getCenter(), Direction.SOUTH, pos, false);
+                var picked = state.getCloneItemStack(hit, minecraft.level, pos, minecraft.player);
+                if (!picked.is(state.getBlock().asItem())) throw new IllegalStateException("Pick-block mismatch at " + pos);
                 sample.addProperty("style", state.getValue(ExposureState.STYLE));
                 ModelData data = model.getModelData(minecraft.level, pos, state, ModelData.EMPTY);
                 sample.addProperty("model_data_empty", data == null || data == ModelData.EMPTY);

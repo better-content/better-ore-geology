@@ -10,7 +10,7 @@ public final class ExposureField {
             "tin_quartz", "brassroot", "highland_skarn", "ghostpitch", "embercrown", "black_shale");
     private ExposureField() {}
 
-    public static int slot(String family, BlockPos pos, boolean core) {
-        return Math.floorMod(Mth.getSeed(pos) ^ family.hashCode(), 3) + (core ? 3 : 0);
+    public static int slot(String family, BlockPos pos) {
+        return Math.floorMod(Mth.getSeed(pos) ^ family.hashCode(), 3);
     }
 }

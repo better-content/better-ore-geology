@@ -1,5 +1,9 @@
 # Approved ore textures
 
+## Substrate-free cores — Review 09 — approved and integrated
+
+The user approved all 27 [core faces](review-09/faces.json), three for each of nine families. See the [full sheet](review-09/review.png) and [comparison with existing margins](review-09/margin-core-pairs.png). The [generation records](review-09/provenance.json) link the selected artwork to its prompts, references and 19 masters. The new cores use no host mask. `tools/ore_body_art.py` installs them byte-for-byte under `textures/block/body/core_<family>/`. This supersedes earlier **core** selections and their host masks, not the approved margins or supporting items.
+
 ## Supporting Review 01 — approved for use
 
 The user clarified that “they’re fantastic” meant **use the supporting textures**. The selected set is all 65 PNGs in `supporting-review-01/textures/`. [Asset checksums](supporting-review-01/asset-hashes.json), verified at approval; SHA-256 of that manifest: `04d79782a745525691b1f0cc1928e3bad60f528bc53ef961119688cea19a3edf`. This selection is separate from the deposit faces; neither selection by itself proves runtime rendering.

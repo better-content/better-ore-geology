@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "from": [0, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "down":  {"texture": "#bottom", "cullface": "down"},
+        "up":    {"texture": "#top", "cullface": "up", "tintindex": 0},
+        "north": {"texture": "#side", "cullface": "north"},
+        "south": {"texture": "#side", "cullface": "south"},
+        "east":  {"texture": "#side", "cullface": "east"},
+        "west":  {"texture": "#side", "cullface": "west"}
+      }
+    },
+    {
+      "from": [0, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "north": {"texture": "#overlay", "cullface": "north", "tintindex": 0},
+        "south": {"texture": "#overlay", "cullface": "south", "tintindex": 0},
+        "east":  {"texture": "#overlay", "cullface": "east", "tintindex": 0},
+        "west":  {"texture": "#overlay", "cullface": "west", "tintindex": 0}
+      }
+    },
+    {
+      "from": [0, 0, 0], "to": [16, 16, 16],
+      "faces": {
+        "down":  {"texture": "#mineral", "cullface": "down"},
+        "up":    {"texture": "#mineral", "cullface": "up"},
+        "north": {"texture": "#mineral", "cullface": "north"},
+        "south": {"texture": "#mineral", "cullface": "south"},
+        "east":  {"texture": "#mineral", "cullface": "east"},
+        "west":  {"texture": "#mineral", "cullface": "west"}
+      }
+    }
+  ]
+}

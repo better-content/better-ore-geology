@@ -1,0 +1,16 @@
+{
+  "type": "kaleidoscope_cookery:millstone",
+  "ingredient": {
+    "item": "better_ore_geology:core_brassroot"
+  },
+  "result": {
+    "item": "better_ore_geology:ore_chunk_brassroot",
+    "count": 3
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "kaleidoscope_cookery"
+    }
+  ]
+}

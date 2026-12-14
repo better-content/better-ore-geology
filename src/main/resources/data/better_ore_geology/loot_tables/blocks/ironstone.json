@@ -12,21 +12,6 @@
               "name": "better_ore_geology:ironstone",
               "conditions": [
                 {
-                  "condition": "minecraft:block_state_property",
-                  "block": "better_ore_geology:ironstone",
-                  "properties": {
-                    "ore_face": {
-                      "min": "3"
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "type": "minecraft:item",
-              "name": "better_ore_geology:ironstone",
-              "conditions": [
-                {
                   "condition": "minecraft:match_tool",
                   "predicate": {
                     "enchantments": [
@@ -38,15 +23,6 @@
                       }
                     ]
                   }
-                }
-              ],
-              "functions": [
-                {
-                  "function": "minecraft:copy_state",
-                  "block": "better_ore_geology:ironstone",
-                  "properties": [
-                    "ore_face"
-                  ]
                 }
               ]
             },

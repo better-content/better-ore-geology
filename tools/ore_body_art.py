@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from PIL import Image, ImageColor, ImageOps
+from PIL import Image, ImageColor
 
 from generate_exposure_models import ASSETS, FAMILIES, ROOT
 
@@ -14,6 +14,7 @@ TEX = ASSETS / 'textures'
 HOSTS = ROOT / 'art/host-textures/minecraft-1.20.1'
 REVIEW = ART / 'review-07'
 RADIOACTIVE_REVIEW = ART / 'review-08'
+CORES = ART / 'review-09'
 SUPPORTING = ART / 'supporting-review-01/textures'
 REVIEW_ITEMS = {
     REVIEW: ({'black_shale': 'black_shale_chunk', 'highland_skarn': 'skarn_chunk'},
@@ -49,6 +50,17 @@ def verify_provenance():
         sources.extend((r['path'], r['sha256']) for r in generation['reference_images'])
         for path, digest in sources:
             assert sha256(ART / path) == digest, path
+
+    masters = read_json(CORES / 'provenance.json')
+    assert len(masters) == 19
+    for generation in masters.values():
+        for field in ('request', 'master'):
+            assert sha256(CORES / generation[field]) == generation[field + '_sha256']
+    faces = read_json(CORES / 'faces.json')
+    assert len({row['sha256'] for row in faces}) == len(faces) == 27
+    for row in faces:
+        assert sha256(CORES / row['file']) == row['sha256']
+        assert Path(row['master']).stem in masters
 
     for review in REVIEW_ITEMS:
         for line in (review / 'approved-inputs.sha256').read_text().splitlines():
@@ -132,22 +144,15 @@ def revised_overlays(family):
     reduction = read_json(review / 'reduction.json')[family]
     assert margin.getchannel('A').histogram()[255] == reduction['mineral_texels_margin'], family
 
-    core = review_tile(master, 1, 0, first_column_inset=reduction.get('core_first_column_inset_px', 0))
-    host_mask = Image.open(review / 'host-masks' / f'{family}.png').convert('L')
-    core.putalpha(ImageOps.invert(host_mask))
-    return {'margin': margin, 'core': core}
+    return margin
 
 
-def archived_overlay(family, role, variant):
+def archived_overlay(family, variant):
     version = f'v{variant + 1}'
     base = ART / 'review-06' / version
-    kind = 'solid' if role == 'core' else 'margin'
-    source = base / '16x16' / f'{family}_{kind}.png'
+    source = base / '16x16' / f'{family}_margin.png'
     overlay = Image.open(source).convert('RGBA')
-    if role == 'core':
-        alpha = ImageOps.invert(Image.open(base / 'host-masks' / f'{family}.png').convert('L'))
-    else:
-        alpha = Image.open(ART / 'review-03' / version / 'overlays' / f'{family}.png').getchannel('A')
+    alpha = Image.open(ART / 'review-03' / version / 'overlays' / f'{family}.png').getchannel('A')
     overlay.putalpha(alpha)
     return overlay, source
 
@@ -156,46 +161,50 @@ def body_textures(write):
     hosts = {style: Image.open(HOSTS / f'{style}.png').convert('RGBA') for style in HOST_STYLES}
     hashes = {}
     for family in FAMILIES:
-        if family in REVISED:
-            revised = revised_overlays(family)
         hashes[family] = {}
-        for role in ('margin', 'core'):
-            silhouettes = set()
-            for variant, transform in enumerate((None, Image.Transpose.FLIP_LEFT_RIGHT,
-                                                  Image.Transpose.ROTATE_180)):
-                if family in REVISED:
-                    overlay = revised[role] if transform is None else revised[role].transpose(transform)
-                    stone_source = None
-                else:
-                    overlay, stone_source = archived_overlay(family, role, variant)
-
-                alpha = overlay.getchannel('A')
-                transparent, opaque = alpha.histogram()[0], alpha.histogram()[255]
-                assert transparent + opaque == SIZE * SIZE, (family, role, variant)
-                if role == 'core':
-                    assert transparent == 26, (family, variant)
-                assert alpha.tobytes() not in silhouettes, (family, role, variant)
-                silhouettes.add(alpha.tobytes())
-                slot = f'{role}_{variant}'
-                emit(TEX / f'block/body/overlays/{family}/{slot}.png', write, image=overlay)
-                for host, base in hosts.items():
-                    composite = base.copy()
-                    composite.alpha_composite(overlay)
-                    family_dir = family if host == 'stone' else f'deepslate_{family}'
-                    suffix = '_top' if host == 'deepslate_top' else ''
-                    dest = TEX / f'block/body/{family_dir}/{slot}{suffix}.png'
-                    source = stone_source if host == 'stone' else None
-                    if family in REVISED and variant == 0 and host != 'deepslate_top':
-                        source = REVISED[family] / f'native/{family}_{host}_{role}.png'
-                    if source:
-                        assert_pixels(source, composite)
-                    emit(dest, write, image=composite, source=source)
-                    key = f'{host.removesuffix("_top")}_{slot}{suffix}'
-                    hashes[family][key] = sha256(dest)
+        for variant in range(3):
+            source = CORES / f'native/{family}/core_{variant}.png'
+            pixels = read_pixels(source)
+            assert all(a == 255 for a in pixels[3::4]), source
+            dest = TEX / f'block/body/core_{family}/core_{variant}.png'
+            emit(dest, write, source=source)
+            hashes[family][f'core_{variant}'] = sha256(dest)
+        margin_textures(family, hosts, hashes[family], write)
     if write:
         CANONICAL.write_text(json.dumps(hashes, indent=2) + '\n')
     else:
         assert read_json(CANONICAL) == hashes, CANONICAL
+
+
+def margin_textures(family, hosts, hashes, write):
+    revised = revised_overlays(family) if family in REVISED else None
+    silhouettes = set()
+    for variant, transform in enumerate((None, Image.Transpose.FLIP_LEFT_RIGHT, Image.Transpose.ROTATE_180)):
+        if revised is not None:
+            overlay = revised if transform is None else revised.transpose(transform)
+            stone_source = None
+        else:
+            overlay, stone_source = archived_overlay(family, variant)
+        alpha = overlay.getchannel('A')
+        assert alpha.histogram()[0] + alpha.histogram()[255] == SIZE * SIZE, (family, variant)
+        assert alpha.tobytes() not in silhouettes, (family, variant)
+        silhouettes.add(alpha.tobytes())
+        slot = f'margin_{variant}'
+        emit(TEX / f'block/body/overlays/{family}/{slot}.png', write, image=overlay)
+        for host, base in hosts.items():
+            composite = base.copy()
+            composite.alpha_composite(overlay)
+            family_dir = family if host == 'stone' else f'deepslate_{family}'
+            suffix = '_top' if host == 'deepslate_top' else ''
+            dest = TEX / f'block/body/{family_dir}/{slot}{suffix}.png'
+            source = stone_source if host == 'stone' else None
+            if family in REVISED and variant == 0 and host != 'deepslate_top':
+                source = REVISED[family] / f'native/{family}_{host}_margin.png'
+            if source:
+                assert_pixels(source, composite)
+            emit(dest, write, image=composite, source=source)
+            key = f'{host.removesuffix("_top")}_{slot}{suffix}'
+            hashes[key] = sha256(dest)
 
 
 def chip_sprite(chunk, size):
@@ -279,12 +288,12 @@ def verify_runtime_inventory():
     assert not (retired := retired_textures()), retired
     body = TEX / 'block/body'
     expected = {
-        body / folder / f'{role}_{variant}{suffix}.png'
+        body / folder / f'margin_{variant}{suffix}.png'
         for family in FAMILIES
         for folder, suffix in ((family, ''), (f'deepslate_{family}', ''),
                                (f'deepslate_{family}', '_top'), (f'overlays/{family}', ''))
-        for variant in range(3) for role in ('margin', 'core')
-    }
+        for variant in range(3)
+    } | {body / f'core_{family}/core_{i}.png' for family in FAMILIES for i in range(3)}
     assert set(body.rglob('*.png')) == expected, 'unexpected body texture inventory'
 
 
@@ -302,8 +311,8 @@ def main():
         for path in retired_textures():
             path.unlink()
     verify_runtime_inventory()
-    print(f'Verified master/prompt provenance, supporting art, {len(FAMILIES) * 6} EV overlays '
-          f'and {len(FAMILIES) * 3} cores with 26 host pixels each.')
+    print(f'Verified master/prompt provenance, supporting art, {len(FAMILIES) * 3} EV margin overlays '
+          f'and {len(FAMILIES) * 3} opaque Review 09 cores.')
 
 
 if __name__ == '__main__':

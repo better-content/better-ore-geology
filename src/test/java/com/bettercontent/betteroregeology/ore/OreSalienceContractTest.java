@@ -17,6 +17,7 @@ final class OreSalienceContractTest {
         for (DepositIdentity identity : DepositIdentity.values()) {
             assertEquals(identity, DepositIdentity.fromBlockId(new ResourceLocation("better_ore_geology", identity.family())).orElseThrow());
             assertEquals(identity, DepositIdentity.fromBlockId(new ResourceLocation("better_ore_geology", "deepslate_" + identity.family())).orElseThrow());
+            assertEquals(identity, DepositIdentity.fromBlockId(new ResourceLocation("better_ore_geology", "core_" + identity.family())).orElseThrow());
             assertEquals(identity, DepositIdentity.fromBlockId(new ResourceLocation("excavated_variants", "andesite_" + identity.family())).orElseThrow());
         }
         assertTrue(DepositIdentity.fromBlockId(new ResourceLocation("minecraft", "iron_ore")).isEmpty());

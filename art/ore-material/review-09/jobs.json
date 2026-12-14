@@ -1,0 +1,161 @@
+{
+  "jobs": {
+    "coal_measures_0": {
+      "family": "coal_measures",
+      "variant": 0,
+      "source": "prompt-archive/prompts/first-pairs/coal_measures.txt",
+      "references": []
+    },
+    "ironstone_0": {
+      "family": "ironstone",
+      "variant": 0,
+      "source": "prompt-archive/prompts/iron-copper-revision/ironstone.txt",
+      "references": []
+    },
+    "copper_bloom_0": {
+      "family": "copper_bloom",
+      "variant": 0,
+      "source": "prompt-archive/prompts/iron-copper-revision/copper_bloom.txt",
+      "references": []
+    },
+    "tin_quartz_0": {
+      "family": "tin_quartz",
+      "variant": 0,
+      "source": "prompt-archive/prompts/first-pairs/tin_quartz.txt",
+      "references": []
+    },
+    "brassroot_0": {
+      "family": "brassroot",
+      "variant": 0,
+      "source": "prompt-archive/prompts/first-pairs/brassroot.txt",
+      "references": []
+    },
+    "highland_skarn_0": {
+      "family": "highland_skarn",
+      "variant": 0,
+      "source": "review-07/imagegen_provenance.json#highland_skarn.png/tool_parameters/prompt",
+      "references": [
+        "refs/review-02-black_shale.png",
+        "refs/review-02-evaporite_beds.png"
+      ]
+    },
+    "ghostpitch_0": {
+      "family": "ghostpitch",
+      "variant": 0,
+      "source": "review-08/ghostpitch-prompt.txt",
+      "references": [
+        "refs/review-07-black_shale.png",
+        "refs/review-07-highland_skarn.png"
+      ]
+    },
+    "embercrown_0": {
+      "family": "embercrown",
+      "variant": 0,
+      "source": "review-08/embercrown-prompt.txt",
+      "references": [
+        "refs/review-07-black_shale.png",
+        "refs/review-07-highland_skarn.png"
+      ]
+    },
+    "black_shale_0": {
+      "family": "black_shale",
+      "variant": 0,
+      "source": "review-07/imagegen_provenance.json#black_shale.png/tool_parameters/prompt",
+      "references": [
+        "refs/review-02-black_shale.png",
+        "refs/review-02-evaporite_beds.png"
+      ]
+    },
+    "coal_measures_1": {
+      "family": "coal_measures",
+      "variant": 1,
+      "source": "prompt-archive/prompts/triplets/v2-coal_measures.txt",
+      "references": [
+        "refs/review-02-coal_measures.png"
+      ]
+    },
+    "ironstone_1": {
+      "family": "ironstone",
+      "variant": 1,
+      "source": "prompt-archive/prompts/triplets/v2-ironstone.txt",
+      "references": [
+        "refs/review-02-ironstone.png"
+      ]
+    },
+    "copper_bloom_1": {
+      "family": "copper_bloom",
+      "variant": 1,
+      "source": "prompt-archive/prompts/triplets/v2-copper_bloom.txt",
+      "references": [
+        "refs/review-02-copper_bloom.png"
+      ]
+    },
+    "tin_quartz_1": {
+      "family": "tin_quartz",
+      "variant": 1,
+      "source": "prompt-archive/prompts/triplets/v2-tin_quartz.txt",
+      "references": [
+        "refs/review-02-tin_quartz.png"
+      ]
+    },
+    "brassroot_1": {
+      "family": "brassroot",
+      "variant": 1,
+      "source": "prompt-archive/prompts/triplets/v2-brassroot.txt",
+      "references": [
+        "refs/review-02-brassroot.png"
+      ]
+    },
+    "coal_measures_2": {
+      "family": "coal_measures",
+      "variant": 2,
+      "source": "prompt-archive/prompts/triplets/v3-coal_measures.txt",
+      "references": [
+        "refs/review-02-coal_measures.png"
+      ]
+    },
+    "ironstone_2": {
+      "family": "ironstone",
+      "variant": 2,
+      "source": "prompt-archive/prompts/triplets/v3-ironstone.txt",
+      "references": [
+        "refs/review-02-ironstone.png"
+      ]
+    },
+    "copper_bloom_2": {
+      "family": "copper_bloom",
+      "variant": 2,
+      "source": "prompt-archive/prompts/triplets/v3-copper_bloom.txt",
+      "references": [
+        "refs/review-02-copper_bloom.png"
+      ]
+    },
+    "tin_quartz_2": {
+      "family": "tin_quartz",
+      "variant": 2,
+      "source": "prompt-archive/prompts/triplets/v3-tin_quartz.txt",
+      "references": [
+        "refs/review-02-tin_quartz.png"
+      ]
+    },
+    "brassroot_2": {
+      "family": "brassroot",
+      "variant": 2,
+      "source": "prompt-archive/prompts/triplets/v3-brassroot.txt",
+      "references": [
+        "refs/review-02-brassroot.png"
+      ]
+    }
+  },
+  "references": {
+    "refs/review-02-black_shale.png": "review-02/masters/black_shale.png",
+    "refs/review-02-evaporite_beds.png": "review-02/masters/evaporite_beds.png",
+    "refs/review-07-black_shale.png": "review-07/black_shale.png",
+    "refs/review-07-highland_skarn.png": "review-07/highland_skarn.png",
+    "refs/review-02-coal_measures.png": "review-02/masters/coal_measures.png",
+    "refs/review-02-ironstone.png": "review-02/masters/ironstone.png",
+    "refs/review-02-copper_bloom.png": "review-02/masters/copper_bloom.png",
+    "refs/review-02-tin_quartz.png": "review-02/masters/tin_quartz.png",
+    "refs/review-02-brassroot.png": "review-02/masters/brassroot.png"
+  }
+}

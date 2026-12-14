@@ -79,8 +79,11 @@ public final class SurfaceSampleGameTests {
             helper.assertTrue(result.candidates() == 40, "Skarn budget must be capped before sampling");
             helper.assertTrue(result.changed() == offsets.stream().filter(offset -> offset.getY() >= 0).count(),
                     "all eligible blocks above the floor must change");
+            var eligible = originals.keySet().stream().filter(p -> p.getY() > 120).collect(java.util.stream.Collectors.toSet());
             for (var pos : originals.keySet()) {
-                helper.assertTrue(level.getBlockState(pos).is(pos.getY() > 120 ? skarn : Blocks.STONE),
+                var expected = com.bettercontent.betteroregeology.worldgen.OreBody.interior(eligible, pos)
+                        ? ModBlocks.core("highland_skarn") : skarn;
+                helper.assertTrue(level.getBlockState(pos).is(pos.getY() > 120 ? expected : Blocks.STONE),
                         "unexpected Skarn floor result at " + pos);
             }
             helper.succeed();

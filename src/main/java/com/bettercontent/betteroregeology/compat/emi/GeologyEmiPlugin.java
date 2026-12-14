@@ -2,6 +2,7 @@ package com.bettercontent.betteroregeology.compat.emi;
 
 import com.bettercontent.betteroregeology.compat.ExcavatedVariantSupport;
 import com.bettercontent.betteroregeology.registry.ModItems;
+import com.bettercontent.betteroregeology.registry.ModBlocks;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
@@ -44,6 +45,10 @@ public final class GeologyEmiPlugin implements EmiPlugin {
         if (level == null) return;
         // Index-only removal: unlike disabling ingredients this preserves R/U lookup and recipes.
         registry.removeEmiStacks(stack -> stack.getId().getNamespace().equals("excavated_variants"));
+        // EV constructs these displays directly from its ore list, not the conversion recipe's map.
+        for (var definition : ModBlocks.oreDefinitions()) {
+            registry.removeRecipes(new ResourceLocation("excavated_variants", definition.id() + "_conversion"));
+        }
         var separation = registry.getRecipeManager().byKey(id("compat/excavated_variants/separation")).orElse(null);
         var reassembly = registry.getRecipeManager().byKey(id("compat/excavated_variants/reassembly")).orElse(null);
         for (var item : ForgeRegistries.ITEMS.getValues()) {

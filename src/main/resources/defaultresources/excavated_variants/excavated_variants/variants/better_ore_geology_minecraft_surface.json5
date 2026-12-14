@@ -1,0 +1,16 @@
+{
+  "mod_id": "minecraft",
+  "provided_stones": [
+    {
+      "id": "minecraft_grass_block",
+      "block_id": "minecraft:grass_block",
+      "lang": {
+        "en_us": "Grass Block"
+      },
+      "types": [
+        "better_ore_geology_subwild_lining"
+      ]
+    }
+  ],
+  "provided_ores": []
+}

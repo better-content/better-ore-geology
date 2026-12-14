@@ -4,6 +4,10 @@ import com.bettercontent.betteroregeology.block.GeologicalOreBlock;
 import com.bettercontent.betteroregeology.worldgen.*;
 import com.endertech.minecraft.mods.adlods.deposit.Deposit;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.WorldGenLevel;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
@@ -13,6 +17,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets="com.endertech.minecraft.mods.adlods.deposit.Deposit",remap=false)
 public abstract class AdlodsBodyMixin {
+    // Do not broaden the pack's shared ADLODS tag (also used by oil and vanilla gems).
+    @Unique private static final TagKey<Block> betterOre$surfaceHosts = TagKey.create(Registries.BLOCK,
+            new ResourceLocation("better_ore_geology", "surface_margin_hosts"));
+
     @Inject(method="generate(Lnet/minecraft/world/level/WorldGenLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;IZLjava/util/Random;I)I",at=@At("HEAD"),cancellable=true,require=1,remap=false)
     private void betterOre$generate(WorldGenLevel level, BlockPos origin, BlockPos start, int size, boolean forced,
                                     java.util.Random random, int depth, CallbackInfoReturnable<Integer> callback) {
@@ -51,7 +59,8 @@ public abstract class AdlodsBodyMixin {
         var context=new DepositSampleContext(level.getSeed(),start,random.nextLong(),Math.min(16384,size),
                 deposit.getName().endsWith("_echo")?DepositClass.ECHO:DepositClass.HOME);
         var result=HostedBodyPlacement.place(level,context,kind,family,(p,rock)->
-                deposit.isValidPosition(level,p,origin,start,forced) && deposit.canBeReplaced(level,p,origin,start,forced) && !rock.isAir());
+                deposit.isValidPosition(level,p,origin,start,forced) && !rock.isAir()
+                        && (deposit.canBeReplaced(level,p,origin,start,forced) || rock.is(betterOre$surfaceHosts)));
         callback.setReturnValue(result.changed());
     }
 }

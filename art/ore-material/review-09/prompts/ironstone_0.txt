@@ -1,0 +1,6 @@
+Produce one high-resolution square, full-bleed voxel game material texture. No separator line, labels, border, or padding. The artwork is one front-on, orthographic flat texture face in diffuse light, with dry, chunky hand-painted pixel forms. Forms and value steps must read at 16×16 per square with center-point nearest-neighbor sampling.
+fully opaque wall-to-wall material that extends to all edges. No magenta. Make the mineral identifiable from its angular facets and value structure at the grain scale. No isometric cube, icon or item silhouette, bricks, central emblem, photographic noise, vein lines, chrome reflections, or glossy gradients.
+
+Palette and material: magnetite-rich fresh ironstone, a dense predominantly steel-black mineral. Use iron-grey angular facets, intermittent cool gunmetal and silvery flat cleavage highlights, and charcoal occlusions. Give the silvery facets readable light-grey value steps at 16×16 while keeping the overall material dark. No rusty brown wash, orange, purple, polished steel plates, or glittery flecks.
+
+Single 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner.

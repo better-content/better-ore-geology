@@ -1,6 +1,8 @@
 package com.bettercontent.betteroregeology;
 
 import com.bettercontent.betteroregeology.registry.ModBlocks;
+import com.bettercontent.betteroregeology.compat.ExcavatedVariantSupport;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import com.bettercontent.betteroregeology.client.ClientSetup;
 import com.bettercontent.betteroregeology.registry.ModFeatures;
 import com.bettercontent.betteroregeology.registry.ModItems;
@@ -36,6 +38,7 @@ public final class RealisticOresMod {
         DisabledFeatureBiomeModifier.register(modBus);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> modBus.addListener(ClientSetup::onClientSetup));
         modBus.addListener(this::addCreativeTabContents);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ExcavatedVariantSupport::reserveMarginRecipes));
     }
 
     private void addCreativeTabContents(BuildCreativeModeTabContentsEvent event) {

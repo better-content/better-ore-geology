@@ -2,16 +2,6 @@
   "mod_id": "subwild",
   "provided_stones": [
     {
-      "id": "minecraft_blue_ice",
-      "block_id": "minecraft:blue_ice",
-      "lang": {
-        "en_us": "Blue Ice"
-      },
-      "types": [
-        "better_ore_geology_subwild_lining"
-      ]
-    },
-    {
       "id": "minecraft_brain_coral_block",
       "block_id": "minecraft:brain_coral_block",
       "lang": {
@@ -162,16 +152,6 @@
       ]
     },
     {
-      "id": "minecraft_ice",
-      "block_id": "minecraft:ice",
-      "lang": {
-        "en_us": "Ice"
-      },
-      "types": [
-        "better_ore_geology_subwild_lining"
-      ]
-    },
-    {
       "id": "minecraft_light_gray_terracotta",
       "block_id": "minecraft:light_gray_terracotta",
       "lang": {
@@ -242,16 +222,6 @@
       ]
     },
     {
-      "id": "minecraft_packed_ice",
-      "block_id": "minecraft:packed_ice",
-      "lang": {
-        "en_us": "Packed Ice"
-      },
-      "types": [
-        "better_ore_geology_subwild_lining"
-      ]
-    },
-    {
       "id": "minecraft_podzol",
       "block_id": "minecraft:podzol",
       "lang": {
@@ -316,16 +286,6 @@
       "block_id": "minecraft:smooth_sandstone",
       "lang": {
         "en_us": "Smooth Sandstone"
-      },
-      "types": [
-        "better_ore_geology_subwild_lining"
-      ]
-    },
-    {
-      "id": "minecraft_snow_block",
-      "block_id": "minecraft:snow_block",
-      "lang": {
-        "en_us": "Snow Block"
       },
       "types": [
         "better_ore_geology_subwild_lining"

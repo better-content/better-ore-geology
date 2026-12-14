@@ -1,0 +1,6 @@
+Produce one high-resolution square, full-bleed voxel game material texture. No separator line, labels, border, or padding. The artwork is one front-on, orthographic flat texture face in diffuse light, with dry, chunky hand-painted pixel forms. Forms and value steps must read at 16×16 per square with center-point nearest-neighbor sampling.
+fully opaque wall-to-wall material that extends to all edges. No magenta. Make the mineral identifiable from its angular facets and value structure at the grain scale. No isometric cube, icon or item silhouette, bricks, central emblem, photographic noise, vein lines, chrome reflections, or glossy gradients.
+
+Palette and material: freshly exposed native copper, warm reddish metallic copper with soft salmon-orange fracture highlights and dark burnished penny shadows. Build coherent, interlocking hammered-looking native metallic facets that remain clear at 16×16; keep the surface continuous, without individual rust-red pebbles, refined ingots, or visible green patina.
+
+Single 1:1 square ore core ONLY. All 256 final pixels belong to this mineral. No substrate, stone background, deepslate, exposed host patches, holes, transparency, magenta key, second panel or margin. Bold graphic 16x16 pixel-art scale, no outlines or grid lines. Fill every corner.

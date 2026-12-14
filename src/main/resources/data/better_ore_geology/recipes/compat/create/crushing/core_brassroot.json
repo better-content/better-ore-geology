@@ -1,0 +1,21 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "better_ore_geology:core_brassroot"
+    }
+  ],
+  "processingTime": 250,
+  "results": [
+    {
+      "item": "better_ore_geology:ore_chunk_brassroot",
+      "count": 3
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

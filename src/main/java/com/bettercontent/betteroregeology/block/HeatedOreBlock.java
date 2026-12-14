@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A deposit that teaches its energetic character before the player learns its assay. */
 public final class HeatedOreBlock extends GeologicalOreBlock {
-    public HeatedOreBlock(String family, Properties properties) {
-        super(family, properties.lightLevel(state -> 6));
+    public HeatedOreBlock(String family, Block substrate, Properties properties) {
+        super(family, substrate, properties.lightLevel(state -> 6));
     }
 
     @Override

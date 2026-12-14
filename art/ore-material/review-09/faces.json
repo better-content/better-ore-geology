@@ -1,0 +1,326 @@
+[
+  {
+    "file": "native/coal_measures/core_0.png",
+    "master": "coal_measures_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "e26ef74a82a877673ecf700b12863d40ae9972720992cc561c0c33f084bf39c6"
+  },
+  {
+    "file": "native/coal_measures/core_1.png",
+    "master": "coal_measures_1.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "07552dd31e813740b0af79dc007ced2ac5fb456f38cccf24270c1f04922d0c7c"
+  },
+  {
+    "file": "native/coal_measures/core_2.png",
+    "master": "coal_measures_2.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "2382a11cbca605dd003e07aa3b02d39f343307e5df99fef8c721a64aba6db6d6"
+  },
+  {
+    "file": "native/ironstone/core_0.png",
+    "master": "ironstone_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "3f5404363b71e6bce81a823920a9a0bffd4fcf0c67bc26abde0a82c419848c76"
+  },
+  {
+    "file": "native/ironstone/core_1.png",
+    "master": "ironstone_1.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "87e612ec0fdfa13951ddf81d4ff29aaa8d6f1d08e5bc4067332d5bc60c6713fa"
+  },
+  {
+    "file": "native/ironstone/core_2.png",
+    "master": "ironstone_2.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "3d07e9dfd06ae044f8d148dd467e633db046aa4aa369ea1765f8924638dd19a9"
+  },
+  {
+    "file": "native/copper_bloom/core_0.png",
+    "master": "copper_bloom_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "6fa31478190a91aa054421b81ff6ca6b60358fe2cca6f12df94d7cfecedaee2f"
+  },
+  {
+    "file": "native/copper_bloom/core_1.png",
+    "master": "copper_bloom_1.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "37430193664e4308823481b5fe2e7e18a2e0df5334f3f257d029e2201889e726"
+  },
+  {
+    "file": "native/copper_bloom/core_2.png",
+    "master": "copper_bloom_2.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "6e645e2b3dc93b5d11a79542630ce603d554408fd1a4300cb89ae7cb009aff6b"
+  },
+  {
+    "file": "native/tin_quartz/core_0.png",
+    "master": "tin_quartz_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "7e2620f0e1d59205c8c8d7da3f248b7246d17985181a70644d9933b616675c9d"
+  },
+  {
+    "file": "native/tin_quartz/core_1.png",
+    "master": "tin_quartz_1.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "53ce1c9c77270542aa6301491a99da6910713164e95dd8878658798b93a7d3ba"
+  },
+  {
+    "file": "native/tin_quartz/core_2.png",
+    "master": "tin_quartz_2.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "016a86f21a55e1278c7ce54b4514f318efdd94eda199dca3a3be722dc700e9bd"
+  },
+  {
+    "file": "native/brassroot/core_0.png",
+    "master": "brassroot_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "2001ad7d4b08b9ad7fac410bf00916798dfa1c5c34737d8a68086b7fd6bd0cc6"
+  },
+  {
+    "file": "native/brassroot/core_1.png",
+    "master": "brassroot_1.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "f0addc848602954f44289e3d7bd36620394ec37995a538c3bf77fa5808670adb"
+  },
+  {
+    "file": "native/brassroot/core_2.png",
+    "master": "brassroot_2.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "center-nearest",
+    "sha256": "ae01a93648dfabb6aab163d59cd1667c2c0b4c4b328e4ee3a97b37829473790a"
+  },
+  {
+    "file": "native/highland_skarn/core_0.png",
+    "master": "highland_skarn_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid",
+    "sha256": "a1e1791767f229e8939a7640b27b2d813b1a259292c92f9b5fac60c205075f1e"
+  },
+  {
+    "file": "native/highland_skarn/core_1.png",
+    "master": "highland_skarn_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / mirror",
+    "sha256": "9e3e11c4c379b2edbc6f53b5106be69cddc58e255d330acd73673ae2c1eec167"
+  },
+  {
+    "file": "native/highland_skarn/core_2.png",
+    "master": "highland_skarn_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / rotate 180",
+    "sha256": "311222c079e6d262d9ac39af880cc4dc095f7914b5e679e45606262506f73242"
+  },
+  {
+    "file": "native/ghostpitch/core_0.png",
+    "master": "ghostpitch_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid",
+    "sha256": "ad902653b8210e24be1c4b1113a7956ce20283c1b25e21467d619ccd2daa8b7f"
+  },
+  {
+    "file": "native/ghostpitch/core_1.png",
+    "master": "ghostpitch_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / mirror",
+    "sha256": "ddfb87f4a3a6290770c2a289f20a18fb2823898c3e96766d22eafc16ac6576e0"
+  },
+  {
+    "file": "native/ghostpitch/core_2.png",
+    "master": "ghostpitch_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / rotate 180",
+    "sha256": "fb35b39c065bf4829ac3f4d9e3d6e15d1a4995b0cda0e8a70516edacb86a6d5a"
+  },
+  {
+    "file": "native/embercrown/core_0.png",
+    "master": "embercrown_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid",
+    "sha256": "f570d623510bed095c6ec719a0a6abc401a5f2eba2397724bcea41e0faa15972"
+  },
+  {
+    "file": "native/embercrown/core_1.png",
+    "master": "embercrown_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / mirror",
+    "sha256": "66e11e2df35663db3a1df557b3b7b81d2550026a6d0a6bf3e4c6ce1b7222a0f4"
+  },
+  {
+    "file": "native/embercrown/core_2.png",
+    "master": "embercrown_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / rotate 180",
+    "sha256": "f07b4c9a468eb89ac35912a63600ca2442ac56f14aa8fb1aa4f7dadd24b09157"
+  },
+  {
+    "file": "native/black_shale/core_0.png",
+    "master": "black_shale_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid",
+    "sha256": "96b0148046b6a91729fc0ae0244a41fb2c99ff2c52fb61b4af9374c15db5d85e"
+  },
+  {
+    "file": "native/black_shale/core_1.png",
+    "master": "black_shale_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / mirror",
+    "sha256": "a9eb729cc531a8fbb4aab5d4c88591bc71e5e33187fbd00e0a0db1296019ded2"
+  },
+  {
+    "file": "native/black_shale/core_2.png",
+    "master": "black_shale_0.png",
+    "crop": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "method": "point-grid / rotate 180",
+    "sha256": "0a5f84eba1ffaf96a4e02fe96b1f190b665aa59e5c0bb81425d3d6b287825b85"
+  }
+]

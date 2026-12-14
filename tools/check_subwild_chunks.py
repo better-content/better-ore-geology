@@ -24,6 +24,9 @@ def check(world):
     registered = {str(entry['K']) for entry in registry}
     if any(key.startswith('excavated_variants:minecraft_farmland_') for key in registered):
         raise ValueError('Farmland must not be registered as a deposit host')
+    for host in ('snow_block', 'ice', 'packed_ice', 'blue_ice'):
+        if any(key.startswith(f'excavated_variants:minecraft_{host}_') for key in registered):
+            raise ValueError(f'{host} must not be registered as a deposit host')
     missing = targets.keys() - registered
     if missing:
         raise ValueError(f'Missing {len(missing)} variants: {sorted(missing)[:10]}')

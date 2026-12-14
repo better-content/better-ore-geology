@@ -1,12 +1,11 @@
 package com.bettercontent.betteroregeology.block;
 
-import com.bettercontent.betteroregeology.registry.ModBlocks;
+import org.jetbrains.annotations.Nullable;
 import com.bettercontent.betteroregeology.visual.ExposureState;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -18,22 +17,26 @@ import net.minecraft.world.level.block.state.StateDefinition;
 /** Ordinary ore mechanics with a compact, automatically persisted visual style. */
 public class GeologicalOreBlock extends Block {
     private final String family;
-    public GeologicalOreBlock(String family, Properties properties) {
+    private final @Nullable Block substrate;
+    public GeologicalOreBlock(String family, @Nullable Block substrate, Properties properties) {
         super(properties);
         this.family = family;
+        this.substrate = substrate;
         registerDefaultState(defaultBlockState().setValue(ExposureState.STYLE, 0));
     }
     public final String family() { return family; }
 
+    public final boolean isCore() { return substrate == null; }
+    public final @Nullable Block substrate() { return substrate; }
+
     @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        Block host = this == ModBlocks.getBlock(family, "deepslate").get() ? Blocks.DEEPSLATE : Blocks.STONE;
-        return dropsWithHost(state, params, host);
+        return dropsWithHost(state, params, substrate);
     }
 
     /** The native loot table decides whether the ore stays intact. Only a harvested chunk releases its host. */
-    public final List<ItemStack> dropsWithHost(BlockState state, LootParams.Builder params, Block host) {
+    public final List<ItemStack> dropsWithHost(BlockState state, LootParams.Builder params, @Nullable Block host) {
         var drops = super.getDrops(state, params);
-        if (host != null && state.getValue(ExposureState.STYLE) < 3 && drops.size() == 1
+        if (!isCore() && host != null && drops.size() == 1
                 && params.getOptionalParameter(LootContextParams.THIS_ENTITY) instanceof Player
                 && drops.get(0).is(ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(
                         "better_ore_geology", "ore_chunk_" + family)))) {

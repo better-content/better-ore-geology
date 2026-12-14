@@ -36,7 +36,8 @@ public enum DepositIdentity {
         String path = id.getPath();
         return Arrays.stream(values()).filter(identity -> {
             if (id.getNamespace().equals("better_ore_geology")) {
-                return path.equals(identity.family) || path.equals("deepslate_" + identity.family);
+                return path.equals(identity.family) || path.equals("deepslate_" + identity.family)
+                        || path.equals("core_" + identity.family);
             }
             return id.getNamespace().equals("excavated_variants") && path.endsWith("_" + identity.family);
         }).findFirst();
