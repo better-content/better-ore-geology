@@ -30,6 +30,7 @@
     "natures_spirit:ores/ore_gold_lower",
     "natures_spirit:ores/ore_redstone",
     "natures_spirit:ores/ore_redstone_extra",
-    "natures_spirit:ores/ore_redstone_lower"
+    "natures_spirit:ores/ore_redstone_lower",
+    "regions_unexplored:ore_redstone_large"
   ]
 }
